@@ -1,11 +1,6 @@
-# Netlify rules, read from top to bottom. Real files are always served first.
-
-# PLANNED MAINTENANCE: remove the "#" in front of the next line and push. Put it back when done.
-# /*  /maintenance.html  503!
-
-# A page file from an older version that no longer exists: say so honestly,
-# so the website can refresh itself (see "lazy" in src/app/routes.tsx).
-/assets/*  /404.html  404
+# Old addresses → new ones. Read by both Cloudflare and Netlify.
+# Only 301/302 lines belong here: Cloudflare refuses to publish if it finds a 404, a 503 or "/*  /index.html  200".
+# The "open the website for every address" rule is in wrangler.jsonc (Cloudflare) and netlify.toml (Netlify).
 
 # The nine sample blog posts were replaced by original articles with new addresses.
 /blog/wound-care-rehab-recovery-1  /blog/gentle-yoga-for-older-beginners  301
@@ -25,6 +20,3 @@
 /teachers/lena-hart  /teachers  301
 /teachers/maya-tran  /teachers  301
 /teachers/priya-sharma  /teachers  301
-
-# Every other address opens the website, so shared links and refreshes work.
-/*  /index.html  200

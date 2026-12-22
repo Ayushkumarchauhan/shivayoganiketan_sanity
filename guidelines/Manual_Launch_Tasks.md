@@ -40,7 +40,7 @@ Most settings live in **one object**: `SITE` at the top of `src/app/components/S
 - [x] Six sample teachers: not real, removed from the website (22 Dec 2026).
 - [ ] Confirm the Rishikesh retreat prices (7 days USD 400 / 500, 15 days USD 650 / 850; taken from similar schools) and the opening hours (Mon–Sat 8:00–18:00).
 - [ ] **E-mail:** the domain has no mail (MX) record, so info@ and support@shivayoganiketan.com probably receive nothing. Set up a mailbox or forwarding.
-- [ ] **Cloudflare move:** settings are in `wrangler.jsonc`. Build command `npm run build`, deploy command `npx wrangler deploy`. Domain is registered at GoDaddy, DNS is at Netlify.
+- [ ] **Cloudflare move:** settings are in `wrangler.jsonc` (Netlify: `netlify.toml`). `public/_redirects` may hold 301/302 lines only. Build command `npm run build`, deploy command `npx wrangler deploy`. Domain is registered at GoDaddy, DNS is at Netlify.
 - [ ] Photos: keep proof of the licence for each stock photo.
 - [ ] Links of the real Facebook, Instagram, X and YouTube pages (`SITE.social` in `SiteExtras.tsx`).
 

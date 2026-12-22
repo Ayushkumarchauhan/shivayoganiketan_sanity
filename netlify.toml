@@ -1,0 +1,16 @@
+# Netlify only. Cloudflare does not read this file; its settings are in wrangler.jsonc.
+# Netlify applies public/_redirects first, then these rules. Real files always come first.
+# This file can be deleted once the website has left Netlify.
+
+# A page file from an older version that no longer exists: say so honestly,
+# so the website can refresh itself (see "lazy" in src/app/routes.tsx).
+[[redirects]]
+  from = "/assets/*"
+  to = "/404.html"
+  status = 404
+
+# Every other address opens the website, so shared links and refreshes work.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

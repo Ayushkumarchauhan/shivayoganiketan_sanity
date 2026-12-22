@@ -1,6 +1,6 @@
 {
   // Cloudflare settings: serve the built website from "dist". Any address without a
-  // file of its own opens the website (this replaces the last line of public/_redirects).
+  // file of its own opens the website (Netlify has the same rule in netlify.toml).
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shivayoganiketan",
   "compatibility_date": "2026-12-01",

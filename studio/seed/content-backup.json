@@ -1,0 +1,2165 @@
+[
+  {
+    "_createdAt": "2026-11-04T14:53:43Z",
+    "_id": "788c8f72-2795-430e-97a8-e39a4fccaf19",
+    "_rev": "yr6enYojAEUCyjJWg2O9ZG",
+    "_system": {
+      "base": {
+        "id": "788c8f72-2795-430e-97a8-e39a4fccaf19",
+        "rev": "yr6enYojAEUCyjJWg2NBLq"
+      }
+    },
+    "_type": "teacher",
+    "_updatedAt": "2026-11-04T14:56:47Z",
+    "listed": false,
+    "name": "Sridatt More",
+    "order": 100,
+    "role": "Kama yoga",
+    "slug": {
+      "_type": "slug",
+      "current": "sridatt-more"
+    }
+  },
+  {
+    "_createdAt": "2026-10-31T17:50:44Z",
+    "_id": "7a7fafbe-bd9f-481a-81c7-badaad2e1b66",
+    "_rev": "Hz04iH3nsIKdAJiarzJD2G",
+    "_system": {
+      "base": {
+        "id": "7a7fafbe-bd9f-481a-81c7-badaad2e1b66",
+        "rev": "cATlFJnNRJCcLgaPw6oSyi"
+      }
+    },
+    "_type": "teacher",
+    "_updatedAt": "2026-11-04T14:52:04Z",
+    "listed": true,
+    "name": " Kumar Chauhan",
+    "order": 100,
+    "photo": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-546ef5b301a31d0fcf88488bb8a1b9d6ddc3e910-2000x1333-png",
+        "_type": "reference"
+      }
+    },
+    "role": "Hatha Teacher",
+    "slug": {
+      "_type": "slug",
+      "current": "ayush-chauhan"
+    }
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "drafts.teacher-angela-carbone",
+    "_rev": "5030856c-9e73-49da-ab57-cbd1ee308738",
+    "_system": {
+      "base": {
+        "id": "teacher-angela-carbone",
+        "rev": "222PETl4BrGY9MPpBqLoGp"
+      }
+    },
+    "_type": "teacher",
+    "_updatedAt": "2026-10-31T17:50:07Z",
+    "bio": [
+      "I enjoy getting to know my students and building meaningful relationships. I understand that each person is unique and that they have diverse cultural backgrounds, so I strive to actively listen and empower them to be an advocate for the health and wellness goals that are important to them. I'm dedicated to providing compassionate and individualized care through patient education and evidence-based yoga therapy.",
+      "I find joy by doing almost any outdoor activity, including hiking, running, and exploring with our furbabies. I enjoy spending time with family and friends. I also strive to live mindfully and intentionally by creating uplifting routines and relaxing rituals."
+    ],
+    "certification": "National Commission on Certification of Physician Assistants",
+    "education": "University of Virginia, M.D. of Medicine",
+    "email": "angela@shivayoganiketan.com",
+    "experience": "25 years of experience",
+    "expertise": "Vinyasa Flow & Therapeutic Yoga",
+    "listed": false,
+    "name": "Angela Carbone",
+    "order": 140,
+    "role": "Yoga Teacher & Therapist",
+    "shifts": [
+      {
+        "_key": "k00000p",
+        "_type": "shift",
+        "day": "Monday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k00000q",
+        "_type": "shift",
+        "day": "Wednesday",
+        "time": "10:00 – 15:00"
+      },
+      {
+        "_key": "k00000r",
+        "_type": "shift",
+        "day": "Friday",
+        "time": "08:00 – 13:00"
+      },
+      {
+        "_key": "k00000s",
+        "_type": "shift",
+        "day": "Tuesday",
+        "time": "11:00 – 16:00"
+      },
+      {
+        "_key": "k00000t",
+        "_type": "shift",
+        "day": "Thursday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k00000u",
+        "_type": "shift",
+        "day": "Saturday",
+        "time": "07:00 – 12:00"
+      }
+    ],
+    "slug": {
+      "_type": "slug",
+      "current": "angela-carbone"
+    }
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "program-200-hrs-hatha-yoga-teacher-training",
+    "_rev": "3QMEM2bBa58tMsP0n8vwns",
+    "_system": {
+      "base": {
+        "id": "program-200-hrs-hatha-yoga-teacher-training",
+        "rev": "zbbaw4Gp2GSrUSipPNcoJF"
+      }
+    },
+    "_type": "program",
+    "_updatedAt": "2026-12-22T13:03:07Z",
+    "accommodation": "In our 200 Hrs Hatha Yoga Teacher Training we promote a yogic lifestyle — vegetarian meals and herbal teas are served three times daily (breakfast / lunch / dinner), prepared in our own equipped kitchen using filtered water.",
+    "accommodationTitle": "Our Accommodation",
+    "accreditation": "Yoga Alliance, USA",
+    "assistanceEmail": "support@shivayoganiketan.com",
+    "assistanceNote": "If you have any questions related to Registration, Payment, Visa or any other inquiry about our Yoga teacher training course, please contact us at:",
+    "assistanceTitle": "Assistance",
+    "assistanceWhatsapp": "+91-7455855666",
+    "badge": "Teacher Training · Certification",
+    "cardSummary": "A comprehensive certification rooted in classical Hatha yoga — asana, alignment, philosophy, and the art of teaching.",
+    "dates": [
+      {
+        "_key": "k000039",
+        "_type": "courseDate",
+        "period": "7th January 2027 – 3rd February 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00003a",
+        "_type": "courseDate",
+        "period": "7th February 2027 – 3rd March 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00003b",
+        "_type": "courseDate",
+        "period": "7th March 2027 – 3rd April 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00003c",
+        "_type": "courseDate",
+        "period": "7th April 2027 – 3rd May 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00003d",
+        "_type": "courseDate",
+        "period": "7th May 2027 – 3rd June 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00003e",
+        "_type": "courseDate",
+        "period": "7th June 2027 – 3rd July 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00003f",
+        "_type": "courseDate",
+        "period": "7th July 2027 – 3rd August 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00003g",
+        "_type": "courseDate",
+        "period": "7th August 2027 – 3rd September 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00003h",
+        "_type": "courseDate",
+        "period": "7th September 2027 – 3rd October 2027",
+        "price": "USD 1450"
+      }
+    ],
+    "datesTitle": "Upcoming Course Dates — Rishikesh, India",
+    "featured": true,
+    "fees": [
+      {
+        "_key": "k000036",
+        "_type": "priceRow",
+        "label": "Regular Course Price",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k000037",
+        "_type": "priceRow",
+        "label": "Booking Before One Month",
+        "price": "USD 1200"
+      },
+      {
+        "_key": "k000038",
+        "_type": "priceRow",
+        "label": "Course Price For Pair (Two)",
+        "price": "USD 2700"
+      }
+    ],
+    "feesNotes": [
+      "Special discount available for groups.",
+      "The booking amount due with the application is USD 200 (a non-refundable advance towards the course fee); the remaining fee needs to be paid on arrival."
+    ],
+    "feesTitle": "Fees & Registration",
+    "heroImage": {
+      "_type": "image",
+      "alt": "Students holding boat pose on yoga mats in a red-carpeted hall",
+      "asset": {
+        "_ref": "image-67cb7d8979dcff3ed6901af655096c96260f93e6-1600x800-png",
+        "_type": "reference"
+      }
+    },
+    "includes": [
+      "Private room with attached bathroom",
+      "Vegetarian meals (3 times a day)",
+      "Yoga course material, two yoga books, one notebook",
+      "Two outdoor tours on weekends",
+      "Comfortable accommodation",
+      "Ganges river rafting",
+      "Free Wi-Fi facility"
+    ],
+    "includesTitle": "Course Fee Includes",
+    "introParas": [
+      "Shiva Yoga Niketan runs its 200-hour Hatha Yoga Teacher Training course in compliance with Yoga Alliance (USA) standards. The purpose of running this course is that students can acquire academic knowledge along with primary yoga practice and can choose yoga as a profession. Students are encouraged by the traditional ideas of the progressive patterns of Hatha Yoga so that they can gain a deeper experience of yoga science.",
+      "There is a misconception about Hatha Yoga (Hatha Yoga Pradipika) that it has no spiritual goal, which is wrong — spiritual experiences can be achieved through the physiological yoga process of Hatha Yoga. All of us are caught in emotions like anger, greed and attachment; Hatha Yoga makes everyone free from these emotions. Hatha Yoga teaches us to stay steadfast with stability. Yoga means to unite — in Hatha Yoga we fully concentrate the mind at one point and keep the body firm through meditation and postures."
+    ],
+    "introTitle": "200 Hour Hatha Yoga Teacher Training",
+    "learnPoints": [
+      "Asana: In the morning, regular 4 hours of yoga exercises from Monday to Sunday, practising therapeutic postures and awakening the important points of the body. All information related to vinyasa will be given so that everyone can learn how to create their own vinyasa sequence.",
+      "Pranayama: Through regular pranayama practice you will feel the source of energy within yourself and be able to use that inner energy positively in your life.",
+      "Yoga nidra and meditation will also be taught to all students so they can understand the importance of relaxation and meditation with intensity and use it in their life with confidence.",
+      "You will learn the principles of Hatha Yoga through yoga postures so you can share your experience with your students and make them aware of the rules, methodology, practices and science of yoga in their class.",
+      "Mantras and bhajans will be included with daily yoga exercises so everyone can experience mental peace during the course.",
+      "Yoga philosophy includes the study of the Yoga Sutras of Patanjali, so that yoga can be used for the prevention of physical and mental disorders. Hatha Yoga Pradipika will be studied to understand the curative aspects of classical Hatha Yoga."
+    ],
+    "learnTitle": "What the 200 Hours of Hatha Yoga Provides",
+    "order": 20,
+    "registrationFee": "USD 200 (non-refundable)",
+    "schedule": [
+      {
+        "_key": "k00002s",
+        "_type": "scheduleRow",
+        "activity": "Pranayama, Kriyas & Meditation",
+        "time": "06:00am – 07:00am"
+      },
+      {
+        "_key": "k00002t",
+        "_type": "scheduleRow",
+        "activity": "Hatha Yoga Asana Practice",
+        "time": "07:30am – 09:00am"
+      },
+      {
+        "_key": "k00002u",
+        "_type": "scheduleRow",
+        "activity": "Tea Break & Breakfast Lectures",
+        "time": "09:00am – 09:30am"
+      },
+      {
+        "_key": "k00002v",
+        "_type": "scheduleRow",
+        "activity": "Yoga Principles & Philosophy",
+        "time": "09:30am – 10:30am"
+      },
+      {
+        "_key": "k00002w",
+        "_type": "scheduleRow",
+        "activity": "Anatomy Class",
+        "time": "10:30am – 11:30am"
+      },
+      {
+        "_key": "k00002x",
+        "_type": "scheduleRow",
+        "activity": "Rest & Self Study",
+        "time": "11:30am – 12:30pm"
+      },
+      {
+        "_key": "k00002y",
+        "_type": "scheduleRow",
+        "activity": "Lunch",
+        "time": "01:00pm – 02:30pm"
+      },
+      {
+        "_key": "k00002z",
+        "_type": "scheduleRow",
+        "activity": "Chanting, Meditation & Yoga Nidra",
+        "time": "02:00pm – 03:30pm"
+      },
+      {
+        "_key": "k000030",
+        "_type": "scheduleRow",
+        "activity": "Refreshing Time, Tea Break With Snacks",
+        "time": "04:00pm – 04:30pm"
+      },
+      {
+        "_key": "k000031",
+        "_type": "scheduleRow",
+        "activity": "Multi Style Yoga Practice (Vinyasa, Hatha, Iyengar Yoga)",
+        "time": "05:00pm – 06:30pm"
+      },
+      {
+        "_key": "k000032",
+        "_type": "scheduleRow",
+        "activity": "Rest Time or Sharing Knowledge",
+        "time": "06:30pm – 07:30pm"
+      },
+      {
+        "_key": "k000033",
+        "_type": "scheduleRow",
+        "activity": "Dinner Time",
+        "time": "07:30pm – 08:30pm"
+      },
+      {
+        "_key": "k000034",
+        "_type": "scheduleRow",
+        "activity": "Kirtan or Deep Meditation",
+        "time": "08:30pm – 09:30pm"
+      },
+      {
+        "_key": "k000035",
+        "_type": "scheduleRow",
+        "activity": "Lights Off",
+        "time": "10:00pm"
+      }
+    ],
+    "scheduleNote": "Program runs 7 to 8 hours a day (6 days per week). Class schedule may change according to the situation.",
+    "scheduleTitle": "Daily Schedule",
+    "showCallbackForm": true,
+    "slug": {
+      "_type": "slug",
+      "current": "200-hrs-hatha-yoga-teacher-training"
+    },
+    "tagline": "A Yoga Alliance (USA) compliant certification rooted in classical Hatha yoga — asana, pranayama, philosophy, anatomy and the art of teaching.",
+    "teachers": [
+      {
+        "_key": "k00002p",
+        "_ref": "teacher-angela-carbone",
+        "_type": "reference"
+      },
+      {
+        "_key": "k00002q",
+        "_ref": "teacher-lena-hart",
+        "_type": "reference"
+      },
+      {
+        "_key": "k00002r",
+        "_ref": "teacher-meghan-conner",
+        "_type": "reference"
+      }
+    ],
+    "title": "200 Hrs Hatha Yoga Teacher Training",
+    "topics": [
+      {
+        "_key": "k00002i",
+        "_type": "titledText",
+        "body": "Practice of the yogasanas consists of 4 hours each day from Monday to Saturday. Morning practice focuses on asanas with a therapeutic approach and opening the vital centers of the body. Students also practise the modified vinyasa flow and learn to create their own vinyasa sequences. In the evening practice they are trained in teaching methodology, and from the third week onwards they teach classes for 200-hour level students.",
+        "title": "Asanas"
+      },
+      {
+        "_key": "k00002j",
+        "_type": "titledText",
+        "body": "Practice of yogic pranayama (breath work) every day provides a solid foundation for increasing the pranic reserves within, using it positively to gain vitality at various levels and to be able to teach it skillfully in their classes.",
+        "title": "Pranayama"
+      },
+      {
+        "_key": "k00002k",
+        "_type": "titledText",
+        "body": "Yoga nidra and meditation are practised regularly to allow students to understand relaxation and meditation more deeply and to use them with confidence in their own teaching classes.",
+        "title": "Yoga Nidra & Meditation"
+      },
+      {
+        "_key": "k00002l",
+        "_type": "titledText",
+        "body": "Students study the various anatomical and physiological concepts in correlation with the yogic practices, in order to have a deeper experience of in-class explanations, methodology, alignment in positions, demonstration, cues, correction and feedback techniques of teaching.",
+        "title": "Yoga Anatomy"
+      },
+      {
+        "_key": "k00002m",
+        "_type": "titledText",
+        "body": "The in-depth study of the Yoga Sutras of Patanjali gives insights into yoga as a preventive medicine for various physical and mental disorders, forming a firm foundation for learning the therapeutic applications of yogic techniques. Hatha Yoga Pradipika is studied to learn the curative aspects of yoga and the correct classical techniques.",
+        "title": "Yoga Philosophy"
+      },
+      {
+        "_key": "k00002n",
+        "_type": "titledText",
+        "body": "Mantra chanting and bhajans add a holistic experience to the course and make students able to use them in their class teachings more effectively.",
+        "title": "Mantra & Bhajans"
+      },
+      {
+        "_key": "k00002o",
+        "_type": "titledText",
+        "body": "Yoga therapy sessions provide detailed knowledge about pathological conditions related to several common disorders and how yoga can be used to restore health and well-being, along with the importance of a yogic diet suitable from physiological, mental and spiritual perspectives.",
+        "title": "Yoga Therapy & Diet"
+      }
+    ],
+    "topicsHeading": "200 Hour Hatha Yoga Teacher Training Syllabus"
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "program-200-hrs-kundalini-yoga-teacher-training",
+    "_rev": "zbbaw4Gp2GSrUSipPNhoqf",
+    "_system": {
+      "base": {
+        "id": "program-200-hrs-kundalini-yoga-teacher-training",
+        "rev": "zbbaw4Gp2GSrUSipPNfhCL"
+      }
+    },
+    "_type": "program",
+    "_updatedAt": "2026-12-22T13:01:12Z",
+    "accommodation": "In our attempt to promote a yogic lifestyle, vegetarian meals and herbal teas are served three times daily (breakfast / lunch / dinner), prepared in our own equipped kitchen using filtered water.",
+    "accommodationTitle": "Our Accommodation",
+    "accreditation": "Yoga Alliance, USA",
+    "assistanceEmail": "support@shivayoganiketan.com",
+    "assistanceNote": "If you have any questions related to Registration, Payment, Visa or any other inquiry about our Yoga teacher training course, please contact us at:",
+    "assistanceTitle": "Assistance",
+    "assistanceWhatsapp": "+91-7455855666",
+    "badge": "Teacher Training · Certification",
+    "cardSummary": "Awaken your energy through kriyas, mantra, and meditation — a transformative training in the yoga of awareness.",
+    "dates": [
+      {
+        "_key": "k000059",
+        "_type": "courseDate",
+        "period": "7th January 2027 – 3rd February 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00005a",
+        "_type": "courseDate",
+        "period": "7th February 2027 – 3rd March 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00005b",
+        "_type": "courseDate",
+        "period": "7th March 2027 – 3rd April 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00005c",
+        "_type": "courseDate",
+        "period": "7th April 2027 – 3rd May 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00005d",
+        "_type": "courseDate",
+        "period": "7th May 2027 – 3rd June 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00005e",
+        "_type": "courseDate",
+        "period": "7th June 2027 – 3rd July 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00005f",
+        "_type": "courseDate",
+        "period": "7th July 2027 – 3rd August 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00005g",
+        "_type": "courseDate",
+        "period": "7th August 2027 – 3rd September 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00005h",
+        "_type": "courseDate",
+        "period": "7th September 2027 – 3rd October 2027",
+        "price": "USD 1450"
+      }
+    ],
+    "datesTitle": "Upcoming Course Dates — Rishikesh, India",
+    "featured": true,
+    "fees": [
+      {
+        "_key": "k000056",
+        "_type": "priceRow",
+        "label": "Regular Course Price",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k000057",
+        "_type": "priceRow",
+        "label": "Booking Before One Month",
+        "price": "USD 1200"
+      },
+      {
+        "_key": "k000058",
+        "_type": "priceRow",
+        "label": "Course Price For Pair (Two)",
+        "price": "USD 2700"
+      }
+    ],
+    "feesNotes": [
+      "Special discount available for groups.",
+      "The booking amount due with the application is USD 200 (a non-refundable advance towards the course fee); the remaining fee needs to be paid on arrival."
+    ],
+    "feesTitle": "Fees & Registration",
+    "heroImage": {
+      "_type": "image",
+      "alt": "Students in white stretching their arms wide with their teacher in a bright yoga hall",
+      "asset": {
+        "_ref": "image-65dbc6a62215b264bce240e0686f4e28a551c194-1600x1067-png",
+        "_type": "reference"
+      }
+    },
+    "includes": [
+      "Private room with attached bathroom",
+      "Vegetarian meals (3 times a day)",
+      "Yoga course material, two yoga books, one notebook",
+      "Two outdoor tours on weekends",
+      "Comfortable accommodation",
+      "Ganges river rafting",
+      "Free Wi-Fi facility"
+    ],
+    "includesTitle": "Course Fee Includes",
+    "introParas": [
+      "The 200-hour teacher training program is accredited by Yoga Alliance (USA). The purpose of running this course is that students can acquire academic knowledge along with primary yoga practice and choose yoga as their profession. Yoga is a process of continuous learning and experience — we want you to walk on the path of Yoga and experience peace and fulfilment in your life. We encourage our students to know the progressive nature of traditional yoga and the science of Kundalini; the aim is not only physical practice, but to improve life by learning the principles of yoga science.",
+      "About Kundalini — The Kundalini is a divine power, located like a serpent at the lower point of the body. As long as it stays there, the person continues to run towards worldly subjects; but when it awakens, a spiral wave seems to rise upward — a very divine experience. There are seven chakras in our body: besides the Muladhara, the six Kundalini chakras are Swadhisthana, Manipura, Anahata, Vishuddha, Ajna and Sahasrara.",
+      "One end of the Kundalini rests on the Muladhara chakra, while the other is wrapped around the spinal cord; as it moves upward, its purpose is to reach the seventh chakra, Sahasrara. If the person abandons restraint and meditation, this cycle can stop at any chakra. Continuous yoga practice, meditation and restraint can be utilised to awaken the Kundalini, and in our program all the important rules and principles for awakening it will be explained. Kundalini Yoga has had a great influence on the systems of Tantra and the Shakta community."
+    ],
+    "introTitle": "200 Hour Kundalini Yoga Teacher Training, Rishikesh India",
+    "learnPoints": [
+      "Asana: In the morning, regular 4 hours of yoga exercises from Monday to Sunday, practising therapeutic postures and awakening the important points of the body. All information related to vinyasa will be given so that everyone can learn how to create their own sequence.",
+      "Pranayama: Through regular pranayama practice you will feel the source of energy within yourself and be able to use that inner energy positively in your life.",
+      "Yoga nidra and meditation will also be taught to all students so they can understand the importance of relaxation and meditation with intensity and use it in their life with confidence.",
+      "You will learn the principles of Kundalini Yoga through yoga postures so you can share your experience with your students and make them aware of the rules, methodology, practices and science of yoga in their class.",
+      "Mantras and bhajans will be included with daily yoga exercises so everyone can experience mental peace during the course.",
+      "Yoga philosophy includes the study of the Yoga Sutras of Patanjali, so that yoga can be used for the prevention of physical and mental disorders. Hatha Yoga Pradipika will be studied to understand the curative aspects of classical Hatha Yoga."
+    ],
+    "learnTitle": "What the 200 Hours of Kundalini Yoga Provides",
+    "order": 40,
+    "registrationFee": "USD 200 (non-refundable)",
+    "schedule": [
+      {
+        "_key": "k00004s",
+        "_type": "scheduleRow",
+        "activity": "Pranayama, Kriyas & Meditation",
+        "time": "06:00am – 07:00am"
+      },
+      {
+        "_key": "k00004t",
+        "_type": "scheduleRow",
+        "activity": "Vinyasa Yoga / Fusion Yoga",
+        "time": "07:30am – 09:00am"
+      },
+      {
+        "_key": "k00004u",
+        "_type": "scheduleRow",
+        "activity": "Tea Break & Breakfast Lectures",
+        "time": "09:00am – 09:30am"
+      },
+      {
+        "_key": "k00004v",
+        "_type": "scheduleRow",
+        "activity": "Yoga Principles & Philosophy",
+        "time": "09:30am – 10:30am"
+      },
+      {
+        "_key": "k00004w",
+        "_type": "scheduleRow",
+        "activity": "Anatomy Class",
+        "time": "10:30am – 11:30am"
+      },
+      {
+        "_key": "k00004x",
+        "_type": "scheduleRow",
+        "activity": "Rest & Self Study",
+        "time": "11:30am – 12:30pm"
+      },
+      {
+        "_key": "k00004y",
+        "_type": "scheduleRow",
+        "activity": "Lunch",
+        "time": "01:00pm – 02:30pm"
+      },
+      {
+        "_key": "k00004z",
+        "_type": "scheduleRow",
+        "activity": "Chanting, Meditation & Yoga Nidra",
+        "time": "02:00pm – 03:30pm"
+      },
+      {
+        "_key": "k000050",
+        "_type": "scheduleRow",
+        "activity": "Refreshing Time, Tea Break With Snacks",
+        "time": "04:00pm – 04:30pm"
+      },
+      {
+        "_key": "k000051",
+        "_type": "scheduleRow",
+        "activity": "Multi Style Yoga Practice (Vinyasa, Hatha, Iyengar Yoga)",
+        "time": "05:00pm – 06:30pm"
+      },
+      {
+        "_key": "k000052",
+        "_type": "scheduleRow",
+        "activity": "Rest Time or Sharing Knowledge",
+        "time": "06:30pm – 07:30pm"
+      },
+      {
+        "_key": "k000053",
+        "_type": "scheduleRow",
+        "activity": "Dinner Time",
+        "time": "07:30pm – 08:30pm"
+      },
+      {
+        "_key": "k000054",
+        "_type": "scheduleRow",
+        "activity": "Kirtan or Deep Meditation",
+        "time": "08:30pm – 09:30pm"
+      },
+      {
+        "_key": "k000055",
+        "_type": "scheduleRow",
+        "activity": "Lights Off",
+        "time": "10:00pm"
+      }
+    ],
+    "scheduleNote": "Program runs 7 to 8 hours a day (6 days per week). Class schedule may change according to the situation.",
+    "scheduleTitle": "Daily Schedule",
+    "showCallbackForm": true,
+    "slug": {
+      "_type": "slug",
+      "current": "200-hrs-kundalini-yoga-teacher-training"
+    },
+    "tagline": "A Yoga Alliance (USA) accredited immersion into the science of Kundalini — awakening the divine energy within through practice, meditation and restraint.",
+    "teachers": [
+      {
+        "_key": "k00004p",
+        "_ref": "teacher-priya-sharma",
+        "_type": "reference"
+      },
+      {
+        "_key": "k00004q",
+        "_ref": "teacher-maya-tran",
+        "_type": "reference"
+      },
+      {
+        "_key": "k00004r",
+        "_ref": "teacher-angela-carbone",
+        "_type": "reference"
+      }
+    ],
+    "title": "200 Hrs Kundalini Yoga Teacher Training",
+    "topics": [
+      {
+        "_key": "k00004i",
+        "_type": "titledText",
+        "body": "Practice of the yogasanas consists of 4 hours each day from Monday to Saturday. Morning practice focuses on asanas with a therapeutic approach and opening the vital centers of the body. Students also practise the modified vinyasa flow and learn to create their own sequences. In the evening practice they are trained in teaching methodology, and from the third week onwards they teach classes for 200-hour level students.",
+        "title": "Asanas"
+      },
+      {
+        "_key": "k00004j",
+        "_type": "titledText",
+        "body": "Practice of yogic pranayama (breath work) every day provides a solid foundation for increasing the pranic reserves within, using it positively to gain vitality at various levels and to be able to teach it skillfully in their classes.",
+        "title": "Pranayama"
+      },
+      {
+        "_key": "k00004k",
+        "_type": "titledText",
+        "body": "Yoga nidra and meditation are practised regularly to allow students to understand relaxation and meditation more deeply and to use them with confidence in their own teaching classes.",
+        "title": "Yoga Nidra & Meditation"
+      },
+      {
+        "_key": "k00004l",
+        "_type": "titledText",
+        "body": "Students study the various anatomical and physiological concepts in correlation with the yogic practices, in order to have a deeper experience of in-class explanations, methodology, alignment in positions, demonstration, cues, correction and feedback techniques of teaching.",
+        "title": "Yoga Anatomy"
+      },
+      {
+        "_key": "k00004m",
+        "_type": "titledText",
+        "body": "The in-depth study of the Yoga Sutras of Patanjali gives insights into yoga as a preventive medicine for various physical and mental disorders, forming a firm foundation for learning the therapeutic applications of yogic techniques. Hatha Yoga Pradipika is studied to learn the curative aspects of yoga and the correct classical techniques.",
+        "title": "Yoga Philosophy"
+      },
+      {
+        "_key": "k00004n",
+        "_type": "titledText",
+        "body": "Mantra chanting and bhajans add a holistic experience to the course and make students able to use them in their class teachings more effectively.",
+        "title": "Mantra & Bhajans"
+      },
+      {
+        "_key": "k00004o",
+        "_type": "titledText",
+        "body": "Yoga therapy sessions provide detailed knowledge about pathological conditions related to several common disorders and how yoga can be used to restore health and well-being, along with the importance of a yogic diet suitable from physiological, mental and spiritual perspectives.",
+        "title": "Yoga Therapy & Diet"
+      }
+    ],
+    "topicsHeading": "200 Hour Kundalini Yoga Teacher Training Syllabus"
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "program-200-hrs-vinyasa-yoga-teacher-training",
+    "_rev": "3QMEM2bBa58tMsP0n8uv0e",
+    "_system": {
+      "base": {
+        "id": "program-200-hrs-vinyasa-yoga-teacher-training",
+        "rev": "3QMEM2bBa58tMsP0n8my1K"
+      }
+    },
+    "_type": "program",
+    "_updatedAt": "2026-12-22T13:02:02Z",
+    "accommodation": "In our attempt to promote a yogic lifestyle, vegetarian meals and herbal teas are served three times daily (breakfast / lunch / dinner), prepared in our own equipped kitchen using filtered water.",
+    "accommodationTitle": "Our Accommodation",
+    "accreditation": "Yoga Alliance, USA",
+    "assistanceEmail": "support@shivayoganiketan.com",
+    "assistanceNote": "If you have any questions related to Registration, Payment, Visa or any other inquiry about our Yoga teacher training course, please contact us at:",
+    "assistanceTitle": "Assistance",
+    "assistanceWhatsapp": "+91-7455855666",
+    "badge": "Teacher Training · Certification",
+    "cardSummary": "Master the flowing, breath-linked sequences of Vinyasa and learn to guide dynamic, creative classes with confidence.",
+    "dates": [
+      {
+        "_key": "k000049",
+        "_type": "courseDate",
+        "period": "7th January 2027 – 3rd February 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00004a",
+        "_type": "courseDate",
+        "period": "7th February 2027 – 3rd March 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00004b",
+        "_type": "courseDate",
+        "period": "7th March 2027 – 3rd April 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00004c",
+        "_type": "courseDate",
+        "period": "7th April 2027 – 3rd May 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00004d",
+        "_type": "courseDate",
+        "period": "7th May 2027 – 3rd June 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00004e",
+        "_type": "courseDate",
+        "period": "7th June 2027 – 3rd July 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00004f",
+        "_type": "courseDate",
+        "period": "7th July 2027 – 3rd August 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00004g",
+        "_type": "courseDate",
+        "period": "7th August 2027 – 3rd September 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00004h",
+        "_type": "courseDate",
+        "period": "7th September 2027 – 3rd October 2027",
+        "price": "USD 1450"
+      }
+    ],
+    "datesTitle": "Upcoming Course Dates — Rishikesh, India",
+    "featured": true,
+    "fees": [
+      {
+        "_key": "k000046",
+        "_type": "priceRow",
+        "label": "Regular Course Price",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k000047",
+        "_type": "priceRow",
+        "label": "Booking Before One Month",
+        "price": "USD 1200"
+      },
+      {
+        "_key": "k000048",
+        "_type": "priceRow",
+        "label": "Course Price For Pair (Two)",
+        "price": "USD 2700"
+      }
+    ],
+    "feesNotes": [
+      "Special discount available for groups.",
+      "The booking amount due with the application is USD 200 (a non-refundable advance towards the course fee); the remaining fee needs to be paid on arrival."
+    ],
+    "feesTitle": "Fees & Registration",
+    "heroImage": {
+      "_type": "image",
+      "alt": "Yoga students stretching upwards on a terrace above the hills in the morning sun",
+      "asset": {
+        "_ref": "image-409c3654f6146f34ce4f5fa032ff38a0bb5e6073-737x553-png",
+        "_type": "reference"
+      }
+    },
+    "includes": [
+      "Private room with attached bathroom",
+      "Vegetarian meals (3 times a day)",
+      "Yoga course material, two yoga books, one notebook",
+      "Two outdoor tours on weekends",
+      "Comfortable accommodation",
+      "Ganges river rafting",
+      "Free Wi-Fi facility"
+    ],
+    "includesTitle": "Course Fee Includes",
+    "introParas": [
+      "Shiva Yoga Niketan's 200-hour Vinyasa Yoga Teacher Training program is accredited by Yoga Alliance (USA). Whether you are a beginner trainee or an experienced practitioner, you can enroll for this training program. Through the ancient Gurukul teaching method you will practise the vinyasa flow on a daily basis and make changes in your thought process by gaining spiritual experiences.",
+      "Vinyasa is one of the most prominent contemporary styles of yoga, encompassing many sorts of practice — whether it is Ashtanga or Power Yoga. Vinyasa — also called 'flow' — means to organise something in a special way; for example, to improve the performance of the asanas through practice.",
+      "The beginner's version of the vinyasa is Plank → Knees, Chest, Chin → Cobra → Downward-Facing Dog. The advanced version is Plank → Chaturanga Dandasana → Upward-Facing Dog → Downward-Facing Dog. When the instructor says 'go through the vinyasa at your own pace', they mean to do a plank, chaturanga, and upward-facing dog, using your breath to measure when to move on to the next pose."
+    ],
+    "introTitle": "200 Hour Vinyasa Yoga Teacher Training, Rishikesh India",
+    "learnPoints": [
+      "Asana: In the morning, regular 4 hours of yoga exercises from Monday to Sunday, practising therapeutic postures and awakening the important points of the body. All information related to vinyasa will be given so that everyone can learn how to create their own vinyasa sequence.",
+      "Pranayama: Through regular pranayama practice you will feel the source of energy within yourself and be able to use that inner energy positively in your life.",
+      "Yoga nidra and meditation will also be taught to all students so they can understand the importance of relaxation and meditation with intensity and use it in their life with confidence.",
+      "You will learn the principles of Vinyasa Yoga through yoga postures so you can share your experience with your students and make them aware of the rules, methodology, practices and science of yoga in their class.",
+      "Mantras and bhajans will be included with daily yoga exercises so everyone can experience mental peace during the course.",
+      "Yoga philosophy includes the study of the Yoga Sutras of Patanjali, so that yoga can be used for the prevention of physical and mental disorders. Hatha Yoga Pradipika will be studied to understand the curative aspects of classical Hatha Yoga."
+    ],
+    "learnTitle": "What the 200 Hours of Vinyasa Yoga Provides",
+    "order": 30,
+    "registrationFee": "USD 200 (non-refundable)",
+    "schedule": [
+      {
+        "_key": "k00003s",
+        "_type": "scheduleRow",
+        "activity": "Pranayama, Kriyas & Meditation",
+        "time": "06:00am – 07:00am"
+      },
+      {
+        "_key": "k00003t",
+        "_type": "scheduleRow",
+        "activity": "Vinyasa Yoga / Fusion Yoga",
+        "time": "07:30am – 09:00am"
+      },
+      {
+        "_key": "k00003u",
+        "_type": "scheduleRow",
+        "activity": "Tea Break & Breakfast Lectures",
+        "time": "09:00am – 09:30am"
+      },
+      {
+        "_key": "k00003v",
+        "_type": "scheduleRow",
+        "activity": "Yoga Principles & Philosophy",
+        "time": "09:30am – 10:30am"
+      },
+      {
+        "_key": "k00003w",
+        "_type": "scheduleRow",
+        "activity": "Anatomy Class",
+        "time": "10:30am – 11:30am"
+      },
+      {
+        "_key": "k00003x",
+        "_type": "scheduleRow",
+        "activity": "Rest & Self Study",
+        "time": "11:30am – 12:30pm"
+      },
+      {
+        "_key": "k00003y",
+        "_type": "scheduleRow",
+        "activity": "Lunch",
+        "time": "01:00pm – 02:30pm"
+      },
+      {
+        "_key": "k00003z",
+        "_type": "scheduleRow",
+        "activity": "Chanting, Meditation & Yoga Nidra",
+        "time": "02:00pm – 03:30pm"
+      },
+      {
+        "_key": "k000040",
+        "_type": "scheduleRow",
+        "activity": "Refreshing Time, Tea Break With Snacks",
+        "time": "04:00pm – 04:30pm"
+      },
+      {
+        "_key": "k000041",
+        "_type": "scheduleRow",
+        "activity": "Multi Style Yoga Practice (Vinyasa, Hatha, Iyengar Yoga)",
+        "time": "05:00pm – 06:30pm"
+      },
+      {
+        "_key": "k000042",
+        "_type": "scheduleRow",
+        "activity": "Rest Time or Sharing Knowledge",
+        "time": "06:30pm – 07:30pm"
+      },
+      {
+        "_key": "k000043",
+        "_type": "scheduleRow",
+        "activity": "Dinner Time",
+        "time": "07:30pm – 08:30pm"
+      },
+      {
+        "_key": "k000044",
+        "_type": "scheduleRow",
+        "activity": "Kirtan or Deep Meditation",
+        "time": "08:30pm – 09:30pm"
+      },
+      {
+        "_key": "k000045",
+        "_type": "scheduleRow",
+        "activity": "Lights Off",
+        "time": "10:00pm"
+      }
+    ],
+    "scheduleNote": "Program runs 7 to 8 hours a day (6 days per week). Class schedule may change according to the situation.",
+    "scheduleTitle": "Daily Schedule",
+    "showCallbackForm": true,
+    "slug": {
+      "_type": "slug",
+      "current": "200-hrs-vinyasa-yoga-teacher-training"
+    },
+    "tagline": "A Yoga Alliance (USA) accredited training in the flowing, breath-linked art of Vinyasa — taught through the ancient Gurukul method in Rishikesh, India.",
+    "teachers": [
+      {
+        "_key": "k00003p",
+        "_ref": "teacher-maya-tran",
+        "_type": "reference"
+      },
+      {
+        "_key": "k00003q",
+        "_ref": "teacher-sofia-renner",
+        "_type": "reference"
+      },
+      {
+        "_key": "k00003r",
+        "_ref": "teacher-angela-carbone",
+        "_type": "reference"
+      }
+    ],
+    "title": "200 Hrs Vinyasa Yoga Teacher Training",
+    "topics": [
+      {
+        "_key": "k00003i",
+        "_type": "titledText",
+        "body": "Practice of the yogasanas consists of 4 hours each day from Monday to Saturday. Morning practice focuses on asanas with a therapeutic approach and opening the vital centers of the body. Students also practise the modified vinyasa flow and learn to create their own vinyasa sequences. In the evening practice they are trained in teaching methodology, and from the third week onwards they teach classes for 200-hour level students.",
+        "title": "Asanas"
+      },
+      {
+        "_key": "k00003j",
+        "_type": "titledText",
+        "body": "Practice of yogic pranayama (breath work) every day provides a solid foundation for increasing the pranic reserves within, using it positively to gain vitality at various levels and to be able to teach it skillfully in their classes.",
+        "title": "Pranayama"
+      },
+      {
+        "_key": "k00003k",
+        "_type": "titledText",
+        "body": "Yoga nidra and meditation are practised regularly to allow students to understand relaxation and meditation more deeply and to use them with confidence in their own teaching classes.",
+        "title": "Yoga Nidra & Meditation"
+      },
+      {
+        "_key": "k00003l",
+        "_type": "titledText",
+        "body": "Students study the various anatomical and physiological concepts in correlation with the yogic practices, in order to have a deeper experience of in-class explanations, methodology, alignment in positions, demonstration, cues, correction and feedback techniques of teaching.",
+        "title": "Yoga Anatomy"
+      },
+      {
+        "_key": "k00003m",
+        "_type": "titledText",
+        "body": "The in-depth study of the Yoga Sutras of Patanjali gives insights into yoga as a preventive medicine for various physical and mental disorders, forming a firm foundation for learning the therapeutic applications of yogic techniques. Hatha Yoga Pradipika is studied to learn the curative aspects of yoga and the correct classical techniques.",
+        "title": "Yoga Philosophy"
+      },
+      {
+        "_key": "k00003n",
+        "_type": "titledText",
+        "body": "Mantra chanting and bhajans add a holistic experience to the course and make students able to use them in their class teachings more effectively.",
+        "title": "Mantra & Bhajans"
+      },
+      {
+        "_key": "k00003o",
+        "_type": "titledText",
+        "body": "Yoga therapy sessions provide detailed knowledge about pathological conditions related to several common disorders and how yoga can be used to restore health and well-being, along with the importance of a yogic diet suitable from physiological, mental and spiritual perspectives.",
+        "title": "Yoga Therapy & Diet"
+      }
+    ],
+    "topicsHeading": "200 Hour Vinyasa Yoga Teacher Training Syllabus"
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "program-yoga-course-for-beginners",
+    "_rev": "oW7yxUhyDU88oDk1PPAMjF",
+    "_system": {
+      "base": {
+        "id": "program-yoga-course-for-beginners",
+        "rev": "zbbaw4Gp2GSrUSipPNWrD3"
+      }
+    },
+    "_type": "program",
+    "_updatedAt": "2026-12-22T13:03:58Z",
+    "accommodation": "In our attempt to promote a yogic lifestyle, vegetarian meals and herbal teas are served three times daily (breakfast / lunch / dinner), prepared in our own equipped kitchen using filtered water.",
+    "accommodationTitle": "Our Accommodation",
+    "assistanceEmail": "support@shivayoganiketan.com",
+    "assistanceNote": "If you have any questions related to Registration, Payment, Visa or any other inquiry about our Yoga teacher training course, please contact us at:",
+    "assistanceTitle": "Assistance",
+    "assistanceWhatsapp": "+91-7455855666",
+    "badge": "Foundation & Fundamentals",
+    "cardSummary": "A gentle, welcoming introduction to yoga — build a strong foundation in postures, breath, and mindful movement at your own pace.",
+    "dates": [
+      {
+        "_key": "k000029",
+        "_type": "courseDate",
+        "period": "7th January 2027 – 3rd February 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00002a",
+        "_type": "courseDate",
+        "period": "7th February 2027 – 3rd March 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00002b",
+        "_type": "courseDate",
+        "period": "7th March 2027 – 3rd April 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00002c",
+        "_type": "courseDate",
+        "period": "7th April 2027 – 3rd May 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00002d",
+        "_type": "courseDate",
+        "period": "7th May 2027 – 3rd June 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00002e",
+        "_type": "courseDate",
+        "period": "7th June 2027 – 3rd July 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00002f",
+        "_type": "courseDate",
+        "period": "7th July 2027 – 3rd August 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00002g",
+        "_type": "courseDate",
+        "period": "7th August 2027 – 3rd September 2027",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k00002h",
+        "_type": "courseDate",
+        "period": "7th September 2027 – 3rd October 2027",
+        "price": "USD 1450"
+      }
+    ],
+    "datesTitle": "Upcoming Course Dates — Rishikesh, India",
+    "duration": "4-Week Course",
+    "ethicsPoints": [
+      "You will know the ancient science given in the Patanjali Yoga Sutras, Hatha Yoga Pradipika, Swara Yoga and Bhagavad Gita.",
+      "You will be able to understand the structure of the human body through intense knowledge of pranayama, shatkarma and meditation.",
+      "You will understand the development aspects of Vedic principles and personality.",
+      "Mantra pronunciation and kirtan will be part of your daily activities.",
+      "Changes in yoga techniques according to the personality of the student can be made, so that students benefit more from the practices.",
+      "Suitable meals for physical, mental and spiritual development will be included with yoga practices.",
+      "To understand the problems of all students, presentations and question & answer sessions will be conducted.",
+      "All students should keep in mind that Shiva Yoga Niketan teaches only the traditional principles of Hatha and Raja Yoga.",
+      "Behaviour plays an important role in learning and evaluating. Students should understand the rules and community ideas suggested by the ancient sages for yoga practice.",
+      "Food prepared at Shiva Yoga Niketan is according to the ancient guidelines of Ayurveda and yoga. All students are expected to adapt their diet habits according to yoga.",
+      "All students should reach their class on time; students who do not come on time will not be allowed to attend the classes.",
+      "All students are requested to clear their dues before leaving the premises.",
+      "Accommodation facility is available with meals during the course, and only vegetarian food will be made available — no non-vegetarian meals will be provided on the premises.",
+      "All students should be mentally and physically fit before the beginning of the yoga course; if their health is not good they are advised to consult their doctor."
+    ],
+    "ethicsTitle": "Ethics and Behaviour",
+    "featured": true,
+    "fees": [
+      {
+        "_key": "k000026",
+        "_type": "priceRow",
+        "label": "Regular Course Price",
+        "price": "USD 1450"
+      },
+      {
+        "_key": "k000027",
+        "_type": "priceRow",
+        "label": "Booking Before One Month",
+        "price": "USD 1200"
+      },
+      {
+        "_key": "k000028",
+        "_type": "priceRow",
+        "label": "Course Price For Pair (Two)",
+        "price": "USD 2700"
+      }
+    ],
+    "feesNotes": [
+      "Special discount available for groups.",
+      "Remaining fees needs to be paid on arrival."
+    ],
+    "feesTitle": "Fees & Registration",
+    "heroImage": {
+      "_type": "image",
+      "alt": "Beginner yoga students sitting in a calm wooden-floored studio",
+      "asset": {
+        "_ref": "image-b8d9d35694eefdb33b2958b7286503c6f2de347f-1500x525-png",
+        "_type": "reference"
+      }
+    },
+    "includes": [
+      "Private room with attached bathroom",
+      "Vegetarian meals (3 times a day)",
+      "Yoga course material, two yoga books, one notebook",
+      "Two outdoor tours on weekends",
+      "Comfortable accommodation",
+      "Ganges river rafting",
+      "Free Wi-Fi facility"
+    ],
+    "includesTitle": "Course Fee Includes",
+    "introParas": [
+      "Shiva Yoga Niketan has developed a new yoga system for newcomers. The four-week preparatory yoga series introduces students to all the basic fundamentals of Yoga. In the present time there is a dilemma among most of us — whether yoga knowledge will be helpful, whether we will be able to do meditation, asanas and postures correctly, and whether we will understand the changes happening within the body through yoga. Keeping these questions in mind, Shiva Yoga Niketan has started a special yoga series to develop a deep yoga understanding among all.",
+      "In this yoga series students will be told how they can understand the science of life through yoga power and fulfil their living values, so that they can improve their life in a physical, moral and social manner. You will understand the history, yoga philosophy and development of yoga, and analyse the famous yoga literature in depth — discovering the goal of yoga and the practice that can help you fulfil it in your personal and professional life."
+    ],
+    "introTitle": "Yoga Course for Beginners in India",
+    "learnPoints": [
+      "During the course, with the help of asanas and different body postures, students will be told about the problems of the human body and their body abilities for better yoga performance.",
+      "With the help of right asana and postures, students will be able to understand how they can correct their shortcomings and do things with stability.",
+      "By passive stretching techniques, students will feel the energy and flexibility in their health. By applying some simple asanas, students will be able to understand and co-ordinate with the architecture of their nervous system.",
+      "With the help of regular pranayama, students will experience energy within. They will also learn the reasons for obstruction in the body's energy, and how those causes can be treated through pranayama.",
+      "Meditation power will be developed from regular yoga practice, which is necessary today for everyone. Students will be given the best advice on yoga practice and proper guidance to strengthen their body health.",
+      "With the help of philosophical and moral knowledge, students will develop awareness towards different dimensions of life so they can experience inner peace and fulfilment from within."
+    ],
+    "learnTitle": "What You Will Learn",
+    "order": 10,
+    "registrationFee": "USD 200 (non-refundable)",
+    "schedule": [
+      {
+        "_key": "k00001s",
+        "_type": "scheduleRow",
+        "activity": "Pranayama, Kriyas & Meditation",
+        "time": "06:00am – 07:00am"
+      },
+      {
+        "_key": "k00001t",
+        "_type": "scheduleRow",
+        "activity": "Hatha Yoga Asana Practice",
+        "time": "07:30am – 09:00am"
+      },
+      {
+        "_key": "k00001u",
+        "_type": "scheduleRow",
+        "activity": "Tea Break & Breakfast Lectures",
+        "time": "09:00am – 09:30am"
+      },
+      {
+        "_key": "k00001v",
+        "_type": "scheduleRow",
+        "activity": "Yoga Principles & Philosophy",
+        "time": "09:30am – 10:30am"
+      },
+      {
+        "_key": "k00001w",
+        "_type": "scheduleRow",
+        "activity": "Anatomy Class",
+        "time": "10:30am – 11:30am"
+      },
+      {
+        "_key": "k00001x",
+        "_type": "scheduleRow",
+        "activity": "Rest & Self Study",
+        "time": "11:30am – 12:30pm"
+      },
+      {
+        "_key": "k00001y",
+        "_type": "scheduleRow",
+        "activity": "Lunch",
+        "time": "01:00pm – 02:30pm"
+      },
+      {
+        "_key": "k00001z",
+        "_type": "scheduleRow",
+        "activity": "Chanting, Meditation & Yoga Nidra",
+        "time": "02:00pm – 03:30pm"
+      },
+      {
+        "_key": "k000020",
+        "_type": "scheduleRow",
+        "activity": "Refreshing Time, Tea Break With Snacks",
+        "time": "04:00pm – 04:30pm"
+      },
+      {
+        "_key": "k000021",
+        "_type": "scheduleRow",
+        "activity": "Hatha Yoga Asana Practice Including Teaching Practicums",
+        "time": "05:00pm – 06:30pm"
+      },
+      {
+        "_key": "k000022",
+        "_type": "scheduleRow",
+        "activity": "Rest Time or Sharing Knowledge",
+        "time": "06:30pm – 07:30pm"
+      },
+      {
+        "_key": "k000023",
+        "_type": "scheduleRow",
+        "activity": "Dinner Time",
+        "time": "07:30pm – 08:30pm"
+      },
+      {
+        "_key": "k000024",
+        "_type": "scheduleRow",
+        "activity": "Kirtan or Deep Meditation",
+        "time": "08:30pm – 09:30pm"
+      },
+      {
+        "_key": "k000025",
+        "_type": "scheduleRow",
+        "activity": "Lights Off",
+        "time": "10:00pm"
+      }
+    ],
+    "scheduleNote": "Program runs 7 to 8 hours a day (6 days per week). Class schedule may change according to the situation.",
+    "scheduleTitle": "Daily Schedule",
+    "showCallbackForm": true,
+    "slug": {
+      "_type": "slug",
+      "current": "yoga-course-for-beginners"
+    },
+    "tagline": "A four-week preparatory yoga series that introduces newcomers to all the basic fundamentals of yoga — asana, pranayama, meditation and philosophy.",
+    "teachers": [
+      {
+        "_key": "k00001p",
+        "_ref": "teacher-angela-carbone",
+        "_type": "reference"
+      },
+      {
+        "_key": "k00001q",
+        "_ref": "teacher-meghan-conner",
+        "_type": "reference"
+      },
+      {
+        "_key": "k00001r",
+        "_ref": "teacher-sofia-renner",
+        "_type": "reference"
+      }
+    ],
+    "title": "Yoga Course For Beginners"
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "retreat-15-days-meditation-and-yoga-retreat",
+    "_rev": "oW7yxUhyDU88oDk1PT5fe2",
+    "_system": {
+      "base": {
+        "id": "retreat-15-days-meditation-and-yoga-retreat",
+        "rev": "oW7yxUhyDU88oDk1PPAkei"
+      }
+    },
+    "_type": "retreat",
+    "_updatedAt": "2026-12-22T15:10:24Z",
+    "category": "Meditation & Yoga Retreat",
+    "dateLabel": "Year-round",
+    "featured": true,
+    "heroImage": {
+      "_type": "image",
+      "alt": "Guests making offerings together at a traditional fire ceremony (hawan)",
+      "asset": {
+        "_ref": "image-e3fe12d7eb47870b1ddfdd47bc84d1c19c47391f-960x642-png",
+        "_type": "reference"
+      }
+    },
+    "location": "Rishikesh, India",
+    "name": "15 Days Meditation & Yoga Retreat",
+    "order": 10,
+    "price": "From USD 650",
+    "slug": {
+      "_type": "slug",
+      "current": "15-days-meditation-and-yoga-retreat"
+    },
+    "tagline": "One of the most precise and affordable 15-day rejuvenating yoga experiences, offered all year round."
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "retreat-7-days-meditation-and-yoga-retreat",
+    "_rev": "zbbaw4Gp2GSrUSipPPuC65",
+    "_system": {
+      "base": {
+        "id": "retreat-7-days-meditation-and-yoga-retreat",
+        "rev": "oW7yxUhyDU88oDk1PPBOho"
+      }
+    },
+    "_type": "retreat",
+    "_updatedAt": "2026-12-22T15:10:12Z",
+    "category": "Meditation & Yoga Retreat",
+    "dateLabel": "Year-round",
+    "featured": true,
+    "heroImage": {
+      "_type": "image",
+      "alt": "Garden seating overlooking a river and wooded hills",
+      "asset": {
+        "_ref": "image-399fccf9791538b747e4524ad8f0abc1dc3db64d-800x532-png",
+        "_type": "reference"
+      }
+    },
+    "location": "Rishikesh, India",
+    "name": "7 Days Meditation & Yoga Retreat",
+    "order": 20,
+    "price": "From USD 400",
+    "slug": {
+      "_type": "slug",
+      "current": "7-days-meditation-and-yoga-retreat"
+    },
+    "tagline": "A wonderful recreating holiday for beginners and instructors — understand your body and its patterns."
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "retreat-awaken-in-the-wild",
+    "_rev": "3QMEM2bBa58tMsP0nDBGTq",
+    "_system": {
+      "base": {
+        "id": "retreat-awaken-in-the-wild",
+        "rev": "cATlFJnNRJCcLgaPw6nAcW"
+      }
+    },
+    "_type": "retreat",
+    "_updatedAt": "2026-12-22T15:10:43Z",
+    "category": "Meditation & Clean Eating",
+    "dateLabel": "January 5–12, 2027",
+    "featured": true,
+    "location": "Costa Rica",
+    "name": "Awaken in the Wild",
+    "order": 120,
+    "slug": {
+      "_type": "slug",
+      "current": "awaken-in-the-wild"
+    },
+    "tagline": "Reconnect with nature's wisdom through immersive wilderness meditation and nourishing whole foods.",
+    "time": "8:00 AM"
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "retreat-paths-of-awakening",
+    "_rev": "oW7yxUhyDU88oDk1PT66ae",
+    "_system": {
+      "base": {
+        "id": "retreat-paths-of-awakening",
+        "rev": "cATlFJnNRJCcLgaPw6nAcW"
+      }
+    },
+    "_type": "retreat",
+    "_updatedAt": "2026-12-22T15:10:46Z",
+    "category": "Mindful Movement",
+    "dateLabel": "January 5–12, 2027",
+    "featured": true,
+    "location": "Costa Rica",
+    "name": "Paths of Awakening",
+    "order": 130,
+    "slug": {
+      "_type": "slug",
+      "current": "paths-of-awakening"
+    },
+    "tagline": "Walk the ancient paths of mindful movement and discover your own quiet centre.",
+    "time": "8:00 AM"
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "retreat-roots-of-stillness",
+    "_rev": "3QMEM2bBa58tMsP0nD7F7O",
+    "_system": {
+      "base": {
+        "id": "retreat-roots-of-stillness",
+        "rev": "cATlFJnNRJCcLgaPw6nAcW"
+      }
+    },
+    "_type": "retreat",
+    "_updatedAt": "2026-12-22T15:07:37Z",
+    "category": "Yoga & Meditation",
+    "dateLabel": "September 18–24, 2027",
+    "featured": true,
+    "location": "Tuscany, Italy",
+    "name": "Roots of Stillness",
+    "order": 100,
+    "slug": {
+      "_type": "slug",
+      "current": "roots-of-stillness"
+    },
+    "tagline": "Join volunteers to prepare and serve meals to families in need.",
+    "time": "12:00 PM"
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "retreat-sacred-flow",
+    "_rev": "oW7yxUhyDU88oDk1PT7kKo",
+    "_system": {
+      "base": {
+        "id": "retreat-sacred-flow",
+        "rev": "cATlFJnNRJCcLgaPw6nAcW"
+      }
+    },
+    "_type": "retreat",
+    "_updatedAt": "2026-12-22T15:11:58Z",
+    "category": "Intuitive Movement",
+    "dateLabel": "October 10–17, 2027",
+    "featured": true,
+    "location": "Bali, Indonesia",
+    "name": "Sacred Flow",
+    "order": 110,
+    "slug": {
+      "_type": "slug",
+      "current": "sacred-flow"
+    },
+    "tagline": "Surrender to the rhythm of intuitive movement and find freedom in your practice.",
+    "time": "9:00 AM"
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "retreat-the-inner-horizon",
+    "_rev": "zbbaw4Gp2GSrUSipPPuspZ",
+    "_system": {
+      "base": {
+        "id": "retreat-the-inner-horizon",
+        "rev": "cATlFJnNRJCcLgaPw6nAcW"
+      }
+    },
+    "_type": "retreat",
+    "_updatedAt": "2026-12-22T15:11:09Z",
+    "category": "Spiritual Exploration",
+    "dateLabel": "November 2–7, 2027",
+    "featured": true,
+    "location": "Sedona, USA",
+    "name": "The Inner Horizon",
+    "order": 150,
+    "slug": {
+      "_type": "slug",
+      "current": "the-inner-horizon"
+    },
+    "tagline": "Journey to the edge of the self through sacred ceremony and spirit-led exploration.",
+    "time": "9:30 AM"
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "retreat-winter-of-presence",
+    "_rev": "3QMEM2bBa58tMsP0nDBeCs",
+    "_system": {
+      "base": {
+        "id": "retreat-winter-of-presence",
+        "rev": "cATlFJnNRJCcLgaPw6nAcW"
+      }
+    },
+    "_type": "retreat",
+    "_updatedAt": "2026-12-22T15:10:58Z",
+    "category": "Yin Yoga & Mindfulness",
+    "dateLabel": "December 12–16, 2027",
+    "featured": true,
+    "location": "Lapland, Finland",
+    "name": "Winter of Presence",
+    "order": 140,
+    "slug": {
+      "_type": "slug",
+      "current": "winter-of-presence"
+    },
+    "tagline": "Let the stillness of winter guide you inward through gentle yin yoga and mindfulness practice.",
+    "time": "10:00 AM"
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "teacher-angela-carbone",
+    "_rev": "cATlFJnNRJCcLgaPw6nAcW",
+    "_type": "teacher",
+    "_updatedAt": "2026-10-31T17:47:25Z",
+    "bio": [
+      "I enjoy getting to know my students and building meaningful relationships. I understand that each person is unique and that they have diverse cultural backgrounds, so I strive to actively listen and empower them to be an advocate for the health and wellness goals that are important to them. I'm dedicated to providing compassionate and individualized care through patient education and evidence-based yoga therapy.",
+      "I find joy by doing almost any outdoor activity, including hiking, running, and exploring with our furbabies. I enjoy spending time with family and friends. I also strive to live mindfully and intentionally by creating uplifting routines and relaxing rituals."
+    ],
+    "certification": "National Commission on Certification of Physician Assistants",
+    "education": "University of Virginia, M.D. of Medicine",
+    "email": "angela@shivayoganiketan.com",
+    "experience": "25 years of experience",
+    "expertise": "Vinyasa Flow & Therapeutic Yoga",
+    "listed": false,
+    "name": "Angela Carbone",
+    "order": 140,
+    "role": "Yoga Teacher & Therapist",
+    "shifts": [
+      {
+        "_key": "k00000p",
+        "_type": "shift",
+        "day": "Monday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k00000q",
+        "_type": "shift",
+        "day": "Wednesday",
+        "time": "10:00 – 15:00"
+      },
+      {
+        "_key": "k00000r",
+        "_type": "shift",
+        "day": "Friday",
+        "time": "08:00 – 13:00"
+      },
+      {
+        "_key": "k00000s",
+        "_type": "shift",
+        "day": "Tuesday",
+        "time": "11:00 – 16:00"
+      },
+      {
+        "_key": "k00000t",
+        "_type": "shift",
+        "day": "Thursday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k00000u",
+        "_type": "shift",
+        "day": "Saturday",
+        "time": "07:00 – 12:00"
+      }
+    ],
+    "slug": {
+      "_type": "slug",
+      "current": "angela-carbone"
+    }
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "teacher-gokul-bisht",
+    "_rev": "zbbaw4Gp2GSrUSipPNLkvV",
+    "_system": {
+      "base": {
+        "id": "teacher-gokul-bisht",
+        "rev": "cATlFJnNRJCcLgaPw6nAcW"
+      }
+    },
+    "_type": "teacher",
+    "_updatedAt": "2026-12-22T12:15:12Z",
+    "bio": [
+      "Gokul teaches the anatomy and physiology modules of our teacher training courses. He helps students understand how the body moves in each asana, how to practise safely, and how to adapt postures for different bodies and abilities.",
+      "His classes connect modern anatomy with traditional yogic knowledge, so that students leave able to teach with both confidence and care."
+    ],
+    "certification": "Yoga Alliance (to be confirmed)",
+    "education": "Traditional yoga training, Rishikesh (to be confirmed)",
+    "experience": "Senior faculty at Shiva Yoga Niketan",
+    "expertise": "Yoga Anatomy & Physiology",
+    "listed": true,
+    "name": "Gokul Bisht",
+    "order": 20,
+    "photo": {
+      "_type": "image",
+      "alt": "Gokul Bisht, anatomy and physiology teacher at Shiva Yoga Niketan",
+      "asset": {
+        "_ref": "image-53ca006185af840990c09fe038dd5a6abc11927e-420x523-png",
+        "_type": "reference"
+      }
+    },
+    "role": "Anatomy & Physiology Teacher",
+    "shifts": [
+      {
+        "_key": "k000007",
+        "_type": "shift",
+        "day": "Monday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k000008",
+        "_type": "shift",
+        "day": "Wednesday",
+        "time": "10:00 – 15:00"
+      },
+      {
+        "_key": "k000009",
+        "_type": "shift",
+        "day": "Friday",
+        "time": "08:00 – 13:00"
+      },
+      {
+        "_key": "k00000a",
+        "_type": "shift",
+        "day": "Tuesday",
+        "time": "11:00 – 16:00"
+      },
+      {
+        "_key": "k00000b",
+        "_type": "shift",
+        "day": "Thursday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k00000c",
+        "_type": "shift",
+        "day": "Saturday",
+        "time": "07:00 – 12:00"
+      }
+    ],
+    "slug": {
+      "_type": "slug",
+      "current": "gokul-bisht"
+    }
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "teacher-gopal",
+    "_rev": "oW7yxUhyDU88oDk1POa5tX",
+    "_system": {
+      "base": {
+        "id": "teacher-gopal",
+        "rev": "cATlFJnNRJCcLgaPw6nAcW"
+      }
+    },
+    "_type": "teacher",
+    "_updatedAt": "2026-12-22T12:17:09Z",
+    "bio": [
+      "Gopal is a Hatha Yoga master whose teaching draws on the classical texts, including the Hatha Yoga Pradipika. His classes combine asana, pranayama, shatkarma and meditation as one complete, integrated practice.",
+      "Patient and grounded, he guides students of every level to find steadiness and ease in their practice."
+    ],
+    "certification": "Yoga Alliance (to be confirmed)",
+    "education": "Traditional yoga training, Rishikesh (to be confirmed)",
+    "experience": "Senior faculty at Shiva Yoga Niketan",
+    "expertise": "Traditional Hatha Yoga",
+    "listed": true,
+    "name": "Gopal",
+    "order": 40,
+    "photo": {
+      "_type": "image",
+      "alt": "Gopal, Hatha yoga master at Shiva Yoga Niketan",
+      "asset": {
+        "_ref": "image-72dd7b4cfce08e8472fffa906e842ceee81f1cec-419x546-png",
+        "_type": "reference"
+      }
+    },
+    "role": "Hatha Yoga Master",
+    "shifts": [
+      {
+        "_key": "k00000j",
+        "_type": "shift",
+        "day": "Monday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k00000k",
+        "_type": "shift",
+        "day": "Wednesday",
+        "time": "10:00 – 15:00"
+      },
+      {
+        "_key": "k00000l",
+        "_type": "shift",
+        "day": "Friday",
+        "time": "08:00 – 13:00"
+      },
+      {
+        "_key": "k00000m",
+        "_type": "shift",
+        "day": "Tuesday",
+        "time": "11:00 – 16:00"
+      },
+      {
+        "_key": "k00000n",
+        "_type": "shift",
+        "day": "Thursday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k00000o",
+        "_type": "shift",
+        "day": "Saturday",
+        "time": "07:00 – 12:00"
+      }
+    ],
+    "slug": {
+      "_type": "slug",
+      "current": "gopal"
+    }
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "teacher-lena-hart",
+    "_rev": "cATlFJnNRJCcLgaPw6nAcW",
+    "_type": "teacher",
+    "_updatedAt": "2026-10-31T17:47:25Z",
+    "bio": [
+      "I came to yoga through dance, and that background informs the fluid, expressive way I teach. My classes feel more like moving meditations than structured exercise sessions. I want each student to find their own rhythm and trust their body's inner wisdom.",
+      "In my free time I choreograph community dance events, paint watercolours, and walk barefoot along the coast whenever I can. Nature is my greatest teacher, and I try to weave its rhythms into every class I lead."
+    ],
+    "certification": "Yoga Alliance – RYT-500, Prenatal Yoga Certified",
+    "education": "Chopra Center for Wellbeing – Primordial Sound Meditation",
+    "email": "lena@shivayoganiketan.com",
+    "experience": "14 years of experience",
+    "expertise": "Dance-Informed Yoga & Prenatal Yoga",
+    "listed": false,
+    "name": "Lena Hart",
+    "order": 170,
+    "role": "Yoga Teacher & Therapist",
+    "shifts": [
+      {
+        "_key": "k000017",
+        "_type": "shift",
+        "day": "Wednesday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k000018",
+        "_type": "shift",
+        "day": "Friday",
+        "time": "08:00 – 13:00"
+      },
+      {
+        "_key": "k000019",
+        "_type": "shift",
+        "day": "Sunday",
+        "time": "10:00 – 13:00"
+      },
+      {
+        "_key": "k00001a",
+        "_type": "shift",
+        "day": "Monday",
+        "time": "07:30 – 12:30"
+      },
+      {
+        "_key": "k00001b",
+        "_type": "shift",
+        "day": "Thursday",
+        "time": "10:00 – 15:00"
+      },
+      {
+        "_key": "k00001c",
+        "_type": "shift",
+        "day": "Saturday",
+        "time": "09:00 – 12:00"
+      }
+    ],
+    "slug": {
+      "_type": "slug",
+      "current": "lena-hart"
+    }
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "teacher-maya-tran",
+    "_rev": "cATlFJnNRJCcLgaPw6nAcW",
+    "_type": "teacher",
+    "_updatedAt": "2026-10-31T17:47:25Z",
+    "bio": [
+      "Growing up immersed in two cultures taught me how powerful it is to find common ground through shared practices. Yoga gave me that bridge. My teaching draws on classical Hatha roots while integrating modern anatomy and trauma-sensitive principles.",
+      "Outside the mat I am passionate about herbalism, sound healing, and community building. I host monthly women's circles and seasonal fire ceremonies that help people reconnect with themselves and each other in deeply meaningful ways."
+    ],
+    "certification": "Trauma-Sensitive Yoga Facilitator – TCTSY",
+    "education": "Sivananda Yoga Vedanta Centre – Advanced Teachers Training",
+    "email": "maya@shivayoganiketan.com",
+    "experience": "16 years of experience",
+    "expertise": "Hatha Yoga & Trauma-Sensitive Practice",
+    "listed": false,
+    "name": "Maya Tran",
+    "order": 180,
+    "role": "Yoga Teacher & Therapist",
+    "shifts": [
+      {
+        "_key": "k00001d",
+        "_type": "shift",
+        "day": "Monday",
+        "time": "06:30 – 11:30"
+      },
+      {
+        "_key": "k00001e",
+        "_type": "shift",
+        "day": "Wednesday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k00001f",
+        "_type": "shift",
+        "day": "Friday",
+        "time": "07:00 – 12:00"
+      },
+      {
+        "_key": "k00001g",
+        "_type": "shift",
+        "day": "Tuesday",
+        "time": "10:00 – 15:00"
+      },
+      {
+        "_key": "k00001h",
+        "_type": "shift",
+        "day": "Thursday",
+        "time": "08:00 – 13:00"
+      },
+      {
+        "_key": "k00001i",
+        "_type": "shift",
+        "day": "Saturday",
+        "time": "07:00 – 10:00"
+      }
+    ],
+    "slug": {
+      "_type": "slug",
+      "current": "maya-tran"
+    }
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "teacher-meghan-conner",
+    "_rev": "cATlFJnNRJCcLgaPw6nAcW",
+    "_type": "teacher",
+    "_updatedAt": "2026-10-31T17:47:25Z",
+    "bio": [
+      "My yoga journey began in my early twenties during a period of significant personal change. Through consistent practice I discovered how much yoga could offer beyond physical flexibility — it became my anchor in mindfulness and self-compassion. I now bring that transformative power to each of my students, guiding them with patience and warmth.",
+      "Outside the studio, I love swimming, cooking plant-based meals, and reading. I believe that everything we do off the mat informs our practice, and I encourage my students to cultivate curiosity in every area of their lives."
+    ],
+    "certification": "Yoga Alliance – E-RYT 500, YACEP",
+    "education": "Kripalu School of Yoga & Health, RYT-500",
+    "email": "meghan@shivayoganiketan.com",
+    "experience": "18 years of experience",
+    "expertise": "Restorative Yoga & Mindful Movement",
+    "listed": false,
+    "name": "Meghan Conner",
+    "order": 150,
+    "role": "Yoga Teacher & Therapist",
+    "shifts": [
+      {
+        "_key": "k00000v",
+        "_type": "shift",
+        "day": "Tuesday",
+        "time": "08:00 – 13:00"
+      },
+      {
+        "_key": "k00000w",
+        "_type": "shift",
+        "day": "Thursday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k00000x",
+        "_type": "shift",
+        "day": "Saturday",
+        "time": "07:00 – 12:00"
+      },
+      {
+        "_key": "k00000y",
+        "_type": "shift",
+        "day": "Monday",
+        "time": "10:00 – 15:00"
+      },
+      {
+        "_key": "k00000z",
+        "_type": "shift",
+        "day": "Wednesday",
+        "time": "11:00 – 16:00"
+      },
+      {
+        "_key": "k000010",
+        "_type": "shift",
+        "day": "Friday",
+        "time": "08:30 – 13:30"
+      }
+    ],
+    "slug": {
+      "_type": "slug",
+      "current": "meghan-conner"
+    }
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "teacher-priya-sharma",
+    "_rev": "cATlFJnNRJCcLgaPw6nAcW",
+    "_type": "teacher",
+    "_updatedAt": "2026-10-31T17:47:25Z",
+    "bio": [
+      "My relationship with yoga started at age seven in Chennai, where I studied traditional Ashtanga under my grandmother's guidance. Those early years instilled in me a deep reverence for the practice as a whole life system — not just a physical discipline. I bring that reverence to every class I teach.",
+      "I am also a certified Ayurvedic nutrition consultant, and I love integrating dietary and lifestyle wisdom into my teachings. Real transformation happens when we align our bodies, minds, and daily habits with the natural world around us."
+    ],
+    "certification": "Yoga Alliance – E-RYT 500 & Ayurvedic Wellness Counselor",
+    "education": "SVYASA University, Bangalore – Bachelor of Yogic Sciences",
+    "email": "priya@shivayoganiketan.com",
+    "experience": "29 years of experience",
+    "expertise": "Ashtanga Yoga & Ayurvedic Integration",
+    "listed": false,
+    "name": "Priya Sharma",
+    "order": 190,
+    "role": "Yoga Teacher & Therapist",
+    "shifts": [
+      {
+        "_key": "k00001j",
+        "_type": "shift",
+        "day": "Tuesday",
+        "time": "07:00 – 12:00"
+      },
+      {
+        "_key": "k00001k",
+        "_type": "shift",
+        "day": "Thursday",
+        "time": "08:00 – 13:00"
+      },
+      {
+        "_key": "k00001l",
+        "_type": "shift",
+        "day": "Saturday",
+        "time": "06:30 – 11:30"
+      },
+      {
+        "_key": "k00001m",
+        "_type": "shift",
+        "day": "Monday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k00001n",
+        "_type": "shift",
+        "day": "Wednesday",
+        "time": "10:00 – 15:00"
+      },
+      {
+        "_key": "k00001o",
+        "_type": "shift",
+        "day": "Friday",
+        "time": "07:30 – 12:30"
+      }
+    ],
+    "slug": {
+      "_type": "slug",
+      "current": "priya-sharma"
+    }
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "teacher-raj-singh",
+    "_rev": "zbbaw4Gp2GSrUSipPNKPKH",
+    "_system": {
+      "base": {
+        "id": "teacher-raj-singh",
+        "rev": "oW7yxUhyDU88oDk1POQz00"
+      }
+    },
+    "_type": "teacher",
+    "_updatedAt": "2026-12-22T12:13:52Z",
+    "bio": [
+      "Raj leads the daily Hatha and Ashtanga practice at Shiva Yoga Niketan. His classes focus on precise alignment, steady breath and building the strength and discipline that a lifelong practice needs — always taught in the traditional way, step by step.",
+      "Outside the shala Raj enjoys early-morning walks along the Ganges and time in the Himalayan foothills, and believes that a calm, simple daily routine is the foundation of every good practice."
+    ],
+    "certification": "Yoga Alliance (to be confirmed)",
+    "education": "Traditional yoga training, Rishikesh (to be confirmed)",
+    "experience": "Senior faculty at Shiva Yoga Niketan",
+    "expertise": "Hatha & Ashtanga Yoga",
+    "listed": true,
+    "name": "Raj Singh ",
+    "order": 10,
+    "photo": {
+      "_type": "image",
+      "alt": "Raj Singh, Hatha and Ashtanga yoga teacher at Shiva Yoga Niketan",
+      "asset": {
+        "_ref": "image-838c24446cbcedfb29dd8c220d25e27bf00c6c98-320x320-png",
+        "_type": "reference"
+      }
+    },
+    "role": "Hatha & Ashtanga Teacher",
+    "shifts": [
+      {
+        "_key": "k000001",
+        "_type": "shift",
+        "day": "Monday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k000002",
+        "_type": "shift",
+        "day": "Wednesday",
+        "time": "10:00 – 15:00"
+      },
+      {
+        "_key": "k000003",
+        "_type": "shift",
+        "day": "Friday",
+        "time": "08:00 – 13:00"
+      },
+      {
+        "_key": "k000004",
+        "_type": "shift",
+        "day": "Tuesday",
+        "time": "11:00 – 16:00"
+      },
+      {
+        "_key": "k000005",
+        "_type": "shift",
+        "day": "Thursday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k000006",
+        "_type": "shift",
+        "day": "Saturday",
+        "time": "07:00 – 12:00"
+      }
+    ],
+    "slug": {
+      "_type": "slug",
+      "current": "raj-singh"
+    }
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "teacher-shashank-badoni",
+    "_rev": "oW7yxUhyDU88oDk1POXeka",
+    "_system": {
+      "base": {
+        "id": "teacher-shashank-badoni",
+        "rev": "cATlFJnNRJCcLgaPw6nAcW"
+      }
+    },
+    "_type": "teacher",
+    "_updatedAt": "2026-12-22T12:16:10Z",
+    "bio": [
+      "Shashank joins Shiva Yoga Niketan as guest faculty for yoga philosophy. His lectures explore the Yoga Sutras of Patanjali, the Bhagavad Gita and the wider Vedic tradition, and how their teachings apply to modern life.",
+      "Known for lively discussion and open questions, he encourages students to think deeply and experience philosophy as a living practice rather than theory."
+    ],
+    "certification": "Yoga Alliance (to be confirmed)",
+    "education": "Traditional yoga training, Rishikesh (to be confirmed)",
+    "experience": "Senior faculty at Shiva Yoga Niketan",
+    "expertise": "Yoga Philosophy",
+    "listed": true,
+    "name": "Shashank Badoni",
+    "order": 30,
+    "photo": {
+      "_type": "image",
+      "alt": "Shashank Badoni, philosophy guest faculty at Shiva Yoga Niketan",
+      "asset": {
+        "_ref": "image-f705a928c3c10114e03c2e4dbe20bbdbc5b47328-513x720-png",
+        "_type": "reference"
+      }
+    },
+    "role": "Eclectic Philosopher · Guest Faculty",
+    "shifts": [
+      {
+        "_key": "k00000d",
+        "_type": "shift",
+        "day": "Monday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k00000e",
+        "_type": "shift",
+        "day": "Wednesday",
+        "time": "10:00 – 15:00"
+      },
+      {
+        "_key": "k00000f",
+        "_type": "shift",
+        "day": "Friday",
+        "time": "08:00 – 13:00"
+      },
+      {
+        "_key": "k00000g",
+        "_type": "shift",
+        "day": "Tuesday",
+        "time": "11:00 – 16:00"
+      },
+      {
+        "_key": "k00000h",
+        "_type": "shift",
+        "day": "Thursday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k00000i",
+        "_type": "shift",
+        "day": "Saturday",
+        "time": "07:00 – 12:00"
+      }
+    ],
+    "slug": {
+      "_type": "slug",
+      "current": "shashank-badoni"
+    }
+  },
+  {
+    "_createdAt": "2026-10-31T17:47:25Z",
+    "_id": "teacher-sofia-renner",
+    "_rev": "cATlFJnNRJCcLgaPw6nAcW",
+    "_type": "teacher",
+    "_updatedAt": "2026-10-31T17:47:25Z",
+    "bio": [
+      "My practice is rooted in the Iyengar tradition, which emphasises precision, alignment, and the use of props to bring the full benefits of postures to every body. I love working with students of all abilities, adapting my teaching to meet each person exactly where they are — whether beginners or experienced practitioners.",
+      "When I am not teaching, you will find me in my garden, practising tai chi at sunrise, or writing about holistic health. I believe that stillness is one of the most radical acts of self-care, and I strive to create that space for every student."
+    ],
+    "certification": "International Yoga Teachers Association – Certified Instructor",
+    "education": "BKS Iyengar Yoga Institute, Pune – Certified Teacher",
+    "email": "sofia@shivayoganiketan.com",
+    "experience": "21 years of experience",
+    "expertise": "Iyengar Yoga & Somatic Therapy",
+    "listed": false,
+    "name": "Sofia Renner",
+    "order": 160,
+    "role": "Yoga Teacher & Therapist",
+    "shifts": [
+      {
+        "_key": "k000011",
+        "_type": "shift",
+        "day": "Monday",
+        "time": "07:00 – 12:00"
+      },
+      {
+        "_key": "k000012",
+        "_type": "shift",
+        "day": "Wednesday",
+        "time": "08:00 – 13:00"
+      },
+      {
+        "_key": "k000013",
+        "_type": "shift",
+        "day": "Friday",
+        "time": "10:00 – 15:00"
+      },
+      {
+        "_key": "k000014",
+        "_type": "shift",
+        "day": "Tuesday",
+        "time": "09:00 – 14:00"
+      },
+      {
+        "_key": "k000015",
+        "_type": "shift",
+        "day": "Thursday",
+        "time": "11:00 – 16:00"
+      },
+      {
+        "_key": "k000016",
+        "_type": "shift",
+        "day": "Saturday",
+        "time": "08:00 – 11:00"
+      }
+    ],
+    "slug": {
+      "_type": "slug",
+      "current": "sofia-renner"
+    }
+  }
+]
