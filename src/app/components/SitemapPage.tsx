@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import { useCms } from "../cms/useCms";
-import { Breadcrumbs } from "./SiteExtras";
 
 const GROUPS: { title: string; links: { to: string; label: string }[] }[] = [
   {
@@ -46,27 +45,21 @@ const GROUPS: { title: string; links: { to: string; label: string }[] }[] = [
       { to: "/teachers/gokul-bisht", label: "Gokul Bisht" },
       { to: "/teachers/shashank-badoni", label: "Shashank Badoni" },
       { to: "/teachers/gopal", label: "Gopal" },
-      { to: "/teachers/angela-carbone", label: "Angela Carbone" },
-      { to: "/teachers/meghan-conner", label: "Meghan Conner" },
-      { to: "/teachers/sofia-renner", label: "Sofia Renner" },
-      { to: "/teachers/lena-hart", label: "Lena Hart" },
-      { to: "/teachers/maya-tran", label: "Maya Tran" },
-      { to: "/teachers/priya-sharma", label: "Priya Sharma" },
     ],
   },
   {
     title: "Journal",
     links: [
       { to: "/blog", label: "Blog & Journal" },
-      { to: "/blog/wound-care-rehab-recovery-1", label: "Wound Care Plays a Major Role in Rehab and Recovery" },
-      { to: "/blog/three-years-post-injury-1", label: "Three Years Post Injury: Persistence and Progress" },
-      { to: "/blog/life-devoted-helping-others-1", label: "A Life Devoted to Helping Others Overcome Adversity" },
-      { to: "/blog/wound-care-rehab-recovery-2", label: "9 Best Electric Toothbrushes For Perfect At-Home Teeth Cleaning" },
-      { to: "/blog/three-years-post-injury-2", label: "How Mindful Movement Rewires the Nervous System" },
-      { to: "/blog/life-devoted-helping-others-2", label: "The Ancient Practice That Rewires Modern Minds" },
-      { to: "/blog/wound-care-rehab-recovery-3", label: "Collaboration between Different Ideas of Environment" },
-      { to: "/blog/three-years-post-injury-3", label: "Why Silence is the Most Underrated Healing Tool" },
-      { to: "/blog/life-devoted-helping-others-3", label: "Gratitude Practices for a More Meaningful Response" },
+      { to: "/blog/gentle-yoga-for-older-beginners", label: "Gentle Yoga for Older Beginners: How to Start Safely" },
+      { to: "/blog/returning-to-yoga-after-a-break", label: "Returning to Yoga After a Break: A Patient Four-Week Plan" },
+      { to: "/blog/gurukul-way-learning-yoga-together", label: "Learning Yoga Together: What the Gurukul Way Teaches" },
+      { to: "/blog/simple-morning-yoga-routine", label: "A Simple Morning Yoga Routine You Can Keep" },
+      { to: "/blog/moving-with-the-breath-vinyasa", label: "Moving With the Breath: The Heart of Vinyasa" },
+      { to: "/blog/hand-mudras-meditation-where-to-begin", label: "Hand Mudras in Meditation: Where to Begin" },
+      { to: "/blog/practising-yoga-outdoors", label: "Practising Yoga Outdoors: What to Know Before You Roll Out the Mat" },
+      { to: "/blog/silence-in-a-yoga-retreat", label: "Why Silence Belongs in a Yoga Retreat" },
+      { to: "/blog/five-minute-gratitude-practice", label: "A Five-Minute Gratitude Practice to Close Your Day" },
     ],
   },
   {
@@ -90,34 +83,33 @@ export default function SitemapPage() {
   };
   const groups = GROUPS.map((g) => (dynamic[g.title] ? { ...g, links: [g.links[0], ...dynamic[g.title]!] } : g));
   return (
-    <main className="bg-[#f8f3ed]">
-      <Breadcrumbs />
+    <div className="bg-[#f8f3ed]">
 
-      <section className="px-4 sm:px-6 lg:px-10 pt-8 lg:pt-12 pb-6 lg:pb-10">
-        <div className="max-w-[1280px] mx-auto flex flex-col gap-4">
-          <h1 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[36px] sm:text-[52px] lg:text-[72px] tracking-[-2px] lg:tracking-[-4px] leading-[1.05]">
+      <section className="sec">
+        <div className="wrap flex flex-col gap-4">
+          <h1 className="t-h1-long text-[#151515]">
             Sitemap
           </h1>
-          <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[15px] lg:text-[18px] leading-[1.8] max-w-[640px]">
+          <p className="t-body text-[#434a4a] max-w-[640px]">
             Every page of Shiva Yoga Niketan in one place. Choose a section below to jump straight
             to what you&rsquo;re looking for.
           </p>
         </div>
       </section>
 
-      <section className="px-4 sm:px-6 lg:px-10 pb-16 sm:pb-20 lg:pb-[120px]">
-        <div className="max-w-[1280px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      <section className="sec">
+        <div className="wrap grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {groups.map((group) => (
             <div key={group.title} className="bg-white rounded-[20px] border border-[#e8e0d8] p-6 lg:p-8 flex flex-col gap-4">
-              <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[18px] lg:text-[22px] tracking-[1px] uppercase">
+              <h2 className="t-eyebrow text-[#151515]">
                 {group.title}
               </h2>
-              <nav className="flex flex-col gap-2.5" aria-label={group.title}>
+              <nav className="flex flex-col gap-2.5" aria-label={`${group.title} pages`}>
                 {group.links.map((l) => (
                   <Link
                     key={l.to}
                     to={l.to}
-                    className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] leading-[1.6] hover:text-[#074240] transition-colors"
+                    className="t-small text-[#434a4a] hover:text-[#074240] transition-colors"
                   >
                     {l.label}
                   </Link>
@@ -127,6 +119,6 @@ export default function SitemapPage() {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

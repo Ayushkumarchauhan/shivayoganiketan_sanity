@@ -3,15 +3,14 @@ import { useCms } from "../cms/useCms";
 import { RichText } from "../cms/RichText";
 import type { PortableTextBlock } from "@portabletext/react";
 import { useParams, Link, useNavigate } from "react-router";
+import { CalendarDays, MapPin } from "lucide-react";
+import { DatePicker, PageHero, PrevNext, TimePicker } from "./Kit";
 import { SITE, submitForm, Honeypot, FormError, usePageMeta, useJsonLd, absUrl } from "./SiteExtras";
 import NotFoundPage from "./NotFoundPage";
-import svgPaths from "../../imports/OpenRetreat/svg-6kr3we1r79";
 import { SelectMenu } from "./ZenShared";
-import { LCP } from "./imagePlaceholder";
 import { RETREAT_IMAGES } from "./siteImages";
 
 // ─── Images ──────────────────────────────────────────────────────────────────
-import imgTexture from "../../assets/site/texture-soft.webp";
 import imgBooking from "../../assets/site/retreat-booking.webp";
 
 // Retreat-specific hero images
@@ -38,6 +37,7 @@ interface RetreatData {
   nextSlug?: string;
   // Optional — filled from Sanity when available.
   price?: string;
+  prices?: { label: string; price: string }[];
   description?: PortableTextBlock[];
   organizer?: string;
   venueName?: string;
@@ -131,9 +131,6 @@ export const ALL_RETREATS: RetreatData[] = [
   },
 ];
 
-// ─── Arrow SVG data ───────────────────────────────────────────────────────────
-const ARROW_RIGHT = svgPaths.pb429800;
-const ARROW_LEFT  = svgPaths.p37389300;
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 // "September 18–24, 2027" / "December 12–16, 2027" → ISO start/end dates for schema.org.
@@ -151,7 +148,12 @@ function parseDateRange(label: string): { startDate?: string; endDate?: string }
 // ── Content source: Sanity when published, otherwise the built-in ALL_RETREATS ──
 const HERO_FALLBACKS = [imgCard1, imgCard2, imgCard3, imgCard4, imgCard5, imgCard6];
 
-function useRetreatList(): RetreatData[] {
+/** Last day of a retreat ("2027-09-24"), from its end date or from the date text. Undefined = year-round. */
+export function retreatEnds(r: RetreatData): string | undefined {
+  return r.endDate ?? r.startDate ?? parseDateRange(r.date).endDate;
+}
+
+export function useRetreatList(): RetreatData[] {
   const { retreats } = useCms();
   return useMemo(() => {
     if (!retreats) return ALL_RETREATS;
@@ -180,15 +182,19 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
 
+  // "Meditation & Yoga Retreat" → "Meditation & Yoga", so the word retreat is never doubled.
+  const style = retreat.badge.replace(/\s*retreat$/i, "");
+  const fullName = /retreat$/i.test(retreat.name) ? retreat.name : `${retreat.name} Retreat`;
+
   usePageMeta({
-    title: retreat.seo?.metaTitle || `${retreat.name} Retreat — ${retreat.badge} | Shiva Yoga Niketan`,
-    description: retreat.seo?.metaDescription || `${retreat.name}: a ${retreat.badge.toLowerCase()} retreat, ${retreat.date} in ${retreat.location}. See what's included, the daily rhythm and how to book your place.`,
+    title: retreat.seo?.metaTitle || `${fullName} — ${retreat.location}`,
+    description: retreat.seo?.metaDescription || `${retreat.name}: a ${style.toLowerCase()} retreat, ${retreat.date.toLowerCase() === "year-round" ? "year-round" : retreat.date}, in ${retreat.location}. See what's included, the daily rhythm and how to book your place.`,
   });
   // Event rich-result schema. startDate is parsed from the display date when possible.
   useJsonLd("syn-retreat-schema", {
     "@context": "https://schema.org",
     "@type": "Event",
-    name: `${retreat.name} — ${retreat.badge} Retreat`,
+    name: `${fullName} — ${style}`,
     description: retreat.tagline,
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
@@ -220,176 +226,99 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
   return (
     <div className="w-full">
 
-      {/* ── Hero ── */}
-      <section className="px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8 lg:pt-10">
-        <div className="relative rounded-[16px] lg:rounded-[20px] overflow-hidden min-h-[300px] lg:min-h-[520px]">
-          {/* Gradient texture bg */}
-          <div className="absolute inset-0">
-            <img loading="eager" decoding="async"
-              src={imgTexture}
-              alt=""
-              className="absolute w-full h-[147%] max-w-none opacity-70"
-              style={{ top: "-11%" }}
-            />
-          </div>
-
-          {/* Content row */}
-          <div className="relative flex flex-col md:flex-row items-start md:items-center gap-8 px-8 sm:px-12 lg:px-[120px] xl:px-[160px] pt-12 lg:pt-[60px] pb-10 lg:pb-[60px] z-10">
-
-            {/* Left: text */}
-            <div className="flex-1 flex flex-col gap-6 lg:gap-[40px]">
-              {/* Badge */}
-              <div className="self-start bg-[#c3dbc5] rounded-full px-4 py-1">
-                <span className="font-['Lato:SemiBold',sans-serif] text-[#151515] text-[12px] tracking-[1px] uppercase">
-                  {retreat.badge}
-                </span>
-              </div>
-
-              {/* Title */}
-              <h1 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[44px] sm:text-[60px] lg:text-[80px] xl:text-[90px] tracking-[-3px] lg:tracking-[-5px] leading-none">
-                {retreat.name}
-              </h1>
-
-              {/* Tagline */}
-              <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] lg:text-[20px] leading-[1.6] max-w-[500px]">
-                {retreat.tagline}
-              </p>
-
-              {/* Date & location bar */}
-              <div className="flex flex-wrap items-center gap-6">
-                <div className="flex items-center gap-2">
-                  {/* Clock icon */}
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d={svgPaths.p28738200} fill="#074240" />
-                    <path d={svgPaths.p2a755e80} fill="#074240" />
-                  </svg>
-                  <span className="font-['Lato:SemiBold',sans-serif] text-[#151515] text-[13px] lg:text-[14px] tracking-[1px] uppercase">
-                    {retreat.date} — {retreat.time}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  {/* Location icon */}
-                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                    <path d={svgPaths.p1d482000} fill="#074240" />
-                    <path d={svgPaths.p2b03200} fill="#074240" />
-                  </svg>
-                  <span className="font-['Lato:Medium',sans-serif] text-[#151515] text-[15px] lg:text-[16px]">
-                    {retreat.location}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right: portrait image — rounded pill shape */}
-            <div
-              className="hidden md:block relative shrink-0 w-[300px] lg:w-[380px] xl:w-[440px]"
-              style={{ height: "520px" }}
-            >
-              <div
-                className="absolute inset-0 overflow-hidden"
-                style={{ borderRadius: "220px 220px 20px 20px" }}
-              >
-                <img {...LCP} loading="eager" decoding="async"
-                  src={retreat.heroImg}
-                  alt={retreat.name}
-                  className="absolute inset-0 w-full h-full object-cover object-top"
-                />
-                <img loading="eager" decoding="async"
-                  src={imgTexture}
-                  alt=""
-                  className="absolute inset-0 w-full h-full object-cover mix-blend-lighten opacity-15 pointer-events-none"
-                />
-              </div>
-            </div>
-          </div>
+      <PageHero long title={retreat.name} image={retreat.heroImg} imageAlt={`${retreat.name}, ${retreat.location}`} above={<span className="tag">{retreat.badge}</span>}>
+        <p className="t-lead text-[#434a4a] max-w-[500px]">{retreat.tagline}</p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 t-small text-[#151515]">
+          <span className="flex items-center gap-2"><CalendarDays size={18} aria-hidden="true" className="shrink-0 text-[#074240]" />{[retreat.date, retreat.time].filter(Boolean).join(" · ")}</span>
+          <span className="flex items-center gap-2"><MapPin size={18} aria-hidden="true" className="shrink-0 text-[#074240]" />{retreat.location}</span>
         </div>
-      </section>
+      </PageHero>
 
       {/* ── Body text ── */}
-      <section className="px-4 sm:px-6 lg:px-10 py-10 sm:py-14 lg:py-[80px]">
-        <div className="max-w-[1280px] mx-auto flex flex-col gap-6 lg:gap-[30px]">
+      <section className="sec">
+        <div className="wrap"><div className="flex max-w-[860px] flex-col gap-5">
           {retreat.description ? (
-            <RichText value={retreat.description} className="flex flex-col gap-6 lg:gap-[30px]" />
+            <RichText value={retreat.description} className="flex flex-col gap-5" />
           ) : (
             <>
-            <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[15px] lg:text-[18px] leading-[1.8]">
-              {retreat.name} is a {retreat.badge.toLowerCase()} retreat created for anyone who needs to step away from the noise and return to themselves. Over the course of the retreat you will follow a gentle daily rhythm of asana, pranayama and guided meditation, led by experienced teachers from {SITE.name} who have trained in the traditional lineages of Rishikesh.
+            <p className="t-body text-[#434a4a]">
+              {retreat.name} is a {style.toLowerCase()} retreat created for anyone who needs to step away from the noise and return to themselves. Over the course of the retreat you will follow a gentle daily rhythm of asana, pranayama and guided meditation, led by experienced teachers from {SITE.name} who have trained in the traditional lineages of Rishikesh.
             </p>
-            <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[15px] lg:text-[18px] leading-[1.8]">
+            <p className="t-body text-[#434a4a]">
               Each day begins before sunrise with breathwork and a slow, grounding practice, followed by a nourishing sattvic breakfast. Late mornings are for workshops on yoga philosophy, alignment and mindful living; afternoons are left open for rest, journaling, nature walks or one-to-one time with your teachers. Evenings close with restorative yoga, yoga nidra or a candle-lit meditation.
             </p>
-            <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[15px] lg:text-[18px] leading-[1.8]">
+            <p className="t-body text-[#434a4a]">
               No previous experience is required — every session is offered with variations so beginners and seasoned practitioners can practise side by side. Spaces are deliberately limited to keep groups small and personal. If you have questions about the programme, accommodation or travel, call us on <a href={`tel:${SITE.phone}`} className="text-[#074240] underline">{SITE.phoneDisplay}</a> or <Link to="/contact" className="text-[#074240] underline">send us a message</Link>.
             </p>
             </>
           )}
-        </div>
+        </div></div>
       </section>
 
       {/* ── Details / Organizer / Venue ── */}
-      <section className="px-4 sm:px-6 lg:px-10 pb-10 sm:pb-14 lg:pb-[80px]">
-        <div className="max-w-[1280px] mx-auto bg-white rounded-[20px] p-8 sm:p-10 lg:p-[60px] flex flex-col lg:flex-row gap-10 lg:gap-[40px]">
+      <section className="sec">
+        <div className="wrap bg-white rounded-[20px] p-6 sm:p-8 lg:p-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1fr_1.2fr_1.2fr_1fr] gap-8 lg:gap-10">
 
           {/* Details */}
-          <div className="flex-1 flex flex-col gap-7 lg:gap-[30px]">
-            <h3 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[28px] lg:text-[32px] tracking-[-1px]">Details</h3>
-            <div className="flex flex-col gap-5">
+          <div className="min-w-0 flex flex-col gap-4">
+            <h2 className="t-h3 text-[#151515]">Details</h2>
+            <div className="flex flex-col gap-4 break-words">
               {[
                 { label: "Date", value: retreat.date },
                 { label: "Time", value: retreat.time },
-                { label: "Cost", value: retreat.price || "On request" },
-              ].map((item) => (
-                <div key={item.label} className="flex flex-col gap-[7px]">
-                  <span className="font-['Lato:SemiBold',sans-serif] text-[#151515] text-[12px] tracking-[1px] uppercase">{item.label}:</span>
-                  <span className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] lg:text-[18px] leading-[1.6]">{item.value}</span>
+                ...(retreat.prices?.length ? retreat.prices.map((p) => ({ label: p.label, value: p.price })) : [{ label: "Cost", value: retreat.price || "On request" }]),
+              ].filter((item) => item.value).map((item) => (
+                <div key={item.label} className="flex flex-col gap-1">
+                  <span className="t-label text-[#151515]">{item.label}:</span>
+                  <span className="t-body text-[#434a4a]">{item.value}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Organizer */}
-          <div className="flex-1 flex flex-col gap-7 lg:gap-[30px]">
-            <h3 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[28px] lg:text-[32px] tracking-[-1px]">Organizer</h3>
-            <div className="flex flex-col gap-5">
-              <span className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] lg:text-[18px]">{retreat.organizer || SITE.name}</span>
+          <div className="min-w-0 flex flex-col gap-4">
+            <h2 className="t-h3 text-[#151515]">Organizer</h2>
+            <div className="flex flex-col gap-4 break-words">
+              <span className="t-body text-[#434a4a]">{retreat.organizer || SITE.name}</span>
               {[
                 { label: "Phone", value: SITE.phoneDisplay },
                 { label: "Email", value: SITE.email },
                 { label: "Organizer Website", value: SITE.url.replace(/^https?:\/\//, "") },
-              ].map((item) => (
-                <div key={item.label} className="flex flex-col gap-[7px]">
-                  <span className="font-['Lato:SemiBold',sans-serif] text-[#151515] text-[12px] tracking-[1px] uppercase">{item.label}:</span>
-                  <span className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] lg:text-[18px] leading-[1.6]">{item.value}</span>
+              ].filter((item) => item.value).map((item) => (
+                <div key={item.label} className="flex flex-col gap-1">
+                  <span className="t-label text-[#151515]">{item.label}:</span>
+                  <span className="t-body text-[#434a4a]">{item.value}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Venue */}
-          <div className="flex-1 flex flex-col gap-7 lg:gap-[30px]">
-            <h3 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[28px] lg:text-[32px] tracking-[-1px]">Venue</h3>
-            <div className="flex flex-col gap-5">
-              <div className="flex flex-col gap-[7px]">
-                <span className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] lg:text-[18px]">{retreat.venueName || retreat.location}</span>
-                <span className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] lg:text-[18px] leading-[1.6] whitespace-pre-line">
+          <div className="min-w-0 flex flex-col gap-4">
+            <h2 className="t-h3 text-[#151515]">Venue</h2>
+            <div className="flex flex-col gap-4 break-words">
+              <div className="flex flex-col gap-1">
+                <span className="t-body text-[#434a4a]">{retreat.venueName || retreat.location}</span>
+                <span className="t-body text-[#434a4a] whitespace-pre-line">
                   {retreat.venueAddress || "Full venue address is shared on booking."}<br />
-                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(retreat.venueAddress || retreat.location)}`} target="_blank" rel="noopener noreferrer" className="text-[#074240] underline">+ Google Map</a>
+                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(retreat.venueAddress || retreat.location)}`} target="_blank" rel="noopener noreferrer" className="link tap">Open in Google Maps</a>
                 </span>
               </div>
               {[
                 { label: "Phone", value: SITE.phoneDisplay },
                 { label: "Bookings", value: SITE.email },
-              ].map((item) => (
-                <div key={item.label} className="flex flex-col gap-[7px]">
-                  <span className="font-['Lato:SemiBold',sans-serif] text-[#151515] text-[12px] tracking-[1px] uppercase">{item.label}:</span>
-                  <span className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] lg:text-[18px]">{item.value}</span>
+              ].filter((item) => item.value).map((item) => (
+                <div key={item.label} className="flex flex-col gap-1">
+                  <span className="t-label text-[#151515]">{item.label}:</span>
+                  <span className="t-body text-[#434a4a]">{item.value}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Map image */}
-          <div className="hidden lg:block relative rounded-[16px] lg:rounded-[20px] overflow-hidden w-[280px] xl:w-[320px] shrink-0 min-h-[200px]">
+          <div className="hidden xl:block relative rounded-[20px] overflow-hidden min-h-[220px]">
             <img
               src={retreat.heroImg}
               alt={`${retreat.name} — ${retreat.location}`}
@@ -402,13 +331,13 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
       </section>
 
       {/* ── Book Your Spot ── */}
-      <section className="px-4 sm:px-6 lg:px-10 pb-10 sm:pb-14 lg:pb-[80px]">
-        <div className="max-w-[1280px] mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-[80px] overflow-hidden">
+      <section className="sec">
+        <div className="wrap flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
 
           {/* Left: portrait with rounded top */}
           <div
-            className="hidden lg:block relative shrink-0 w-[340px] xl:w-[420px]"
-            style={{ height: "600px" }}
+            className="hidden lg:block relative shrink-0 w-[36%]"
+            style={{ height: "560px" }}
           >
             <div
               className="absolute inset-0 overflow-hidden"
@@ -421,53 +350,49 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
                 decoding="async"
                 className="absolute inset-0 w-full h-full object-cover object-top"
               />
-              <img loading="lazy" decoding="async"
-                src={imgTexture}
-                alt=""
-                className="absolute inset-0 w-full h-full object-cover mix-blend-lighten opacity-15 pointer-events-none"
-              />
+              
             </div>
           </div>
 
           {/* Right: form */}
-          <div className="w-full min-w-0 flex-1 flex flex-col gap-8 lg:gap-[50px]">
+          <div className="w-full min-w-0 flex-1 flex flex-col gap-6 lg:gap-8">
             {/* Heading */}
-            <div className="flex flex-col gap-5 lg:gap-[50px]">
-              <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[40px] sm:text-[54px] lg:text-[60px] tracking-[-2px] leading-tight text-center lg:text-left">
+            <div className="flex flex-col gap-4">
+              <h2 className="t-h2 text-[#151515]">
                 Book Your{" "}
-                <span className="font-['Playfair_Display:Italic',sans-serif] italic text-[#074240]">Spot</span>
+                <span className="accent">Spot</span>
               </h2>
-              <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] lg:text-[18px] leading-[1.7] text-center lg:text-left">
+              <p className="t-body text-[#434a4a]">
                 Reserve your place on {retreat.name}. Leave your details and our team will confirm availability and send you everything you need to know.
               </p>
             </div>
 
             {/* Form fields */}
-            <form onSubmit={onBook} noValidate className="flex flex-col gap-4">
+            <form onSubmit={onBook} noValidate className="form-grid">
               <input
                 type="text"
-                name="name"
+                name="name" autoComplete="name"
                 value={form.name}
                 onChange={handleChange}
-                placeholder="Your Name"
-                className="w-full bg-white rounded-[30px] px-6 py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] outline-none placeholder:text-[#434a4a]"
+                placeholder="Your Name" aria-label="Your Name"
+                className="field"
               />
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="form-grid form-2">
                 <input
                   type="tel"
-                  name="phone"
+                  name="phone" autoComplete="tel"
                   value={form.phone}
                   onChange={handleChange}
-                  placeholder="Your Phone"
-                  className="flex-1 bg-white rounded-[30px] px-6 py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] outline-none placeholder:text-[#434a4a] min-w-0"
+                  placeholder="Your Phone" aria-label="Your Phone"
+                  className="field"
                 />
                 <input
                   type="email"
-                  name="email"
+                  name="email" autoComplete="email"
                   value={form.email}
                   onChange={handleChange}
-                  placeholder="Your Email"
-                  className="flex-1 bg-white rounded-[30px] px-6 py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] outline-none placeholder:text-[#434a4a] min-w-0"
+                  placeholder="Your Email" aria-label="Your Email"
+                  className="field"
                 />
               </div>
               <SelectMenu
@@ -475,30 +400,15 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
                 value={form.retreat}
                 onChange={(v) => setForm((prev) => ({ ...prev, retreat: v }))}
                 placeholder="Choose a Retreat"
-                triggerClassName="bg-white rounded-[30px] px-6 py-4 font-['Lato:Regular',sans-serif] text-[16px]"
                 options={retreats.map((r) => ({ label: r.name, value: r.slug }))}
               />
-              <div className="flex flex-col sm:flex-row gap-4">
-                <input
-                  type="date"
-                  aria-label="Preferred date"
-                  name="date"
-                  value={form.date}
-                  onChange={handleChange}
-                  className="flex-1 bg-white rounded-[30px] px-6 py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] outline-none min-w-0"
-                />
-                <input
-                  type="time"
-                  aria-label="Preferred time"
-                  name="time"
-                  value={form.time}
-                  onChange={handleChange}
-                  className="flex-1 bg-white rounded-[30px] px-6 py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] outline-none min-w-0"
-                />
+              <div className="form-grid form-2">
+                <DatePicker value={form.date} onChange={(v) => setForm((p) => ({ ...p, date: v }))} placeholder="Preferred date" ariaLabel="Preferred date" />
+                <TimePicker value={form.time} onChange={(v) => setForm((p) => ({ ...p, time: v }))} placeholder="Preferred time" />
               </div>
               <Honeypot />
               <FormError message={sendError} />
-              <button type="submit" disabled={sending} className="w-full bg-[#c3dbc5] rounded-[30px] py-4 font-['Lato:Medium',sans-serif] text-[#151515] text-[16px] hover:opacity-90 transition-opacity disabled:opacity-60">
+              <button type="submit" disabled={sending} className="btn btn-sage w-full">
                 {sending ? "Sending…" : "Book Your Spot"}
               </button>
             </form>
@@ -506,48 +416,10 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
         </div>
       </section>
 
-      {/* ── Prev / Next navigation ── */}
-      <section className="px-4 sm:px-6 lg:px-10 pb-12 lg:pb-16">
-        <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-6">
-          {/* Prev */}
-          {retreat.prevSlug ? (
-            <Link
-              to={`/retreats/${retreat.prevSlug}`}
-              className="flex items-center gap-5 group"
-            >
-              <div className="w-[50px] h-[50px] rounded-full bg-[#c3dbc5] flex items-center justify-center shrink-0 rotate-180 group-hover:bg-[#074240] transition-colors">
-                <svg width="16" height="16" viewBox="0 0 50 50" fill="none">
-                  <path d={ARROW_RIGHT} fill="#074240" />
-                </svg>
-              </div>
-              <span className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[16px] lg:text-[24px] group-hover:text-[#074240] transition-colors">
-                {retreat.prevTitle}
-              </span>
-            </Link>
-          ) : (
-            <div />
-          )}
-
-          {/* Next */}
-          {retreat.nextSlug ? (
-            <Link
-              to={`/retreats/${retreat.nextSlug}`}
-              className="flex items-center gap-5 group"
-            >
-              <span className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[16px] lg:text-[24px] group-hover:text-[#074240] transition-colors text-right">
-                {retreat.nextTitle}
-              </span>
-              <div className="w-[50px] h-[50px] rounded-full bg-[#c3dbc5] flex items-center justify-center shrink-0 group-hover:bg-[#074240] transition-colors">
-                <svg width="16" height="16" viewBox="0 0 50 50" fill="none">
-                  <path d={ARROW_RIGHT} fill="#074240" />
-                </svg>
-              </div>
-            </Link>
-          ) : (
-            <div />
-          )}
-        </div>
-      </section>
+      <PrevNext
+        prev={retreat.prevSlug ? { to: `/retreats/${retreat.prevSlug}`, title: retreat.prevTitle ?? "" } : null}
+        next={retreat.nextSlug ? { to: `/retreats/${retreat.nextSlug}`, title: retreat.nextTitle ?? "" } : null}
+      />
 
     </div>
   );

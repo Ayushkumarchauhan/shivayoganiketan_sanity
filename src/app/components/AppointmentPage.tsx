@@ -1,4 +1,6 @@
 import { submitForm, Honeypot, FormError } from "./SiteExtras";
+import { DatePicker } from "./Kit";
+import { CalendarCheck, Leaf, Sparkles } from "lucide-react";
 import { useState, useEffect, cloneElement, isValidElement } from "react";
 import { useCms } from "../cms/useCms";
 import { Link, useSearchParams, useLocation } from "react-router";
@@ -37,18 +39,13 @@ const COURSE_DATES = [
 
 const REGISTRATION_FEE = "USD 200";
 
-// ─── Shared input styling (cream pills on the green panel) ──────────────────────
-const APP_INPUT =
-  "w-full bg-[#f8f3ed] rounded-[12px] px-4 py-3 font-['Lato:Regular',sans-serif] text-[#151515] text-[15px] outline-none placeholder:text-[#8b8a82] border border-transparent focus:border-[#074240] transition-colors";
-
 function AppField({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1.5">
-      <span className="font-['Lato:SemiBold',sans-serif] text-[#151515] text-[13px]">
-        {label}
-        {required && <span className="text-[#074240]"> *</span>}
-      </span>
-      {isValidElement<{ "aria-label"?: string }>(children) ? cloneElement(children, { "aria-label": label }) : children}
+    <div className="flex min-w-0 flex-col gap-1.5">
+      <span className="field-label" aria-hidden="true">{label}{required && " *"}</span>
+      {isValidElement<Record<string, string>>(children)
+        ? cloneElement(children, typeof children.type === "string" ? { "aria-label": label } : { ariaLabel: label })
+        : children}
     </div>
   );
 }
@@ -71,8 +68,8 @@ export default function AppointmentPage() {
   const cmsDates = programs ? [...new Set(programs.flatMap((p) => (p.dates ?? []).map((d) => d.period)))] : null;
   const courseDates = cmsDates ? (cmsDates.length ? cmsDates : ["Flexible — we'll discuss dates with you"]) : COURSE_DATES;
 
-  // Name / phone / email typed in a short enquiry box on another page (see BookingLink).
-  const typed = (useLocation().state as { typed?: { name: string; mobile: string; email: string } } | null)?.typed;
+  // Name / phone / email typed in a short enquiry box on another page (see BookingBox).
+  const typed = (useLocation().state as { typed?: { name: string; mobile: string; email: string; message?: string } } | null)?.typed;
   const [f, setF] = useState({ ...EMPTY_APP, ...typed });
   const [submitted, setSubmitted] = useState(false);
 
@@ -107,28 +104,20 @@ export default function AppointmentPage() {
   return (
     <div className="w-full">
 
-      {/* ── Breadcrumb hero strip ── */}
-      <section className="px-4 sm:px-6 lg:px-10 pt-6 pb-0">
-        <div className="max-w-[1280px] mx-auto flex items-center gap-2 font-['Lato:Regular',sans-serif] text-[14px] text-[#434a4a]">
-          <Link to="/" className="hover:text-[#074240] transition-colors">Home</Link>
-          <span>/</span>
-          <span className="text-[#151515]">Application Form</span>
-        </div>
-      </section>
 
       {/* ── Main form card ── */}
-      <section className="px-4 sm:px-6 lg:px-10 py-8 sm:py-12 lg:py-[60px]">
-        <div className="max-w-[1280px] mx-auto rounded-[16px] lg:rounded-[20px] overflow-hidden flex flex-col lg:flex-row">
+      <section className="sec">
+        <div className="wrap rounded-[20px] flex flex-col lg:flex-row">
 
           {/* ── Left: green form panel ── */}
-          <div className="bg-[#c3dbc5] flex-1 lg:max-w-[680px] xl:max-w-[740px] flex flex-col gap-8 lg:gap-10 p-8 sm:p-10 lg:p-[60px] xl:p-[80px]">
+          <div className="bg-[#c3dbc5] flex-1 lg:max-w-[680px] xl:max-w-[740px] flex flex-col gap-6 lg:gap-8 p-5 sm:p-10 lg:p-12 xl:p-14 rounded-t-[20px] lg:rounded-tr-none lg:rounded-l-[20px]">
 
             {/* Heading */}
             <div className="flex flex-col gap-3">
-              <h1 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[36px] sm:text-[44px] lg:text-[52px] tracking-[-1.5px] leading-tight">
+              <h1 className="t-h1-long text-[#151515]">
                 Application Form
               </h1>
-              <p className="font-['Lato:Medium',sans-serif] text-[#074240] text-[15px] lg:text-[16px]">
+              <p className="t-small text-[#074240]">
                 Registration fee — {REGISTRATION_FEE}
               </p>
             </div>
@@ -141,16 +130,16 @@ export default function AppointmentPage() {
                     <path d="M5 12L10 17L19 7" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
-                <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[28px] tracking-[-1px]">
+                <h2 className="t-h3 text-[#151515]">
                   Application Received
                 </h2>
-                <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] leading-[1.7] max-w-[420px]">
+                <p className="t-small text-[#434a4a] max-w-[420px]">
                   Thank you, <strong>{f.name || "friend"}</strong>. We have received your application
                   {f.course ? <> for <strong>{f.course}</strong></> : null}. Our team will contact you shortly with the next steps.
                 </p>
                 <button
                   onClick={() => { setSubmitted(false); setF({ ...EMPTY_APP }); }}
-                  className="mt-4 border border-[#074240] rounded-full px-8 py-3 font-['Lato:Medium',sans-serif] text-[#074240] text-[15px] hover:bg-[#074240] hover:text-white transition-colors"
+                  className="btn btn-outline"
                 >
                   Submit Another
                 </button>
@@ -160,10 +149,10 @@ export default function AppointmentPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <AppField label="Your Name" required>
-                    <input required value={f.name} onChange={set("name")} type="text" className={APP_INPUT} />
+                    <input required value={f.name} onChange={set("name")} type="text" autoComplete="name" className="field" />
                   </AppField>
                   <AppField label="Your Email" required>
-                    <input required value={f.email} onChange={set("email")} type="email" className={APP_INPUT} />
+                    <input required value={f.email} onChange={set("email")} type="email" autoComplete="email" className="field" />
                   </AppField>
                 </div>
 
@@ -173,9 +162,8 @@ export default function AppointmentPage() {
                       required
                       value={f.gender}
                       onChange={(v) => setF((p) => ({ ...p, gender: v }))}
-                      placeholder="— Please choose an option —"
+                      placeholder="Please choose"
                       options={["Male", "Female", "Other"].map((g) => ({ label: g, value: g }))}
-                      triggerClassName={APP_INPUT}
                     />
                   </AppField>
                   <AppField label="Select Your Course" required>
@@ -183,9 +171,8 @@ export default function AppointmentPage() {
                       required
                       value={f.course}
                       onChange={(v) => setF((p) => ({ ...p, course: v }))}
-                      placeholder="— Please choose an option —"
+                      placeholder="Please choose"
                       options={courses.map((c) => ({ label: c, value: c }))}
-                      triggerClassName={APP_INPUT}
                     />
                   </AppField>
                 </div>
@@ -193,47 +180,46 @@ export default function AppointmentPage() {
                 {/* Three preferred course-date choices */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {([
-                    { key: "date1", label: "Course Date — 1st choice", req: true },
-                    { key: "date2", label: "Course Date — 2nd choice", req: false },
-                    { key: "date3", label: "Course Date — 3rd choice", req: false },
+                    { key: "date1", label: "Date, 1st choice", req: true },
+                    { key: "date2", label: "Date, 2nd choice", req: false },
+                    { key: "date3", label: "Date, 3rd choice", req: false },
                   ] as const).map((d) => (
                     <AppField key={d.key} label={d.label} required={d.req}>
                       <SelectMenu
                         required={d.req}
                         value={f[d.key]}
                         onChange={(v) => setF((p) => ({ ...p, [d.key]: v }))}
-                        placeholder="— Choose —"
+                        placeholder="Choose"
                         options={dateOptions}
-                        triggerClassName={APP_INPUT}
                       />
                     </AppField>
                   ))}
                 </div>
 
                 <AppField label="Address">
-                  <input value={f.address} onChange={set("address")} type="text" className={APP_INPUT} />
+                  <input value={f.address} onChange={set("address")} type="text" autoComplete="street-address" className="field" />
                 </AppField>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <AppField label="Your Mobile" required>
-                    <input required value={f.mobile} onChange={set("mobile")} type="tel" className={APP_INPUT} />
+                    <input required value={f.mobile} onChange={set("mobile")} type="tel" autoComplete="tel" className="field" />
                   </AppField>
                   <AppField label="Date of Birth">
-                    <input value={f.dob} onChange={set("dob")} type="date" className={APP_INPUT} style={{ colorScheme: "light" }} />
+                    <DatePicker birthDate value={f.dob} onChange={(v) => setF((p) => ({ ...p, dob: v }))} />
                   </AppField>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <AppField label="Occupation">
-                    <input value={f.occupation} onChange={set("occupation")} type="text" className={APP_INPUT} />
+                    <input value={f.occupation} onChange={set("occupation")} type="text" className="field" />
                   </AppField>
                   <AppField label="Country">
-                    <input value={f.country} onChange={set("country")} type="text" className={APP_INPUT} />
+                    <input value={f.country} onChange={set("country")} type="text" autoComplete="country-name" className="field" />
                   </AppField>
                 </div>
 
                 <AppField label="Your Message">
-                  <textarea value={f.message} onChange={set("message")} rows={4} className={`${APP_INPUT} resize-none`} />
+                  <textarea value={f.message} onChange={set("message")} rows={4} className="field" />
                 </AppField>
 
                 <label className="flex items-start gap-3 cursor-pointer">
@@ -244,8 +230,8 @@ export default function AppointmentPage() {
                     onChange={(e) => setF((p) => ({ ...p, accept: e.target.checked }))}
                     className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#074240] cursor-pointer"
                   />
-                  <span className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] leading-[1.6]">
-                    Please accept our Terms &amp; Conditions and Privacy Policy.
+                  <span className="t-small text-[#434a4a]">
+                    I accept the <Link to="/terms" target="_blank" className="link">Terms &amp; Conditions</Link> and <Link to="/privacy" target="_blank" className="link">Privacy Policy</Link>.
                   </span>
                 </label>
 
@@ -257,7 +243,7 @@ export default function AppointmentPage() {
                   type="submit"
                   disabled={sending}
                   aria-busy={sending}
-                  className="w-full bg-[#074240] text-white rounded-full py-4 font-['Lato:Medium',sans-serif] text-[16px] hover:bg-[#0a5552] transition-colors mt-1 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="btn btn-teal w-full"
                 >
                   {sending ? "Sending…" : "Submit Application"}
                 </button>
@@ -267,7 +253,7 @@ export default function AppointmentPage() {
           </div>
 
           {/* ── Right: photo panel ── */}
-          <div className="relative lg:flex-1 h-[260px] sm:h-[360px] lg:h-auto overflow-hidden">
+          <div className="relative lg:flex-1 h-[260px] sm:h-[360px] lg:h-auto overflow-hidden rounded-b-[20px] lg:rounded-bl-none lg:rounded-r-[20px]">
             <img loading="lazy" decoding="async"
               src={imgTexture}
               alt=""
@@ -275,7 +261,7 @@ export default function AppointmentPage() {
             />
             <img loading="lazy" decoding="async"
               src={imgYoga}
-              alt="Yoga appointment"
+              alt="Woman sitting in a yoga pose at home"
               className="absolute inset-0 w-full h-full object-cover object-center"
             />
             {/* Subtle dark overlay */}
@@ -285,35 +271,35 @@ export default function AppointmentPage() {
       </section>
 
       {/* ── Why book with us ── */}
-      <section className="px-4 sm:px-6 lg:px-10 pb-14 lg:pb-[80px]">
-        <div className="max-w-[1280px] mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      <section className="sec">
+        <div className="wrap">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
             {[
               {
-                icon: "🌿",
+                Icon: Leaf,
                 title: "Expert Guidance",
                 body: "Our certified instructors tailor each session to your individual journey and well-being goals.",
               },
               {
-                icon: "🕊️",
+                Icon: CalendarCheck,
                 title: "Flexible Scheduling",
                 body: "Choose dates and times that suit your lifestyle — morning, afternoon, or weekend sessions available.",
               },
               {
-                icon: "✨",
+                Icon: Sparkles,
                 title: "Personalised Experience",
                 body: "From retreat selection to program design, every detail is curated with intention just for you.",
               },
             ].map((item) => (
               <div
                 key={item.title}
-                className="bg-white rounded-[20px] p-7 lg:p-10 flex flex-col gap-4"
+                className="bg-white rounded-[20px] p-6 lg:p-8 flex flex-col gap-4"
               >
-                <span className="text-[32px]">{item.icon}</span>
-                <h3 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[22px] lg:text-[24px] tracking-[-0.5px]">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#c3dbc5]"><item.Icon size={26} aria-hidden="true" className="text-[#074240]" /></span>
+                <h2 className="t-h4 text-[#151515]">
                   {item.title}
-                </h3>
-                <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[15px] lg:text-[16px] leading-[1.7]">
+                </h2>
+                <p className="t-small text-[#434a4a]">
                   {item.body}
                 </p>
               </div>

@@ -1,17 +1,17 @@
 import { useState, useEffect, useRef, memo } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { Facebook, Twitter, Instagram, Youtube } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Facebook, Twitter, Instagram, Menu, Search, X, Youtube } from "lucide-react";
 import { SITE, submitForm } from "./SiteExtras";
 import { getLenis } from "./SmoothScroll";
 import { useCms } from "../cms/useCms";
 import svgPaths from "../../imports/svg-qtx3rc5tzi";
 
 import imgFooterBg from "../../assets/site/texture-soft.webp";
-import logoDark from "../../imports/logo-dark.webp";
+import logo from "../../assets/site/logo-wide.svg";
 
 // ─── SHARED UI ──────────────────────────────────────────────────────────────
 
-export function LeafIcon({ size = 18, color = "#C3DBC5" }: { size?: number; color?: string }) {
+export function LeafIcon({ size = 18, color = "#074240" }: { size?: number; color?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 18 18" fill="none" className="shrink-0">
       <path clipRule="evenodd" d={svgPaths.p2373de00} fill={color} fillRule="evenodd" />
@@ -19,17 +19,11 @@ export function LeafIcon({ size = 18, color = "#C3DBC5" }: { size?: number; colo
   );
 }
 
-export function SectionBadge({ text, light = false }: { text: string; light?: boolean }) {
+export function SectionBadge({ text }: { text: string }) {
   return (
     <div className="flex items-center gap-2">
       <LeafIcon />
-      <span
-        className={`font-['Marcellus:Regular',sans-serif] text-[11px] sm:text-[13px] lg:text-[18px] tracking-[1px] uppercase ${
-          light ? "text-white" : "text-[#151515]"
-        }`}
-      >
-        {text}
-      </span>
+      <span className="t-eyebrow text-[#151515]">{text}</span>
     </div>
   );
 }
@@ -46,49 +40,24 @@ export function StarRating() {
   );
 }
 
-export function ArrowCircleButton({ label, bg = "white" }: { label: string; bg?: string }) {
+/** White pill with the arrow in a pink circle. */
+export function ArrowCircleButton({ label, to }: { label: string; to: string }) {
   return (
-    <button
-      style={{ background: bg }}
-      className="flex items-center gap-2 pl-4 lg:pl-5 pr-2 py-1.5 lg:py-2 rounded-full cursor-pointer hover:opacity-90 transition-opacity shrink-0"
-    >
-      <span className="font-['Lato:Medium',sans-serif] text-[#1e1b1b] text-[13px] lg:text-[16px] whitespace-nowrap">
-        {label}
-      </span>
-      <div className="w-8 h-8 lg:w-10 lg:h-10 bg-[#FAE1FB] rounded-full flex items-center justify-center -rotate-90 shrink-0">
-        <svg width="16" height="16" viewBox="0 0 40 40" fill="none">
-          <path d={svgPaths.p17b45500} fill="#151515" />
-        </svg>
-      </div>
-    </button>
+    <Link to={to} className="btn btn-white">
+      {label}
+      <i aria-hidden="true"><ArrowRight size={18} /></i>
+    </Link>
   );
 }
 
-export function GreenButton({ label, sm = false }: { label: string; sm?: boolean }) {
-  return (
-    <button
-      className={`bg-[#c3dbc5] flex items-center justify-center rounded-full cursor-pointer hover:opacity-90 transition-opacity shrink-0 ${
-        sm ? "px-5 py-3" : "px-6 lg:px-7 py-3 lg:py-[18px]"
-      }`}
-    >
-      <span className="font-['Lato:Medium',sans-serif] text-[#151515] text-[13px] lg:text-[16px] whitespace-nowrap">
-        {label}
-      </span>
-    </button>
-  );
+/** Sage button — the normal button of the site. */
+export function GreenButton({ label, to }: { label: string; to: string }) {
+  return <Link to={to} className="btn btn-sage">{label}</Link>;
 }
 
-export function OutlinedButton({ label }: { label: string }) {
-  return (
-    <button className="border border-[#151515] flex items-center gap-2 px-5 lg:px-7 py-3 lg:py-[17px] rounded-full cursor-pointer hover:bg-[#151515] hover:text-white transition-colors shrink-0 group">
-      <span className="font-['Lato:Medium',sans-serif] text-[13px] lg:text-[16px] text-[#151515] group-hover:text-white whitespace-nowrap">
-        {label}
-      </span>
-      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" className="shrink-0">
-        <path d={svgPaths.p29f60cc0} fill="currentColor" className="text-[#151515] group-hover:text-white" />
-      </svg>
-    </button>
-  );
+/** Outline button with a small diagonal arrow. */
+export function OutlinedButton({ label, to }: { label: string; to: string }) {
+  return <Link to={to} className="btn btn-outline">{label} <ArrowUpRight size={18} aria-hidden="true" /></Link>;
 }
 
 export function LogoSymbol({ size = 35, color = "white" }: { size?: number; color?: string }) {
@@ -111,7 +80,6 @@ export function LogoSymbol({ size = 35, color = "white" }: { size?: number; colo
 //     onChange={setValue}
 //     placeholder="Choose an option…"
 //     options={[{ label: "One", value: "one" }, …]}
-//     triggerClassName="…styling for the closed box…"
 //     required            // (optional) preserves HTML form validation
 //     name="course"       // (optional) name for the hidden form field
 //   />
@@ -121,115 +89,95 @@ export interface SelectOption {
 }
 
 export function SelectMenu({
-  value,
-  onChange,
-  options,
-  placeholder = "Select an option",
-  triggerClassName = "",
-  required = false,
-  name,
-  ariaLabel,
+  value, onChange, options, placeholder = "Select an option", className = "", required = false, name, ariaLabel, icon, id,
 }: {
   value: string;
   onChange: (value: string) => void;
   options: SelectOption[];
   placeholder?: string;
-  triggerClassName?: string;
+  className?: string;
   required?: boolean;
   name?: string;
   ariaLabel?: string;
+  icon?: React.ReactNode;
+  id?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [up, setUp] = useState(false);
+  const [right, setRight] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const selected = options.find((o) => o.value === value);
+
+  const toggle = () => {
+    const box = triggerRef.current!.getBoundingClientRect();
+    setUp(window.innerHeight - box.bottom < 300 && box.top > 380); // opens upwards near the bottom of the screen
+    setRight(box.left + 280 > document.documentElement.clientWidth && box.right > 270);
+    setOpen((o) => !o);
+  };
+  const close = () => { setOpen(false); triggerRef.current?.focus(); };
 
   useEffect(() => {
     if (!open) return;
-    function onDocClick(e: MouseEvent) {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
-    }
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
-    }
-    document.addEventListener("mousedown", onDocClick);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDocClick);
-      document.removeEventListener("keydown", onKey);
-    };
+    const away = (e: Event) => { if (!rootRef.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("mousedown", away);
+    document.addEventListener("focusin", away);
+    // Start on the chosen option, or the first one.
+    const list = listRef.current;
+    const start = list?.querySelector<HTMLElement>('[aria-selected="true"]') ?? list?.querySelector<HTMLElement>("button");
+    start?.focus({ preventScroll: true });
+    if (list && start) list.scrollTop = start.offsetTop - 90;
+    return () => { document.removeEventListener("mousedown", away); document.removeEventListener("focusin", away); };
   }, [open]);
 
-  const selected = options.find((o) => o.value === value);
+  const onListKey = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape") { e.preventDefault(); return close(); }
+    const items = [...(listRef.current?.querySelectorAll<HTMLElement>("button") ?? [])];
+    const at = items.indexOf(document.activeElement as HTMLElement);
+    const to = ({ ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: items.length - 1 } as Record<string, number>)[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    items[Math.max(0, Math.min(items.length - 1, to))]?.focus();
+  };
 
   return (
-    <div ref={rootRef} className="relative w-full">
-      {/* Trigger */}
+    <div ref={rootRef} className={`relative min-w-0 ${className || "w-full"}`}>
       <button
-        type="button"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-label={ariaLabel ?? placeholder}
-        onClick={() => setOpen((o) => !o)}
-        className={`w-full flex items-center justify-between gap-3 text-left cursor-pointer ${triggerClassName}`}
+        ref={triggerRef} id={id} type="button" onClick={toggle}
+        aria-haspopup="listbox" aria-expanded={open}
+        aria-label={ariaLabel && ariaLabel !== placeholder ? `${ariaLabel}: ${selected?.label ?? placeholder}` : selected ? `${placeholder}: ${selected.label}` : placeholder}
+        className="field flex items-center justify-between gap-3 text-left"
       >
-        <span className={selected ? "text-[#151515]" : "text-[#8b8a82]"}>
-          {selected ? selected.label : placeholder}
-        </span>
-        <svg
-          width="12" height="8" viewBox="0 0 7.5 4.5" fill="none"
-          className={`shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-        >
-          <path d={svgPaths.p21c79680} stroke="#151515" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
-        </svg>
+        <span className={`truncate ${selected ? "" : "field-hint"}`}>{selected ? selected.label : placeholder}</span>
+        {icon ?? <ChevronDown size={18} aria-hidden="true" className={`shrink-0 text-[#074240] transition-transform duration-200 ${open ? "rotate-180" : ""}`} />}
       </button>
 
-      {/* Panel */}
-      <div
-        className={`absolute left-0 top-full mt-2 z-40 w-full origin-top transition-all duration-200 ${
-          open ? "opacity-100 scale-y-100 translate-y-0 pointer-events-auto" : "opacity-0 scale-y-95 -translate-y-1 pointer-events-none"
-        }`}
-      >
-        <div
-          role="listbox"
-          data-lenis-prevent
-          className="bg-white rounded-[18px] border border-[#e8e0d8] shadow-[0px_12px_32px_rgba(7,66,64,0.12)] p-2 flex flex-col gap-0.5 max-h-[280px] overflow-y-auto"
-        >
-          {options.map((opt) => {
-            const isSel = opt.value === value;
-            return (
-              <button
-                key={opt.value}
-                type="button"
-                role="option"
-                aria-selected={isSel}
-                onClick={() => { onChange(opt.value); setOpen(false); }}
-                className={`flex items-center justify-between gap-3 text-left rounded-[12px] px-3.5 py-2.5 transition-colors ${
-                  isSel ? "bg-[#eef3ee]" : "hover:bg-[#f4efe8]"
-                }`}
-              >
-                <span className={`font-['Lato:Regular',sans-serif] text-[15px] leading-[20px] ${isSel ? "text-[#074240] font-['Lato:Medium',sans-serif]" : "text-[#151515]"}`}>
+      {open && (
+        <div className={`panel absolute z-40 w-full min-w-[250px] overflow-hidden p-2 ${right ? "right-0" : "left-0"} ${up ? "bottom-full mb-2" : "top-full mt-2"}`}>
+          <div ref={listRef} role="listbox" aria-label={ariaLabel ?? placeholder} data-lenis-prevent onKeyDown={onListKey} className="scroll-soft relative flex flex-col gap-0.5 max-h-[264px] overflow-y-auto overscroll-contain pr-1">
+            {options.map((opt) => {
+              const isSel = opt.value === value;
+              return (
+                <button
+                  key={opt.value} type="button" role="option" aria-selected={isSel}
+                  onClick={() => { onChange(opt.value); close(); }}
+                  className={`flex items-center justify-between gap-3 text-left rounded-[14px] px-4 py-2.5 t-small transition-colors focus-visible:outline-none focus-visible:bg-[#c3dbc5]/60 ${isSel ? "bg-[#c3dbc5]/40 text-[#074240]" : "text-[#151515] hover:bg-[#f8f3ed]"}`}
+                >
                   {opt.label}
-                </span>
-                {isSel && (
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" className="shrink-0">
-                    <path d="M5 12.5L10 17.5L19 7" stroke="#074240" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )}
-              </button>
-            );
-          })}
+                  {isSel && <Check size={16} aria-hidden="true" className="shrink-0 text-[#074240]" />}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Hidden mirror keeps native form validation working when `required`. It is
           kept focusable (not display:none) so the browser can show its bubble. */}
       {(required || name) && (
         <input
-          tabIndex={-1}
-          aria-hidden="true"
-          required={required}
-          name={name}
-          value={value}
-          onChange={() => {}}
+          tabIndex={-1} aria-hidden="true" required={required} name={name} value={value} onChange={() => {}}
           className="absolute left-1/2 bottom-0 w-px h-px opacity-0 pointer-events-none"
         />
       )}
@@ -261,7 +209,7 @@ function NewsletterForm() {
   };
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-1.5">
-      <div className="flex items-center gap-2 bg-[#e8e0d8] rounded-full pl-4 pr-1 py-1 w-full sm:w-[320px] lg:w-[400px]">
+      <div className="flex items-center gap-2 bg-white border border-[#e8e0d8] rounded-full pl-5 pr-1 py-1 focus-within:border-[#074240] transition-colors w-full sm:w-[320px] lg:w-[400px]">
         <label htmlFor="footer-newsletter" className="sr-only">Email address</label>
         <input
           id="footer-newsletter"
@@ -272,20 +220,18 @@ function NewsletterForm() {
           value={email}
           onChange={(e) => { setEmail(e.target.value); if (state !== "loading") setState("idle"); }}
           placeholder="Your email..."
-          className="flex-1 min-w-0 bg-transparent font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none"
+          className="t-small flex-1 min-w-0 bg-transparent text-[#434a4a] outline-none"
         />
         <button
           type="submit"
           disabled={state === "loading"}
           aria-label="Subscribe to newsletter"
-          className="w-[40px] h-[40px] lg:w-[50px] lg:h-[50px] bg-white rounded-full flex items-center justify-center shrink-0 -rotate-90 hover:bg-[#c3dbc5] transition-colors disabled:opacity-60"
+          className="icon-btn !w-11 !h-11 !bg-[#c3dbc5] hover:!bg-[#a8d0ac] disabled:opacity-60"
         >
-          <svg width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <path d={svgPaths.p17b45500} fill="#151515" />
-          </svg>
+          <ArrowRight size={18} aria-hidden="true" />
         </button>
       </div>
-      <p aria-live="polite" className="min-h-[18px] font-['Lato:Regular',sans-serif] text-[12px] lg:text-[13px] text-[#434a4a]">
+      <p aria-live="polite" className="t-note min-h-[18px] text-[#434a4a]">
         {state === "done" && "Thank you — you're subscribed."}
         {state === "error" && "Please enter a valid email address and try again."}
       </p>
@@ -373,14 +319,19 @@ export function Navbar() {
   const searchHits = searchWords.length ? searchable.filter((s) => searchWords.every((q) => `${s.label} ${s.kind}`.toLowerCase().includes(q))).slice(0, 7) : [];
   const navigate = useNavigate();
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const goTo = (to: string) => { setSearchOpen(false); setSearchText(""); navigate(to); };
+  const searchRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  useLayer(searchOpen, searchRef, () => setSearchOpen(false));
+  useLayer(open, menuRef, () => setOpen(false));
+  // Any page change closes the menu; so does turning a tablet to the wide layout.
+  useEffect(() => { setOpen(false); setOpenDropdown(null); setMobileExpandedItem(null); }, [pathname]);
   useEffect(() => {
-    if (!searchOpen) return;
-    searchInputRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setSearchOpen(false); };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [searchOpen]);
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const shut = () => { if (wide.matches) setOpen(false); };
+    wide.addEventListener("change", shut);
+    return () => wide.removeEventListener("change", shut);
+  }, []);
+  const goTo = (to: string) => { setSearchOpen(false); setSearchText(""); navigate(to); };
 
   const isActive = (to: string) => {
     if (to === "/") return pathname === "/";
@@ -398,7 +349,8 @@ export function Navbar() {
     <>
       {/* ── Search Overlay — always in DOM, toggled via CSS for instant open/close ── */}
       <div
-        className={`fixed inset-0 z-[100] bg-[#c3dbc5] flex items-center justify-center transition-opacity duration-200 ${
+        ref={searchRef} role="dialog" aria-modal="true" aria-label="Search"
+        className={`fixed inset-0 z-[100] bg-[#c3dbc5] flex items-start sm:items-center justify-center pt-20 sm:pt-0 overflow-y-auto transition-[opacity,visibility] duration-200 ${
           searchOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none invisible"
         }`}
         aria-hidden={!searchOpen}
@@ -407,16 +359,9 @@ export function Navbar() {
         <button
           onClick={() => setSearchOpen(false)}
           aria-label="Close search"
-          className="absolute top-5 right-5 text-white hover:opacity-70 transition-opacity"
+          className="absolute top-5 right-5 grid h-11 w-11 place-items-center text-[#074240] hover:opacity-70 transition-opacity"
         >
-          <svg width="25" height="25" viewBox="0 0 25 25" fill="none">
-            <path
-              clipRule="evenodd"
-              d="M0.394903 0.39494C0.921431 -0.131657 1.77516 -0.13163 2.30172 0.394922L12.5 10.5932L22.6983 0.39494C23.2248 -0.13168 24.0785 -0.131554 24.6051 0.394903C25.1317 0.921432 25.1316 1.77517 24.6051 2.30172L14.4068 12.5L24.6051 22.6983C25.1316 23.2248 25.1316 24.0786 24.6051 24.6051C24.3419 24.8683 23.9961 25 23.6517 25C23.3073 25 22.9615 24.8683 22.6982 24.6051L12.5 14.4068L2.30176 24.6051C2.03854 24.8683 1.69278 25 1.34834 25C1.00395 25 0.658153 24.8683 0.394939 24.6051C-0.131656 24.0786 -0.13163 23.2249 0.394921 22.6983L10.5932 12.5L0.394939 2.30174C-0.131661 1.77518 -0.131548 0.921458 0.394903 0.39494Z"
-              fill="currentColor"
-              fillRule="evenodd"
-            />
-          </svg>
+          <X size={28} aria-hidden="true" />
         </button>
 
         {/* Search input row */}
@@ -429,13 +374,10 @@ export function Navbar() {
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
               placeholder="Search..."
-              className="flex-1 bg-transparent font-['Marcellus:Regular',sans-serif] text-[#074240] text-[32px] sm:text-[48px] lg:text-[60px] tracking-[-2px] outline-none placeholder:text-[#074240]/50 min-w-0"
+              className="flex-1 bg-transparent font-['Marcellus:Regular',sans-serif] text-[#074240] text-[28px] sm:text-[40px] lg:text-[52px] tracking-[-2px] outline-none placeholder:text-[#074240]/80 min-w-0"
             />
             <button type="submit" aria-label="Search" className="shrink-0 text-[#074240] hover:opacity-70 transition-opacity">
-              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-                <circle cx="15" cy="15" r="13" stroke="currentColor" strokeWidth="2.3" />
-                <line x1="24.8" y1="24.8" x2="34.5" y2="34.5" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" />
-              </svg>
+              <Search size={34} strokeWidth={1.6} aria-hidden="true" />
             </button>
           </form>
           <div aria-live="polite" className="min-h-[260px] pt-4">
@@ -454,19 +396,19 @@ export function Navbar() {
 
       {/* ── Main Header ──────────────────────────────────────────── */}
       <header className="w-full sticky top-0 z-50 bg-[#f8f3ed]/95 backdrop-blur-sm border-b border-[#e8e0d8]">
-        <div className="max-w-[1840px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between h-16 lg:h-20">
+        <div className="max-w-[1520px] mx-auto px-[clamp(1rem,0.4rem+2.6vw,2.5rem)] flex items-center justify-between h-16 lg:h-20">
 
           {/* Logo */}
           <Link to="/" className="flex items-center shrink-0">
-            <img loading="lazy" decoding="async"
-              src={logoDark}
+            <img decoding="async"
+              src={logo} width={478} height={96}
               alt="Shiva Yoga Niketan"
-              className="h-10 lg:h-12 w-auto object-contain"
+              className="h-10 lg:h-11 xl:h-12 w-auto object-contain"
             />
           </Link>
 
           {/* Desktop nav */}
-          <nav ref={dropdownAreaRef} className="hidden lg:flex items-center gap-6 xl:gap-10">
+          <nav ref={dropdownAreaRef} aria-label="Main" className="hidden lg:flex items-center gap-6 xl:gap-10">
             {NAV_LINKS.map((link) => {
               const active = isActive(link.to);
               const dropOpen = openDropdown === link.label;
@@ -476,34 +418,19 @@ export function Navbar() {
                   className="relative"
                   onMouseEnter={() => link.hasDropdown && setOpenDropdown(link.label)}
                   onMouseLeave={() => link.hasDropdown && setOpenDropdown(null)}
+                  onFocus={() => link.hasDropdown && setOpenDropdown(link.label)}
+                  onBlur={(e) => { if (link.hasDropdown && !e.currentTarget.contains(e.relatedTarget)) setOpenDropdown(null); }}
+                  onKeyDown={(e) => { if (e.key === "Escape") setOpenDropdown(null); }}
                 >
-                  <Link
-                    to={link.to}
-                    onClick={(e) => link.to === "#" && e.preventDefault()}
-                    className="flex items-center gap-2 cursor-pointer group"
-                  >
-                    <span
-                      className={`font-['Playfair_Display:Medium_Italic',sans-serif] text-[16px] xl:text-[18px] transition-colors ${
-                        active || dropOpen
-                          ? "text-[#074240] border-b border-[#074240]"
-                          : "text-[#151515] group-hover:text-[#074240]"
-                      }`}
-                    >
-                      {link.label}
-                    </span>
-                    {link.hasDropdown && (
-                      <svg
-                        width="7" height="5" viewBox="0 0 7.5 4.5" fill="none"
-                        className={`shrink-0 transition-transform duration-200 ${dropOpen ? "rotate-180" : ""}`}
-                      >
-                        <path
-                          d={svgPaths.p21c79680}
-                          stroke={active || dropOpen ? "#074240" : "#151515"}
-                          strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"
-                        />
-                      </svg>
-                    )}
-                  </Link>
+                  {link.to === "#" ? (
+                    <button type="button" aria-expanded={dropOpen} onClick={() => setOpenDropdown(link.label)} className="group flex min-h-11 items-center gap-1.5 cursor-pointer">
+                      {navLabel(link.label, active || dropOpen, true, dropOpen)}
+                    </button>
+                  ) : (
+                    <Link to={link.to} aria-current={active ? "page" : undefined} {...(link.hasDropdown ? { "aria-expanded": dropOpen } : {})} onClick={() => setOpenDropdown(null)} className="group flex min-h-11 items-center gap-1.5">
+                      {navLabel(link.label, active || dropOpen, link.hasDropdown, dropOpen)}
+                    </Link>
+                  )}
 
                   {/* Dropdown panel — outer div uses pt-3 (padding, NOT margin) so the
                       hover zone is seamless from trigger to panel; no gap for mouse to escape.
@@ -511,24 +438,14 @@ export function Navbar() {
                       panel box below the link keeps capturing hover and re-opens the menu. */}
                   {link.hasDropdown && (
                     <div className={`absolute top-full left-0 z-50 pt-3 ${dropOpen ? "pointer-events-auto" : "pointer-events-none"} ${link.label === "Programs" ? "w-[300px]" : "w-[240px]"}`}>
-                      <div
-                        className={`bg-white rounded-[20px] shadow-[0px_4px_24px_rgba(0,0,0,0.10)] p-[30px] flex flex-col gap-[10px] transition-all duration-200 origin-top ${
-                          dropOpen ? "opacity-100 scale-y-100 pointer-events-auto" : "opacity-0 scale-y-95 pointer-events-none"
-                        }`}
-                      >
+                      <div className={`panel flex flex-col p-3 origin-top transition-all duration-200 ${dropOpen ? "visible opacity-100 scale-y-100" : "invisible opacity-0 scale-y-95"}`}>
                         {(dropdownItems[link.label] ?? []).map((item) => (
-                          <div key={item.label} className="flex flex-col gap-[5px]">
-                            <Link
-                              to={item.to}
-                              onClick={() => setOpenDropdown(null)}
-                              className={`font-['Lato:Regular',sans-serif] text-[15px] leading-[24px] hover:text-[#074240] transition-colors ${
-                                pathname === item.to ? "text-[#074240]" : "text-[#151515]"
-                              }`}
-                            >
-                              {item.label}
-                            </Link>
-                            <div className={`h-px w-full ${pathname === item.to ? "bg-[#074240]" : "bg-white"}`} />
-                          </div>
+                          <Link
+                            key={item.to} to={item.to} onClick={() => setOpenDropdown(null)} aria-current={pathname === item.to ? "page" : undefined}
+                            className={`t-small rounded-[14px] px-4 py-2.5 transition-colors ${pathname === item.to ? "bg-[#c3dbc5]/40 text-[#074240]" : "text-[#151515] hover:bg-[#f8f3ed] hover:text-[#074240]"}`}
+                          >
+                            {item.label}
+                          </Link>
                         ))}
                       </div>
                     </div>
@@ -543,257 +460,134 @@ export function Navbar() {
             <button
               aria-label="Open search"
               onClick={() => setSearchOpen(true)}
-              className="text-[#151515] hover:text-[#074240] transition-colors"
+              className="grid h-11 w-11 place-items-center text-[#151515] hover:text-[#074240] transition-colors"
             >
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path clipRule="evenodd" d={svgPaths.p391ec100} fill="currentColor" fillRule="evenodd" />
-                <path clipRule="evenodd" d={svgPaths.p25d9d7c0} fill="currentColor" fillRule="evenodd" />
-              </svg>
+              <Search size={22} aria-hidden="true" />
             </button>
             {/* Book Now CTA — navigates to /appointment */}
             <Link
               to="/appointment"
-              className="bg-white flex items-center gap-2 pl-5 pr-[10px] py-2 rounded-full hover:bg-[#c3dbc5] transition-colors shrink-0 group"
+              className="btn btn-white shrink-0"
               aria-label="Book Now"
             >
-              <span className="font-['Lato:Medium',sans-serif] text-[#1e1b1b] text-[15px] xl:text-[16px] whitespace-nowrap">
-                Book Now
-              </span>
-              <div className="w-8 h-8 lg:w-10 lg:h-10 bg-[#c3dbc5] group-hover:bg-white rounded-full flex items-center justify-center -rotate-90 shrink-0 transition-colors">
-                <svg width="16" height="16" viewBox="0 0 40 40" fill="none">
-                  <path d={svgPaths.p17b45500} fill="#151515" />
-                </svg>
-              </div>
+              Book Now
+              <i aria-hidden="true" className="!bg-[#c3dbc5]"><ArrowRight size={18} /></i>
             </Link>
           </div>
 
           {/* Mobile/Tablet hamburger */}
           <button
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen(!open)}
-            className="lg:hidden flex flex-col gap-1.5 p-1 cursor-pointer"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen(true)}
+            className="lg:hidden -mr-2.5 grid h-11 w-11 place-items-center cursor-pointer text-[#151515]"
           >
-            <span className={`block w-6 h-0.5 bg-[#151515] transition-all duration-300 ${open ? "rotate-45 translate-y-2" : ""}`} />
-            <span className={`block w-6 h-0.5 bg-[#151515] transition-all duration-300 ${open ? "opacity-0" : ""}`} />
-            <span className={`block w-6 h-0.5 bg-[#151515] transition-all duration-300 ${open ? "-rotate-45 -translate-y-2" : ""}`} />
+            <Menu size={28} strokeWidth={1.8} aria-hidden="true" />
           </button>
         </div>
       </header>
 
-      {/* ── Mobile/Tablet Offcanvas ───────────────────────────────── */}
-      {/* Backdrop */}
+      {/* ── Phone / tablet menu — fills the whole screen ── */}
       <div
-        onClick={() => setOpen(false)}
-        className={`lg:hidden fixed inset-0 z-[60] bg-black/30 transition-opacity duration-300 ${
-          open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-      />
-
-      {/* Slide-in panel */}
-      <div
-        className={`lg:hidden fixed top-0 right-0 h-full z-[70] w-[320px] sm:w-[460px] bg-white flex flex-col justify-between transition-transform duration-300 ease-in-out ${
-          open ? "translate-x-0" : "translate-x-full"
-        }`}
+        ref={menuRef} id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu"
+        className={`lg:hidden fixed inset-0 z-[70] flex h-dvh flex-col bg-[#f8f3ed] transition-[opacity,visibility] duration-200 ${open ? "visible opacity-100" : "invisible opacity-0"}`}
       >
-        {/* Inner scroll container */}
-        <div data-lenis-prevent className="flex flex-col justify-between h-full overflow-y-auto p-[30px] sm:p-[40px]">
+        {/* Same height and place as the page header, so the logo and the cross don't jump */}
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#e8e0d8] px-[clamp(1rem,0.4rem+2.6vw,2.5rem)]">
+          <Link to="/" onClick={() => setOpen(false)}>
+            <img src={logo} width={478} height={96} alt="Shiva Yoga Niketan — home" decoding="async" className="h-10 w-auto object-contain" />
+          </Link>
+          <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="-mr-2.5 grid h-11 w-11 place-items-center text-[#151515]">
+            <X size={28} aria-hidden="true" />
+          </button>
+        </div>
 
-          {/* Top: Logo + nav */}
-          <div className="flex flex-col gap-[30px] sm:gap-[50px]">
+        <nav aria-label="Mobile" data-lenis-prevent className="no-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-[clamp(1rem,0.4rem+2.6vw,2.5rem)] py-3">
+          <ul className="mx-auto max-w-[640px]">
+            {NAV_LINKS.map((link) => {
+              const items = link.hasDropdown ? dropdownItems[link.label] ?? [] : [];
+              const expanded = mobileExpandedItem === link.label;
+              const active = isActive(link.to);
+              const big = `t-h2 flex min-h-[60px] flex-1 items-center ${active || expanded ? "text-[#074240]" : "text-[#151515]"}`;
+              const toggle = () => setMobileExpandedItem(expanded ? null : link.label);
+              const arrow = <ChevronDown size={26} aria-hidden="true" className={`shrink-0 text-[#074240] transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />;
+              return (
+                <li key={link.label} className="border-b border-[#e8e0d8] last:border-0">
+                  {link.to === "#" ? (
+                    <button type="button" onClick={toggle} aria-expanded={expanded} aria-controls={`menu-${link.label}`} className="flex w-full items-center text-left">
+                      <span className={big}>{link.label}</span>
+                      <span className="-mr-2.5 grid h-[60px] w-12 place-items-center">{arrow}</span>
+                    </button>
+                  ) : (
+                    <div className="flex items-center">
+                      <Link to={link.to} onClick={() => setOpen(false)} aria-current={active ? "page" : undefined} className={big}>{link.label}</Link>
+                      {link.hasDropdown && (
+                        <button type="button" onClick={toggle} aria-expanded={expanded} aria-controls={`menu-${link.label}`} aria-label={`Show all ${link.label.toLowerCase()}`} className="-mr-2.5 grid h-[60px] w-12 place-items-center">{arrow}</button>
+                      )}
+                    </div>
+                  )}
+                  {items.length > 0 && (
+                    // Opens to its real height, so a longer list from Sanity is never cut off.
+                    <div id={`menu-${link.label}`} className={`grid transition-[grid-template-rows,visibility] duration-300 ${expanded ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}>
+                      <ul className="min-h-0 overflow-hidden">
+                        {items.map((item) => (
+                          <li key={item.to} className="last:pb-4">
+                            <Link to={item.to} onClick={() => setOpen(false)} aria-current={pathname === item.to ? "page" : undefined}
+                              className={`t-body flex min-h-11 items-center border-l-2 py-1.5 pl-4 ${pathname === item.to ? "border-[#074240] text-[#074240]" : "border-[#c3dbc5] text-[#151515]"}`}>
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
-            {/* Logo row */}
-            <div className="relative flex items-center">
-              <Link to="/" onClick={() => setOpen(false)} className="flex items-center">
-                <img loading="lazy" decoding="async"
-                  src={logoDark}
-                  alt="Shiva Yoga Niketan"
-                  className="h-10 sm:h-12 w-auto object-contain"
-                />
-              </Link>
-
-              {/* Close X */}
-              <button
-                onClick={() => setOpen(false)}
-                aria-label="Close menu"
-                className="absolute right-0 top-0 text-[#151515] hover:opacity-60 transition-opacity"
-              >
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                  <path
-                    clipRule="evenodd"
-                    d="M0.264645 0.264645C0.654083 -0.125022 1.28 -0.125017 1.67041 0.264645L9 7.5942L16.3296 0.264645C16.72 -0.125017 17.3459 -0.125017 17.7354 0.264645C18.1258 0.655013 18.1258 1.28006 17.7354 1.67041L10.4058 9L17.7354 16.3296C18.1258 16.72 18.1258 17.3459 17.7354 17.7354C17.5401 17.9307 17.2832 18.028 17.0261 18.028C16.769 18.028 16.5131 17.9307 16.3178 17.7354L9 10.4058L1.67041 17.7354C1.47504 17.9307 1.21813 18.028 0.961 18.028C0.703779 18.028 0.447864 17.9307 0.252491 17.7354C-0.137971 17.3459 -0.137923 16.72 0.252588 16.3296L7.5942 9L0.252491 1.67041C-0.137972 1.28006 -0.137906 0.655013 0.264645 0.264645Z"
-                    fill="currentColor"
-                    fillRule="evenodd"
-                  />
-                </svg>
-              </button>
-            </div>
-
-            {/* Nav items — mirrors desktop NAV_LINKS exactly */}
-            <nav className="flex flex-col gap-[20px] sm:gap-[25px]">
-
-              {/* Home */}
-              <Link
-                to="/"
-                onClick={() => setOpen(false)}
-                className={`font-['Marcellus:Regular',sans-serif] text-[28px] sm:text-[40px] tracking-[-1px] leading-tight transition-colors ${
-                  pathname === "/" ? "text-[#074240]" : "text-[#151515] hover:text-[#074240]"
-                }`}
-              >
-                Home
-              </Link>
-
-              {/* Retreats */}
-              <Link
-                to="/retreats"
-                onClick={() => setOpen(false)}
-                className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[28px] sm:text-[40px] tracking-[-1px] leading-tight hover:text-[#074240] transition-colors"
-              >
-                Retreats
-              </Link>
-
-              {/* Programs — expandable, matches desktop dropdown */}
-              <div className="flex flex-col gap-[16px]">
-                <div className="flex items-center gap-[12px]">
-                  <Link
-                    to="/programs"
-                    onClick={() => { setOpen(false); setMobileExpandedItem(null); }}
-                    className={`font-['Marcellus:Regular',sans-serif] text-[28px] sm:text-[40px] tracking-[-1px] leading-tight transition-colors ${
-                      pathname === "/programs" ? "text-[#074240]" : "text-[#151515] hover:text-[#074240]"
-                    }`}
-                  >
-                    Programs
-                  </Link>
-                  <button
-                    aria-label={mobileExpandedItem === "Programs" ? "Collapse Programs" : "Expand Programs"}
-                    onClick={() => setMobileExpandedItem(mobileExpandedItem === "Programs" ? null : "Programs")}
-                    className="p-1"
-                  >
-                    <svg
-                      width="10" height="6" viewBox="0 0 12 7" fill="none"
-                      className={`shrink-0 transition-transform duration-200 ${mobileExpandedItem === "Programs" ? "rotate-180" : ""}`}
-                    >
-                      <path
-                        d="M11 1L6 6L1 1"
-                        stroke={mobileExpandedItem === "Programs" ? "#074240" : "#151515"}
-                        strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
-                      />
-                    </svg>
-                  </button>
-                </div>
-
-                {/* Programs sub-items */}
-                <div
-                  className={`flex flex-col gap-3 pl-3 border-l-2 border-[#c3dbc5] overflow-hidden transition-all duration-300 ${
-                    mobileExpandedItem === "Programs" ? "max-h-[300px] opacity-100" : "max-h-0 opacity-0"
-                  }`}
-                >
-                  {programLinks.map((item) => (
-                    <Link
-                      key={item.label}
-                      to={item.to}
-                      onClick={() => { setOpen(false); setMobileExpandedItem(null); }}
-                      className={`font-['Playfair_Display:Medium_Italic',sans-serif] italic text-[16px] sm:text-[18px] leading-[26px] transition-colors hover:text-[#074240] ${
-                        pathname === item.to ? "text-[#074240]" : "text-[#151515]"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Pages — expandable, matches desktop dropdown */}
-              <div className="flex flex-col gap-[16px]">
-                <button
-                  className="flex items-center gap-[12px] text-left"
-                  onClick={() => setMobileExpandedItem(mobileExpandedItem === "Pages" ? null : "Pages")}
-                >
-                  <span
-                    className={`font-['Marcellus:Regular',sans-serif] text-[28px] sm:text-[40px] tracking-[-1px] leading-tight transition-colors ${
-                      mobileExpandedItem === "Pages" ? "text-[#074240]" : "text-[#151515]"
-                    }`}
-                  >
-                    Pages
-                  </span>
-                  <svg
-                    width="10" height="6" viewBox="0 0 12 7" fill="none"
-                    className={`shrink-0 transition-transform duration-200 ${mobileExpandedItem === "Pages" ? "rotate-180" : ""}`}
-                  >
-                    <path
-                      d="M11 1L6 6L1 1"
-                      stroke={mobileExpandedItem === "Pages" ? "#074240" : "#151515"}
-                      strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
-                    />
-                  </svg>
-                </button>
-
-                {/* Pages sub-items */}
-                <div
-                  className={`flex flex-col gap-3 pl-3 border-l-2 border-[#c3dbc5] overflow-hidden transition-all duration-300 ${
-                    mobileExpandedItem === "Pages" ? "max-h-[260px] opacity-100" : "max-h-0 opacity-0"
-                  }`}
-                >
-                  {PAGES_DROPDOWN.map((item) => (
-                    <Link
-                      key={item.label}
-                      to={item.to}
-                      onClick={() => { setOpen(false); setMobileExpandedItem(null); }}
-                      className={`font-['Playfair_Display:Medium_Italic',sans-serif] italic text-[16px] sm:text-[18px] leading-[26px] transition-colors hover:text-[#074240] ${
-                        pathname === item.to ? "text-[#074240]" : "text-[#151515]"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Contacts */}
-              <Link
-                to="/contact"
-                onClick={() => setOpen(false)}
-                className={`font-['Marcellus:Regular',sans-serif] text-[28px] sm:text-[40px] tracking-[-1px] leading-tight transition-colors ${
-                  pathname === "/contact" ? "text-[#074240]" : "text-[#151515] hover:text-[#074240]"
-                }`}
-              >
-                Contacts
-              </Link>
-            </nav>
-          </div>
-
-          {/* Bottom: search + CTA */}
-          <div className="flex flex-col gap-[15px] mt-10">
-            {/* Search field */}
-            <div className="relative rounded-[30px] border border-[#8b8a82] flex items-center justify-between px-[25px] py-[13px]">
-              <input
-                readOnly
-                aria-label="Search the website"
-                onFocus={(e) => { e.currentTarget.blur(); setOpen(false); setSearchOpen(true); }}
-                type="text"
-                placeholder="Search..."
-                className="flex-1 bg-transparent font-['Lato:Regular',sans-serif] text-[#8b8a82] text-[16px] sm:text-[17px] outline-none min-w-0"
-              />
-              <button type="button" aria-label="Open search" onClick={() => { setOpen(false); setSearchOpen(true); }} className="shrink-0 ml-3 text-[#074240] hover:opacity-70 transition-opacity">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                  <path clipRule="evenodd" d={svgPaths.p391ec100} fill="currentColor" fillRule="evenodd" />
-                  <path clipRule="evenodd" d={svgPaths.p25d9d7c0} fill="currentColor" fillRule="evenodd" />
-                </svg>
-              </button>
-            </div>
-
-            {/* Book CTA */}
-            <Link
-              to="/appointment"
-              onClick={() => setOpen(false)}
-              className="w-full bg-[#c3dbc5] rounded-[30px] py-[18px] px-[30px] font-['Lato:Medium',sans-serif] text-[#151515] text-[15px] text-center hover:opacity-90 transition-opacity block"
-            >
-              Book Now
-            </Link>
+        <div className="shrink-0 border-t border-[#e8e0d8] px-[clamp(1rem,0.4rem+2.6vw,2.5rem)] pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <div className="mx-auto grid max-w-[640px] grid-cols-2 gap-3">
+            <button type="button" onClick={() => { setOpen(false); setSearchOpen(true); }} className="btn btn-outline"><Search size={18} aria-hidden="true" /> Search</button>
+            <Link to="/appointment" onClick={() => setOpen(false)} className="btn btn-teal">Book Now</Link>
           </div>
         </div>
       </div>
     </>
   );
+}
+
+/** Text of a menu entry on desktop, with the small arrow when it has a list. */
+function navLabel(label: string, on: boolean, hasList: boolean, listOpen: boolean) {
+  return (
+    <>
+      <span className={`accent text-[16px] xl:text-[18px] border-b transition-colors ${on ? "border-[#074240]" : "border-transparent !text-[#151515] group-hover:!text-[#074240]"}`}>{label}</span>
+      {hasList && <ChevronDown size={16} aria-hidden="true" className={`shrink-0 transition-transform duration-200 ${listOpen ? "rotate-180" : ""}`} />}
+    </>
+  );
+}
+
+/** Keyboard stays inside an open full-screen layer; Esc closes it; focus returns to the button that opened it. */
+function useLayer(open: boolean, ref: React.RefObject<HTMLElement | null>, onClose: () => void) {
+  const close = useRef(onClose);
+  close.current = onClose;
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const items = () => [...(ref.current?.querySelectorAll<HTMLElement>("a[href], button, input") ?? [])].filter((e) => getComputedStyle(e).visibility !== "hidden");
+    const first = window.setTimeout(() => (ref.current?.querySelector<HTMLElement>("input") ?? items()[1])?.focus({ preventScroll: true }), 60); // once the layer is visible
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return close.current();
+      if (e.key !== "Tab") return;
+      const list = items(), at = list.indexOf(document.activeElement as HTMLElement);
+      if (e.shiftKey ? at <= 0 : at === list.length - 1) { e.preventDefault(); list[e.shiftKey ? list.length - 1 : 0]?.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => { window.clearTimeout(first); document.removeEventListener("keydown", onKey); if (opener?.isConnected) opener.focus({ preventScroll: true }); };
+  }, [open, ref]);
 }
 
 // ─── FOOTER ──────────────────────────────────────────────────────────────────
@@ -831,7 +625,7 @@ export const Footer = memo(function Footer() {
   const retreatLinks = retreats ? retreats.slice(0, 6).map((r) => ({ label: r.name, to: `/retreats/${r.slug}` })) : SITEMAP_RETREATS;
   const programLinks = programs ? programs.slice(0, 6).map((p) => ({ label: p.title, to: `/programs/${p.slug}` })) : SITEMAP_PROGRAMS;
   return (
-    <footer className="relative overflow-hidden rounded-t-[16px] lg:rounded-t-[20px] mx-4 sm:mx-6 lg:mx-10">
+    <footer className="relative isolate overflow-hidden rounded-t-[16px] lg:rounded-t-[20px] mx-[clamp(1rem,0.4rem+2.6vw,2.5rem)] min-[1520px]:mx-auto min-[1520px]:max-w-[1440px]">
       <img
         src={imgFooterBg}
         alt=""
@@ -842,13 +636,13 @@ export const Footer = memo(function Footer() {
       <div className="relative z-10">
 
         {/* ── Newsletter bar ── */}
-        <div className="px-6 lg:px-[80px] pt-12 lg:pt-[80px] pb-10 lg:pb-[80px] border-b border-white/30">
-          <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 lg:gap-0">
-            <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[18px] sm:text-[22px] lg:text-[32px] leading-[1.4] tracking-[-0.5px] lg:tracking-[-1px] max-w-[460px]">
+        <div className="px-6 sm:px-10 py-10 lg:py-14 border-b border-[#151515]/10">
+          <div className="wrap flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <p className="t-h3 text-[#151515] max-w-[460px]">
               Enjoy 10% off your first retreat — a gift to welcome your stillness.
             </p>
             <div className="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
-              <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[12px] lg:text-[18px] tracking-[1px] uppercase">
+              <p className="t-eyebrow text-[#151515]">
                 Sign up to Newsletter
               </p>
               <NewsletterForm />
@@ -857,45 +651,45 @@ export const Footer = memo(function Footer() {
         </div>
 
         {/* ── Sitemap grid ── */}
-        <div className="px-6 lg:px-[80px] py-10 lg:py-[60px] border-b border-white/20">
-          <div className="max-w-[1280px] mx-auto grid grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1fr] gap-x-6 gap-y-10 lg:gap-10 xl:gap-16">
+        <div className="px-6 sm:px-10 py-10 lg:py-14 border-b border-[#151515]/10">
+          <div className="wrap grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1.2fr_1fr] gap-x-6 gap-y-10 lg:gap-10 xl:gap-16">
 
             {/* ── Col 1 · Brand ── */}
-            <div className="col-span-2 lg:col-span-1 flex flex-col gap-5 lg:gap-6">
+            <div className="col-span-2 md:col-span-3 lg:col-span-1 flex flex-col gap-5">
               <Link to="/" className="flex items-center">
-                <img loading="lazy" decoding="async" src={logoDark} alt="Shiva Yoga Niketan" className="h-10 lg:h-12 w-auto object-contain" />
+                <img loading="lazy" decoding="async" src={logo} width={478} height={96} alt="Shiva Yoga Niketan" className="h-11 lg:h-12 max-w-full w-auto object-contain" />
               </Link>
-              <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[15px] leading-[1.7] max-w-[260px]">
+              <p className="t-small text-[#434a4a] max-w-[260px]">
                 Ancient wisdom. Modern stillness. A sanctuary for the body, mind, and spirit.
               </p>
               <div className="flex flex-col gap-1">
                 {/* NAP (Name / Address / Phone) — must match Google Business Profile exactly. Edit in SITE (SiteExtras.tsx). */}
-                <a href={`tel:${SITE.phone}`} className="font-['Lato:Regular',sans-serif] text-[#151515] text-[14px] lg:text-[15px] leading-[1.7] hover:text-[#074240] transition-colors">
+                <a href={`tel:${SITE.phone}`} className="t-small text-[#151515] hover:text-[#074240] transition-colors">
                   {SITE.phoneDisplay}
                 </a>
-                <a href={`mailto:${SITE.email}`} className="font-['Lato:Regular',sans-serif] text-[#151515] text-[14px] lg:text-[15px] leading-[1.7] hover:text-[#074240] transition-colors">
+                <a href={`mailto:${SITE.email}`} className="t-small text-[#151515] hover:text-[#074240] transition-colors">
                   {SITE.email}
                 </a>
-                <address className="not-italic font-['Lato:Regular',sans-serif] text-[#434a4a] text-[13px] lg:text-[14px] leading-[1.6]">
+                <address className="t-small not-italic text-[#434a4a]">
                   {SITE.street}, {SITE.city}, {SITE.region} {SITE.postal}, India
                 </address>
               </div>
               {/* Social icons */}
               <div className="flex gap-2 mt-1">
                 <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer me" aria-label="Shiva Yoga Niketan on Facebook"
-                  className="w-9 h-9 lg:w-[42px] lg:h-[42px] bg-white rounded-full flex items-center justify-center hover:bg-[#c3dbc5] transition-colors shrink-0">
+                  className="icon-btn !w-11 !h-11">
                   <Facebook size={18} strokeWidth={2} className="text-[#151515]" />
                 </a>
                 <a href={SITE.social.twitter} target="_blank" rel="noopener noreferrer me" aria-label="Shiva Yoga Niketan on X (Twitter)"
-                  className="w-9 h-9 lg:w-[42px] lg:h-[42px] bg-white rounded-full flex items-center justify-center hover:bg-[#c3dbc5] transition-colors shrink-0">
+                  className="icon-btn !w-11 !h-11">
                   <Twitter size={18} strokeWidth={2} className="text-[#151515]" />
                 </a>
                 <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer me" aria-label="Shiva Yoga Niketan on Instagram"
-                  className="w-9 h-9 lg:w-[42px] lg:h-[42px] bg-white rounded-full flex items-center justify-center hover:bg-[#c3dbc5] transition-colors shrink-0">
+                  className="icon-btn !w-11 !h-11">
                   <Instagram size={18} strokeWidth={2} className="text-[#151515]" />
                 </a>
                 <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer me" aria-label="Shiva Yoga Niketan on YouTube"
-                  className="w-9 h-9 lg:w-[42px] lg:h-[42px] bg-white rounded-full flex items-center justify-center hover:bg-[#c3dbc5] transition-colors shrink-0">
+                  className="icon-btn !w-11 !h-11">
                   <Youtube size={18} strokeWidth={2} className="text-[#151515]" />
                 </a>
               </div>
@@ -903,13 +697,13 @@ export const Footer = memo(function Footer() {
 
             {/* ── Col 2 · Explore ── */}
             <div className="flex flex-col gap-4 lg:gap-5">
-              <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[18px] lg:text-[24px] tracking-[-0.5px]">Explore</p>
+              <p className="t-h4 text-[#151515]">Explore</p>
               <nav className="flex flex-col gap-2 lg:gap-3" aria-label="Explore">
                 {SITEMAP_EXPLORE.map((l) => (
                   <Link
                     key={l.to}
                     to={l.to}
-                    className="font-['Lato:Regular',sans-serif] text-[#151515] text-[13px] lg:text-[15px] leading-[1.7] hover:text-[#074240] transition-colors"
+                    className="t-small text-[#151515] hover:text-[#074240] transition-colors"
                   >
                     {l.label}
                   </Link>
@@ -919,13 +713,13 @@ export const Footer = memo(function Footer() {
 
             {/* ── Col 3 · Retreats ── */}
             <div className="flex flex-col gap-4 lg:gap-5">
-              <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[18px] lg:text-[24px] tracking-[-0.5px]">Retreats</p>
+              <p className="t-h4 text-[#151515]">Retreats</p>
               <nav className="flex flex-col gap-2 lg:gap-3" aria-label="Retreats">
                 {retreatLinks.map((l) => (
                   <Link
                     key={l.to}
                     to={l.to}
-                    className="font-['Lato:Regular',sans-serif] text-[#151515] text-[13px] lg:text-[15px] leading-[1.7] hover:text-[#074240] transition-colors"
+                    className="t-small text-[#151515] hover:text-[#074240] transition-colors"
                   >
                     {l.label}
                   </Link>
@@ -935,13 +729,13 @@ export const Footer = memo(function Footer() {
 
             {/* ── Col 4 · Programs & Book ── */}
             <div className="flex flex-col gap-4 lg:gap-5">
-              <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[18px] lg:text-[24px] tracking-[-0.5px]">Programs</p>
+              <p className="t-h4 text-[#151515]">Programs</p>
               <nav className="flex flex-col gap-2 lg:gap-3" aria-label="Programs">
                 {programLinks.map((l) => (
                   <Link
                     key={l.to}
                     to={l.to}
-                    className="font-['Lato:Regular',sans-serif] text-[#151515] text-[13px] lg:text-[15px] leading-[1.7] hover:text-[#074240] transition-colors"
+                    className="t-small text-[#151515] hover:text-[#074240] transition-colors"
                   >
                     {l.label}
                   </Link>
@@ -953,21 +747,21 @@ export const Footer = memo(function Footer() {
         </div>
 
         {/* ── Copyright ── */}
-        <div className="px-6 lg:px-[80px] py-5">
-          <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[12px] lg:text-[14px] leading-[1.7]">
+        <div className="px-6 sm:px-10 py-5">
+          <div className="wrap flex flex-col lg:flex-row items-center justify-between gap-3">
+            <p className="t-small text-[#434a4a]">
               © {new Date().getFullYear()} Shiva Yoga Niketan · All Rights Reserved
             </p>
-            <div className="flex items-center gap-4">
-              <Link to="/privacy" className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[12px] lg:text-[14px] leading-[1.7] hover:text-[#074240] transition-colors">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 whitespace-nowrap">
+              <Link to="/privacy" className="tap !min-h-[36px] t-small text-[#434a4a] hover:text-[#074240] transition-colors">
                 Privacy Policy
               </Link>
-              <span className="text-[#8b8a82] text-[12px]">·</span>
-              <Link to="/terms" className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[12px] lg:text-[14px] leading-[1.7] hover:text-[#074240] transition-colors">
+              <span className="text-[#434a4a] text-[12px]">·</span>
+              <Link to="/terms" className="tap !min-h-[36px] t-small text-[#434a4a] hover:text-[#074240] transition-colors">
                 Terms &amp; Conditions
               </Link>
-              <span className="text-[#8b8a82] text-[12px]">·</span>
-              <Link to="/sitemap" className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[12px] lg:text-[14px] leading-[1.7] hover:text-[#074240] transition-colors">
+              <span className="text-[#434a4a] text-[12px]">·</span>
+              <Link to="/sitemap" className="tap !min-h-[36px] t-small text-[#434a4a] hover:text-[#074240] transition-colors">
                 Sitemap
               </Link>
             </div>

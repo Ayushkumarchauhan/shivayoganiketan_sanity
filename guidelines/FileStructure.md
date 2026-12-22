@@ -32,7 +32,9 @@
 | All programs (listing + detail) | `ProgramsPage.tsx` → JSX inline · `ProgramDetailPage.tsx` |
 | All teachers (listing + profile) | `TeachersPage.tsx` → `TEACHERS` · `TeacherProfilePage.tsx` → `TEACHERS` |
 | Blog post listing | `BlogPage.tsx` → `BLOG_POSTS` |
-| Pricing tables | `PricesPage.tsx` → `PRICING_CARDS` |
+| Prices | Sanity: Programs → Fees & dates, Retreats → Price |
+| Shared page parts | `Kit.tsx` (see `Design_Rules.md`) |
+| Built-in blog articles | `src/app/cms/articles.json` |
 | Appointment booking options | `AppointmentPage.tsx` → `BOOKING_OPTIONS` |
 | About page story / team / specialties | `AboutPage.tsx` → `SPECIALTIES` + inline JSX |
 | Fonts | `src/styles/fonts.css` |
@@ -463,30 +465,7 @@ src/imports/Prices/
 ```
 
 #### Pricing data
-
-```tsx
-// ~Line 33
-const PRICING_CARDS: PricingCard[] = [
-  {
-    id:          "3-day-reset",
-    title:       "3-Day Reset",
-    description: "A gentle weekend to unplug and begin again.",
-    highlighted: true,          // ← true = sage-green featured card style
-    detailSlug:  "3-day-reset",
-    sections: [
-      {
-        roomType: "Single Room",
-        rows: [
-          { label: "3 Days",                regular: "$420", earlyBook: "" },
-          { label: "3 Days (Early Booking)", regular: "$380", earlyBook: "" },
-        ],
-      },
-      { roomType: "Shared Room", rows: [...] },
-    ],
-  },
-  // Additional packages follow the same structure
-];
-```
+Comes from Sanity (Programs and Retreats). Nothing to edit in `PricesPage.tsx`.
 
 ---
 
@@ -624,7 +603,8 @@ import imgHero from "../../imports/my-new-hero.jpg";
 
 | File | Purpose |
 |---|---|
-| `fonts.css` | `@import` rules for all Google Fonts (Marcellus, Playfair Display, Lato, Urbanist, Neuton, Tenor Sans). **Add new font imports here only.** |
+| `fonts.css` | The three fonts (Marcellus, Lato, Playfair Display), served from `public/fonts`. |
+| `theme.css` | All sizes, spacing, buttons and fields: see `Design_Rules.md`. |
 | `theme.css` | CSS custom properties (colours, spacing tokens). Edit here to change the site-wide palette. |
 | `tailwind.css` | Tailwind v4 base import — do not edit. |
 | `index.css` | Ties all style sheets together — do not edit. |

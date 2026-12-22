@@ -42,23 +42,23 @@ export function ErrorPage() {
   const { title, body } = TEXT[kind];
 
   return (
-    <main role="alert" className="bg-[#f8f3ed] min-h-[70vh] flex items-center justify-center px-4 sm:px-6 py-16 sm:py-24">
+    <div role="alert" className="bg-[#f8f3ed] min-h-[70vh] flex items-center justify-center px-4 sm:px-6 py-16 sm:py-24">
       <div className="max-w-[640px] flex flex-col items-center text-center gap-7">
         <img src="/favicon-192.png" alt="Shiva Yoga Niketan" width={112} height={112} className="rounded-[24px]" />
-        <h1 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[34px] sm:text-[48px] lg:text-[60px] tracking-[-1.5px] leading-[1.1]">{title}</h1>
-        <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] lg:text-[18px] leading-[1.8] max-w-[500px]">{body}</p>
+        <h1 className="t-h1-long text-[#151515]">{title}</h1>
+        <p className="t-body text-[#434a4a] max-w-[500px]">{body}</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <button type="button" onClick={() => window.location.reload()} className="rounded-full bg-[#074240] hover:bg-[#0a5552] transition-colors px-7 py-3.5 font-['Lato:Medium',sans-serif] text-white text-[15px]">
+          <button type="button" onClick={() => window.location.reload()} className="btn btn-teal">
             Try again
           </button>
-          <a href="/" className="rounded-full border border-[#151515] hover:bg-white transition-colors px-7 py-3.5 font-['Lato:Medium',sans-serif] text-[#151515] text-[15px]">
+          <a href="/" className="btn btn-outline">
             Back to Home
           </a>
         </div>
-        <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px]">
+        <p className="t-small text-[#434a4a]">
           Need help now? Call or WhatsApp <a className="text-[#074240] underline" href="tel:+917455855666">+91 74558 55666</a>
         </p>
       </div>
-    </main>
+    </div>
   );
 }

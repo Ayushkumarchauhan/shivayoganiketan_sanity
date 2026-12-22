@@ -2,6 +2,7 @@ import type { PortableTextBlock } from "@portabletext/react";
 import { CMS } from "./config";
 import { groq } from "./client";
 import { imageUrl, type SanityImage } from "./image";
+import articles from "./articles.json";
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // CONTENT LOADER
@@ -41,6 +42,8 @@ export interface CmsRetreat {
   heroImg?: string; heroAlt?: string; featured: boolean;
   description?: PT; organizer?: string; venueName?: string; venueAddress?: string;
   seo?: Seo;
+  /** Optional price list (single room, shared room …). Used instead of `price` when filled in. */
+  prices?: { label: string; price: string }[];
 }
 
 export interface CmsTeacher {
@@ -106,6 +109,11 @@ function fmtDate(iso: string) {
   return isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 }
 
+// Sample teachers that came with the template and do not exist. They are never shown, even
+// while they are still in Sanity (`studio/seed/update-content.mjs` deletes them there).
+const SAMPLE_TEACHERS = ["angela-carbone", "meghan-conner", "sofia-renner", "lena-hart", "maya-tran", "priya-sharma"];
+const isReal = (t: any) => !SAMPLE_TEACHERS.includes(str(t?.slug));
+
 const toProgram = (p: any): CmsProgram => ({
   slug: p.slug, title: str(p.title), badge: str(p.badge), tagline: str(p.tagline),
   heroImg: imageUrl(p.heroImage as SanityImage, { w: 1800 }), heroAlt: txt(p.heroImage?.alt),
@@ -122,13 +130,13 @@ const toProgram = (p: any): CmsProgram => ({
   accommodationTitle: txt(p.accommodationTitle), accommodation: txt(p.accommodation),
   assistanceTitle: txt(p.assistanceTitle), assistanceNote: txt(p.assistanceNote), assistanceEmail: txt(p.assistanceEmail), assistanceWhatsapp: txt(p.assistanceWhatsapp),
   showCallbackForm: p.showCallbackForm !== false,
-  teachers: objs(p.teachers).map((t) => ({ name: str(t.name), title: str(t.role), slug: str(t.slug), photo: imageUrl(t.photo, { w: 600 }) })),
+  teachers: objs(p.teachers).filter(isReal).map((t) => ({ name: str(t.name), title: str(t.role), slug: str(t.slug), photo: imageUrl(t.photo, { w: 600 }) })),
   seo: seoOf(p.seo),
 });
 
 const toRetreat = (r: any): CmsRetreat => ({
   slug: r.slug, name: str(r.name), badge: str(r.category), tagline: str(r.tagline),
-  date: str(r.dateLabel), startDate: txt(r.startDate), endDate: txt(r.endDate), time: str(r.time), location: str(r.location), price: txt(r.price),
+  date: str(r.dateLabel), startDate: txt(r.startDate), endDate: txt(r.endDate), time: str(r.time), location: str(r.location), price: txt(r.price), prices: opt(objs(r.prices).map((p) => ({ label: str(p.label), price: str(p.price) })).filter((p) => p.label && p.price)),
   heroImg: imageUrl(r.heroImage, { w: 1400 }), heroAlt: txt(r.heroImage?.alt), featured: r.featured !== false,
   description: opt(objs(r.description)) as PT | undefined, organizer: txt(r.organizer), venueName: txt(r.venueName), venueAddress: txt(r.venueAddress),
   seo: seoOf(r.seo),
@@ -143,10 +151,21 @@ const toTeacher = (t: any): CmsTeacher => ({
   seo: seoOf(t.seo),
 });
 
-const toPost = (p: any): CmsPost => {
+// The nine sample posts came with text copied from other websites. If Sanity still holds
+// one of them, the original article written for this site is shown in its place.
+// Once `studio/seed/update-content.mjs` has been run, this has nothing left to do.
+const SAMPLE_POSTS = ["wound-care-rehab-recovery-1", "three-years-post-injury-1", "life-devoted-helping-others-1", "wound-care-rehab-recovery-2", "three-years-post-injury-2", "life-devoted-helping-others-2", "wound-care-rehab-recovery-3", "three-years-post-injury-3", "life-devoted-helping-others-3"];
+const isCopiedSample = (p: any) => SAMPLE_POSTS.includes(p.slug) && str(p.plain).includes("SARS-CoV-2 was declared a pandemic");
+const original = (p: any) => {
+  const a = articles[SAMPLE_POSTS.indexOf(p.slug)];
+  return { ...p, ...a, author: "Yogi Bhupesh", publishedAt: "2026-12-22", seo: undefined, plain: a.body.map((b: any) => (b.children ?? []).map((s: any) => s.text).join("")).join("\n") };
+};
+
+const toPost = (raw: any): CmsPost => {
+  const p = isCopiedSample(raw) ? original(raw) : raw;
   const words = str(p.plain).split(/\s+/).filter(Boolean).length;
   return {
-    slug: p.slug, title: str(p.title), category: str(p.category, "Journal"), author: str(p.author, "Shiva Yoga Niketan"), authorBio: txt(p.authorBio),
+    slug: p.slug, title: str(p.title), category: str(p.category, "Journal"), author: str(p.author, "Yogi Bhupesh"), authorBio: txt(p.authorBio),
     publishedAt: str(p.publishedAt), date: fmtDate(str(p.publishedAt)), readTime: `${Math.max(1, Math.round(words / 200))} min read`,
     img: imageUrl(p.coverImage, { w: 1800 }), imgAlt: txt(p.coverImage?.alt), excerpt: txt(p.excerpt),
     body: opt(objs(p.body)) as PT | undefined, seo: seoOf(p.seo),
@@ -162,7 +181,7 @@ const toPost = (p: any): CmsPost => {
 // Content that arrives late still replaces the built-in copy without a refresh.
 let cache: Promise<CmsData> | null = null;
 
-const STORE_KEY = "syn-cms-v2"; // raise the number if the data shapes above change
+const STORE_KEY = "syn-cms-v4"; // raise the number if the data shapes above change
 const FRESH_MS = 24 * 60 * 60 * 1000;
 
 function readStored(maxAge: number): CmsData | null {
@@ -207,7 +226,7 @@ async function fetchCms(): Promise<CmsData> {
   const raw = (await groq<Record<string, unknown> | null>(QUERY)) ?? {};
   const data: CmsData = {
     programs: list(raw.programs, toProgram), retreats: list(raw.retreats, toRetreat),
-    teachers: list(raw.teachers, toTeacher), posts: list(raw.posts, toPost),
+    teachers: list(arr<any>(raw.teachers).filter(isReal), toTeacher), posts: list(raw.posts, toPost),
     live: false,
   };
   data.live = !!(data.programs || data.retreats || data.teachers || data.posts);

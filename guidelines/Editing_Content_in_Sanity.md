@@ -54,6 +54,13 @@ Everything else (homepage text, About story, contact details, prices table, lega
 - **Show on homepage / About:** untick to keep a retreat on `/retreats` only.
 - **Description:** leave empty to show the standard retreat text.
 
+### Prices page
+There is nothing to edit for this page itself. It is put together from:
+- **Programs → Fees & dates:** Fees, Registration fee, Fee notes, Dates and "Fee includes". The next date that has not passed is shown.
+- **Retreats → Basics:** Price, or the **Price list** when there are several (for example "Single room" and "Shared room").
+  With "On request" visitors get an "Ask the Price" button that opens WhatsApp.
+- A retreat disappears from the Prices page when its end date has passed. Fill in Start date and End date.
+
 ### Teachers
 - **Show on the Teachers page:** untick for guest or past teachers. They keep their profile page (and can still be picked on programs) but don't appear in the main list. The **first 3 ticked** teachers also appear on the homepage and About page.
 - **Phone / Email:** leave empty to show the school's main contact details.

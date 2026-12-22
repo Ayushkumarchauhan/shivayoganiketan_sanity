@@ -1,0 +1,11 @@
+{
+  // Cloudflare settings: serve the built website from "dist". Any address without a
+  // file of its own opens the website (this replaces the last line of public/_redirects).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shivayoganiketan",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

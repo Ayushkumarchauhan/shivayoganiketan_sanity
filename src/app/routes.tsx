@@ -182,9 +182,9 @@ function Root() {
 
       {/* overflow-x-hidden scoped to content + footer so wide sections are clipped without breaking the sticky navbar. */}
       <div className="overflow-x-hidden pb-[72px] lg:pb-0">
-        <div id="main-content" tabIndex={-1} className="outline-none">
+        <main id="main-content" tabIndex={-1} className="relative z-[1] outline-none">
           <Outlet />
-        </div>
+        </main>
         <Footer />
       </div>
 

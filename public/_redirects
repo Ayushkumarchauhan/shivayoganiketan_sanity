@@ -7,5 +7,24 @@
 # so the website can refresh itself (see "lazy" in src/app/routes.tsx).
 /assets/*  /404.html  404
 
+# The nine sample blog posts were replaced by original articles with new addresses.
+/blog/wound-care-rehab-recovery-1  /blog/gentle-yoga-for-older-beginners  301
+/blog/three-years-post-injury-1  /blog/returning-to-yoga-after-a-break  301
+/blog/life-devoted-helping-others-1  /blog/gurukul-way-learning-yoga-together  301
+/blog/wound-care-rehab-recovery-2  /blog/simple-morning-yoga-routine  301
+/blog/three-years-post-injury-2  /blog/moving-with-the-breath-vinyasa  301
+/blog/life-devoted-helping-others-2  /blog/hand-mudras-meditation-where-to-begin  301
+/blog/wound-care-rehab-recovery-3  /blog/practising-yoga-outdoors  301
+/blog/three-years-post-injury-3  /blog/silence-in-a-yoga-retreat  301
+/blog/life-devoted-helping-others-3  /blog/five-minute-gratitude-practice  301
+
+# Sample teachers that were removed.
+/teachers/angela-carbone  /teachers  301
+/teachers/meghan-conner  /teachers  301
+/teachers/sofia-renner  /teachers  301
+/teachers/lena-hart  /teachers  301
+/teachers/maya-tran  /teachers  301
+/teachers/priya-sharma  /teachers  301
+
 # Every other address opens the website, so shared links and refreshes work.
 /*  /index.html  200

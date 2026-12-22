@@ -1,20 +1,20 @@
-import { BookingLink } from "./SiteExtras";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowText, BookingBox, PageHero, PrevNext, TeacherCard } from "./Kit";
 import { submitForm, Honeypot, FormError, usePageMeta, useJsonLd, absUrl, SITE } from "./SiteExtras";
 import NotFoundPage from "./NotFoundPage";
 import { useState, useMemo } from "react";
 import { useCms } from "../cms/useCms";
 import { useParams, Link } from "react-router";
-import svgPaths from "../../imports/svg-zd947lh8yo";
-import { initialsAvatar, LCP } from "./imagePlaceholder";
+import { initialsAvatar } from "./imagePlaceholder";
 import { PROGRAM_IMAGES, TEACHER_IMAGES } from "./siteImages";
 import { SelectMenu } from "./ZenShared";
+import { TEACHERS } from "./TeachersPage";
 
 // Program hero images
 const imgP2044 = PROGRAM_IMAGES["yoga-course-for-beginners"];
 const imgP2045 = PROGRAM_IMAGES["200-hrs-hatha-yoga-teacher-training"];
 const imgP2046 = PROGRAM_IMAGES["200-hrs-vinyasa-yoga-teacher-training"];
 const imgP2047 = PROGRAM_IMAGES["200-hrs-kundalini-yoga-teacher-training"];
-import imgTexture from "../../assets/site/texture-soft.webp";
 
 // Teacher photos
 
@@ -54,6 +54,7 @@ interface CourseDate {
 }
 
 interface ProgramData {
+  accreditation?: string;
   slug:          string;
   title:         string;
   badge:         string;
@@ -219,11 +220,7 @@ export const ALL_PROGRAMS: ProgramData[] = [
     assistanceEmail:    "support@shivayoganiketan.com",
     assistanceWhatsapp: "+91-7455855666",
     showCallbackForm:   true,
-    teachers: [
-      { name: "Angela Carbone", title: "Yoga Teacher & Therapist", photo: initialsAvatar("Angela Carbone"), slug: "angela-carbone" },
-      { name: "Meghan Conner",  title: "Yoga Teacher & Therapist", photo: initialsAvatar("Meghan Conner"), slug: "meghan-conner"  },
-      { name: "Sofia Renner",   title: "Yoga Teacher & Therapist", photo: initialsAvatar("Sofia Renner"), slug: "sofia-renner"   },
-    ],
+    teachers: [],
   },
   {
     slug:    "200-hrs-hatha-yoga-teacher-training",
@@ -291,11 +288,7 @@ export const ALL_PROGRAMS: ProgramData[] = [
     assistanceEmail:    "support@shivayoganiketan.com",
     assistanceWhatsapp: "+91-7455855666",
     showCallbackForm:   true,
-    teachers: [
-      { name: "Angela Carbone", title: "Yoga Teacher & Therapist", photo: initialsAvatar("Angela Carbone"), slug: "angela-carbone" },
-      { name: "Lena Hart",      title: "Yoga Teacher & Therapist", photo: initialsAvatar("Lena Hart"), slug: "lena-hart"      },
-      { name: "Meghan Conner",  title: "Yoga Teacher & Therapist", photo: initialsAvatar("Meghan Conner"), slug: "meghan-conner"  },
-    ],
+    teachers: [],
   },
   {
     slug:    "200-hrs-vinyasa-yoga-teacher-training",
@@ -364,11 +357,7 @@ export const ALL_PROGRAMS: ProgramData[] = [
     assistanceEmail:    "support@shivayoganiketan.com",
     assistanceWhatsapp: "+91-7455855666",
     showCallbackForm:   true,
-    teachers: [
-      { name: "Maya Tran",      title: "Yoga Teacher & Therapist", photo: initialsAvatar("Maya Tran"), slug: "maya-tran"      },
-      { name: "Sofia Renner",   title: "Yoga Teacher & Therapist", photo: initialsAvatar("Sofia Renner"), slug: "sofia-renner"   },
-      { name: "Angela Carbone", title: "Yoga Teacher & Therapist", photo: initialsAvatar("Angela Carbone"), slug: "angela-carbone" },
-    ],
+    teachers: [],
   },
   {
     slug:    "200-hrs-kundalini-yoga-teacher-training",
@@ -437,27 +426,15 @@ export const ALL_PROGRAMS: ProgramData[] = [
     assistanceEmail:    "support@shivayoganiketan.com",
     assistanceWhatsapp: "+91-7455855666",
     showCallbackForm:   true,
-    teachers: [
-      { name: "Priya Sharma",   title: "Yoga Teacher & Therapist", photo: initialsAvatar("Priya Sharma"), slug: "priya-sharma"   },
-      { name: "Maya Tran",      title: "Yoga Teacher & Therapist", photo: initialsAvatar("Maya Tran"), slug: "maya-tran"      },
-      { name: "Angela Carbone", title: "Yoga Teacher & Therapist", photo: initialsAvatar("Angela Carbone"), slug: "angela-carbone" },
-    ],
+    teachers: [],
   },
 ];
 
-// Arrow icon used in sidebar list
-function ArrowSmall() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="shrink-0">
-      <path d={svgPaths.p7c7a380} fill="#151515" />
-    </svg>
-  );
-}
 
 // Section heading
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[24px] sm:text-[36px] lg:text-[52px] tracking-[-1px] lg:tracking-[-2px] leading-[1.1]">
+    <h2 className="t-h2 text-[#151515]">
       {children}
     </h2>
   );
@@ -465,32 +442,18 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 
 // Bullet marker
 function Bullet() {
-  return <span className="mt-[9px] w-[7px] h-[7px] rounded-full bg-[#074240] shrink-0" />;
+  return <span aria-hidden="true" className="mt-[0.68em] w-[7px] h-[7px] rounded-full bg-[#074240] shrink-0" />;
 }
 
 // Accordion item
 function AccordionRow({ item, isOpen, onToggle }: { item: AccordionItem; isOpen: boolean; onToggle: () => void }) {
   return (
-    <div className="flex flex-col w-full">
-      <button
-        onClick={onToggle}
-        className="flex items-center justify-between w-full text-left py-2 gap-4"
-      >
-        <span className={`font-['Marcellus:Regular',sans-serif] text-[18px] sm:text-[22px] lg:text-[26px] tracking-[-0.5px] leading-[1.3] ${isOpen ? "text-[#074240]" : "text-[#151515]"}`}>
-          {item.title}
-        </span>
-        <div className={`w-[18px] h-[10px] relative shrink-0 transition-transform duration-300 ${isOpen ? "" : "rotate-180"}`}>
-          <svg className="block w-full h-full" fill="none" viewBox="0 0 18.2426 10.6213">
-            <path d={svgPaths.p22282f80} stroke="#074240" strokeLinecap="square" strokeLinejoin="round" strokeWidth="3" />
-          </svg>
-        </div>
+    <div className="border-b border-[#8b8a82]/40 py-2">
+      <button type="button" onClick={onToggle} aria-expanded={isOpen} className="acc-btn">
+        <span className={`t-h4 ${isOpen ? "text-[#074240]" : "text-[#151515]"}`}>{item.title}</span>
+        <ChevronDown size={20} aria-hidden="true" />
       </button>
-      {isOpen && (
-        <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.7] pb-4">
-          {item.body}
-        </p>
-      )}
-      <div className="w-full h-px bg-[#8b8a82] opacity-40" />
+      {isOpen && <p className="t-body text-[#434a4a] pb-3">{item.body}</p>}
     </div>
   );
 }
@@ -513,14 +476,12 @@ function CallbackForm({ courses }: { courses: string[] }) {
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  const inputCls =
-    "w-full bg-white rounded-[10px] px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none placeholder:text-[#8b8a82] border border-transparent focus:border-[#074240]";
 
   if (sent) {
     return (
-      <div className="bg-[#c3dbc5] rounded-[20px] p-7 lg:p-[50px] flex flex-col gap-3 items-center text-center">
-        <p className="font-['Marcellus:Regular',sans-serif] text-[#074240] text-[24px] lg:text-[32px]">Thank you!</p>
-        <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] leading-[1.6] max-w-[420px]">
+      <div className="bg-[#c3dbc5] rounded-[20px] p-6 lg:p-10 flex flex-col gap-3 items-center text-center">
+        <p className="t-h3 text-[#074240]">Thank you!</p>
+        <p className="t-small text-[#434a4a] max-w-[420px]">
           Your callback request has been received. Our team will get in touch with you shortly.
         </p>
       </div>
@@ -528,27 +489,26 @@ function CallbackForm({ courses }: { courses: string[] }) {
   }
 
   return (
-    <div className="bg-[#c3dbc5] rounded-[20px] p-7 lg:p-[50px] flex flex-col gap-5">
+    <div className="bg-[#c3dbc5] rounded-[20px] p-6 lg:p-10 flex flex-col gap-5">
       <SectionHeading>Request a Callback</SectionHeading>
       <form
-        className="flex flex-col gap-[10px]"
+        className="form-grid"
         onSubmit={onSubmit}
       >
-        <input required value={form.name} onChange={set("name")} type="text" placeholder="Your Name (required)" className={inputCls} />
-        <input required value={form.email} onChange={set("email")} type="email" placeholder="Your Email (required)" className={inputCls} />
+        <input required value={form.name} onChange={set("name")} type="text" placeholder="Your Name *" aria-label="Your Name" className="field" />
+        <input required value={form.email} onChange={set("email")} type="email" placeholder="Your Email *" aria-label="Your Email" className="field" />
         <SelectMenu
           required
           value={form.course}
           onChange={(v) => setForm((f) => ({ ...f, course: v }))}
-          placeholder="— Please choose an option —"
+          placeholder="Choose a course"
           options={courses.map((c) => ({ label: c, value: c }))}
-          triggerClassName={inputCls}
         />
-        <input required value={form.mobile} onChange={set("mobile")} type="tel" placeholder="Your Mobile (required)" className={inputCls} />
-        <textarea value={form.message} onChange={set("message")} placeholder="Your Message" rows={4} className={`${inputCls} resize-none`} />
+        <input required value={form.mobile} onChange={set("mobile")} type="tel" placeholder="Your Mobile *" aria-label="Your Mobile" className="field" />
+        <textarea value={form.message} onChange={set("message")} placeholder="Your Message" aria-label="Your Message" rows={4} className="field" />
         <Honeypot />
         <FormError message={sendError} />
-        <button type="submit" disabled={sending} className="w-full bg-[#074240] rounded-full py-4 font-['Lato:Medium',sans-serif] text-white text-[14px] lg:text-[16px] hover:opacity-90 transition-opacity mt-1 disabled:opacity-60">
+        <button type="submit" disabled={sending} className="btn btn-teal w-full">
           {sending ? "Sending…" : "Send Request"}
         </button>
       </form>
@@ -556,26 +516,6 @@ function CallbackForm({ courses }: { courses: string[] }) {
   );
 }
 
-// Teacher card
-function TeacherCard({ teacher }: { teacher: ProgramTeacher }) {
-  return (
-    <Link to={`/teachers/${teacher.slug}`} className="flex flex-col rounded-[20px] overflow-hidden bg-white flex-1 min-w-[160px] group">
-      <div className="h-[200px] sm:h-[240px] relative overflow-hidden">
-        <img
-          src={teacher.photo}
-          alt={teacher.name}
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-        />
-      </div>
-      <div className="p-5 lg:p-[30px] flex flex-col gap-1">
-        <p className="font-['Lato:Regular',sans-serif] text-[#151515] text-[16px] lg:text-[18px] leading-[1.6]">{teacher.name}</p>
-        <p className="font-['Marcellus:Regular',sans-serif] text-[#434a4a] text-[13px] lg:text-[16px] leading-[1.5]">{teacher.title}</p>
-      </div>
-    </Link>
-  );
-}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Page
@@ -633,105 +573,69 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
 
   const courseNames = programs.map((p) => p.title);
 
+  // Teachers chosen for this course in Sanity; if none are chosen, the school's own teachers.
+  const { teachers: cmsTeachers } = useCms();
+  const chosen = prog.teachers.length > 0;
+  const faculty = chosen ? prog.teachers
+    : (cmsTeachers?.filter((t) => t.listed).map((t) => ({ name: t.name, title: t.title, slug: t.slug, photo: t.photo ?? TEACHER_IMAGES[t.slug] ?? initialsAvatar(t.name) })) ?? TEACHERS).slice(0, 3);
+
   return (
     <div className="bg-[#f8f3ed]">
 
-      {/* ── Hero card ── */}
-      <section className="px-4 sm:px-6 lg:px-10 pt-4 sm:pt-6">
-        <div className="bg-white rounded-[20px] overflow-hidden flex flex-col md:flex-row">
-          <div className="flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-[80px] xl:px-[100px] py-10 lg:py-[80px] gap-6 lg:gap-[50px]">
-            <div className="flex flex-col gap-4 lg:gap-5">
-              <span className="inline-flex self-start bg-[#c3dbc5] rounded-full px-3 py-1 font-['Lato:SemiBold',sans-serif] text-[#151515] text-[11px] lg:text-[12px] tracking-[1px] uppercase">
-                {prog.badge}
-              </span>
-              <h1 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[36px] sm:text-[56px] lg:text-[70px] xl:text-[90px] tracking-[-2px] lg:tracking-[-4px] leading-[1.05]">
-                {prog.title}
-              </h1>
-            </div>
-            <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.7] max-w-[520px]">
-              {prog.tagline}
-            </p>
-          </div>
-
-          <div className="hidden md:block relative w-[44%] shrink-0 min-h-[340px] lg:min-h-[520px]">
-            <img {...LCP}
-              src={prog.heroImg}
-              alt={prog.title}
-              loading="eager"
-              decoding="async"
-              className="absolute inset-0 w-full h-full object-cover object-top"
-            />
-            <img
-              src={imgTexture}
-              alt=""
-              loading="eager"
-              decoding="async"
-              className="absolute inset-0 w-full h-full object-cover mix-blend-lighten opacity-10 pointer-events-none"
-            />
-          </div>
-        </div>
-      </section>
+      <PageHero long tone="white" title={prog.title} image={prog.heroImg} imageAlt={prog.title} imagePosition="object-top" above={<span className="tag">{prog.badge}</span>}>
+        <p className="t-lead text-[#434a4a] max-w-[520px]">{prog.tagline}</p>
+      </PageHero>
 
       {/* ── Main 2-col layout ── */}
-      <section className="py-10 sm:py-14 lg:py-[80px] px-4 sm:px-6 lg:px-10">
-        <div className="max-w-[1280px] mx-auto flex flex-col lg:flex-row gap-8 lg:gap-[60px] xl:gap-[100px] items-start">
+      <section className="sec">
+        <div className="wrap flex flex-col lg:flex-row gap-10 lg:gap-14 xl:gap-20 items-start">
 
           {/* ── Left sidebar ── */}
-          <div className="w-full lg:w-[280px] xl:w-[320px] shrink-0 flex flex-col gap-5 lg:gap-[40px] lg:sticky lg:top-6">
+          <div className="w-full lg:w-[300px] xl:w-[340px] shrink-0 order-last lg:order-none flex flex-col gap-5 lg:sticky lg:top-24">
 
-            <div className="bg-[#c3dbc5] rounded-[20px] p-7 lg:p-[40px] flex flex-col gap-6 lg:gap-[30px]">
-              <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[16px] lg:text-[18px] tracking-[1px] uppercase text-center">
+            <div className="bg-[#c3dbc5] rounded-[20px] p-6 lg:p-7 flex flex-col gap-4">
+              <p className="t-eyebrow text-[#151515]">
                 Our Programs
               </p>
-              <div className="flex flex-col gap-4 lg:gap-5">
+              <div className="flex flex-col">
                 {programs.map((p) => (
                   <Link
                     key={p.slug}
                     to={`/programs/${p.slug}`}
-                    className="flex items-center justify-between group"
+                    className="flex items-center justify-between gap-3 py-2.5 border-b border-[#074240]/15 last:border-0 group"
                   >
-                    <span className={`font-['Lato:Regular',sans-serif] text-[14px] lg:text-[16px] leading-[1.6] transition-colors ${p.slug === prog.slug ? "text-[#074240]" : "text-[#151515] group-hover:text-[#074240]"}`}>
+                    <span className={`t-small transition-colors ${p.slug === prog.slug ? "text-[#074240]" : "text-[#151515] group-hover:text-[#074240]"}`}>
                       {p.title}
                     </span>
-                    <ArrowSmall />
+                    <ArrowUpRight size={18} aria-hidden="true" className="shrink-0" />
                   </Link>
                 ))}
               </div>
             </div>
 
             {/* Book a Consultation */}
-            <div className="bg-white rounded-[20px] p-6 lg:p-[40px] flex flex-col gap-4">
-              <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[16px] lg:text-[18px] tracking-[1px] uppercase text-center">
-                Book a Consultation:
-              </p>
-              <div className="flex flex-col gap-[5px]">
-                <input type="text" placeholder="Your Full Name" className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none placeholder:text-[#8b8a82]" />
-                <input type="tel" placeholder="Your Phone" className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none placeholder:text-[#8b8a82]" />
-                <input type="date" aria-label="Preferred date" className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none" />
-                <input type="time" aria-label="Preferred time" className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none" />
-                <BookingLink to="/appointment" className="w-full bg-[#c3dbc5] rounded-full py-4 font-['Lato:Medium',sans-serif] text-[#151515] text-[14px] lg:text-[16px] hover:opacity-90 transition-opacity mt-1 text-center">
-                  Book Now
-                </BookingLink>
-              </div>
+            <div className="card flex flex-col gap-4">
+              <h2 className="t-eyebrow text-[#151515]">Book a Consultation</h2>
+              <BookingBox />
             </div>
           </div>
 
           {/* ── Right main content ── */}
-          <div className="flex-1 min-w-0 flex flex-col gap-12 lg:gap-[70px]">
+          <div className="flex-1 min-w-0 flex flex-col gap-12 lg:gap-16">
 
             {/* Intro section */}
-            <div className="flex flex-col gap-5 lg:gap-[30px]">
-              <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[28px] sm:text-[40px] lg:text-[56px] tracking-[-1px] lg:tracking-[-2px] leading-[1.1]">
+            <div className="flex flex-col gap-4 lg:gap-6">
+              <h2 className="t-h2 text-[#151515]">
                 {prog.introTitle}
               </h2>
               {prog.introParas.map((para, i) => (
-                <p key={i} className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.8]">
+                <p key={i} className="t-body text-[#434a4a]">
                   {para}
                 </p>
               ))}
               <Link
                 to={`/appointment?course=${encodeURIComponent(prog.title)}`}
-                className="inline-flex self-start bg-[#074240] rounded-full px-8 py-4 font-['Lato:Medium',sans-serif] text-white text-[14px] lg:text-[16px] hover:opacity-90 transition-opacity mt-2"
+                className="btn btn-teal self-start"
               >
                 Register Now
               </Link>
@@ -739,13 +643,13 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
 
             {/* What You Will Learn (bulleted paragraphs) */}
             {prog.learnPoints && prog.learnPoints.length > 0 && (
-              <div className="flex flex-col gap-5 lg:gap-[30px]">
+              <div className="flex flex-col gap-4 lg:gap-6">
                 <SectionHeading>{prog.learnTitle ?? "What You Will Learn"}</SectionHeading>
                 <ul className="flex flex-col gap-4">
                   {prog.learnPoints.map((pt, i) => (
                     <li key={i} className="flex gap-3">
                       <Bullet />
-                      <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.7]">{pt}</p>
+                      <p className="t-body text-[#434a4a]">{pt}</p>
                     </li>
                   ))}
                 </ul>
@@ -754,7 +658,7 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
 
             {/* Syllabus / topics accordion */}
             {prog.topics && prog.topics.length > 0 && (
-              <div className="flex flex-col gap-5 lg:gap-[30px]">
+              <div className="flex flex-col gap-4 lg:gap-6">
                 <SectionHeading>{prog.topicsHeading ?? "Course Curriculum"}</SectionHeading>
                 <div className="flex flex-col gap-4">
                   {prog.topics.map((item, i) => (
@@ -771,13 +675,13 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
 
             {/* Ethics & Behaviour */}
             {prog.ethicsPoints && prog.ethicsPoints.length > 0 && (
-              <div className="flex flex-col gap-5 lg:gap-[30px]">
+              <div className="flex flex-col gap-4 lg:gap-6">
                 <SectionHeading>{prog.ethicsTitle ?? "Ethics and Behaviour"}</SectionHeading>
                 <ul className="flex flex-col gap-4">
                   {prog.ethicsPoints.map((pt, i) => (
                     <li key={i} className="flex gap-3">
                       <Bullet />
-                      <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.7]">{pt}</p>
+                      <p className="t-body text-[#434a4a]">{pt}</p>
                     </li>
                   ))}
                 </ul>
@@ -786,20 +690,20 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
 
             {/* Daily Schedule table */}
             {prog.schedule && prog.schedule.length > 0 && (
-              <div className="flex flex-col gap-5 lg:gap-[30px]">
+              <div className="flex flex-col gap-4 lg:gap-6">
                 <SectionHeading>{prog.scheduleTitle ?? "Daily Schedule"}</SectionHeading>
                 {prog.scheduleNote && (
-                  <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] leading-[1.6]">{prog.scheduleNote}</p>
+                  <p className="t-small text-[#434a4a]">{prog.scheduleNote}</p>
                 )}
                 <div className="rounded-[20px] overflow-hidden border border-[#e8e0d8]">
                   <div className="flex bg-[#074240] text-white">
-                    <div className="w-[42%] sm:w-[38%] px-4 sm:px-5 py-3.5 font-['Lato:SemiBold',sans-serif] text-[13px] lg:text-[15px]">Time</div>
-                    <div className="flex-1 px-4 sm:px-5 py-3.5 font-['Lato:SemiBold',sans-serif] text-[13px] lg:text-[15px]">Schedule</div>
+                    <div className="t-small w-[42%] sm:w-[38%] px-4 sm:px-5 py-3.5">Time</div>
+                    <div className="t-small flex-1 px-4 sm:px-5 py-3.5">Schedule</div>
                   </div>
                   {prog.schedule.map((row, i) => (
                     <div key={i} className={`flex ${i % 2 === 0 ? "bg-white" : "bg-[#f8f3ed]"}`}>
-                      <div className="w-[42%] sm:w-[38%] px-4 sm:px-5 py-3 font-['Lato:Medium',sans-serif] text-[#151515] text-[13px] lg:text-[15px] leading-[1.5]">{row.time}</div>
-                      <div className="flex-1 px-4 sm:px-5 py-3 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[13px] lg:text-[15px] leading-[1.5]">{row.activity}</div>
+                      <div className="t-small w-[42%] sm:w-[38%] px-4 sm:px-5 py-3 text-[#151515]">{row.time}</div>
+                      <div className="t-small flex-1 px-4 sm:px-5 py-3 text-[#434a4a]">{row.activity}</div>
                     </div>
                   ))}
                 </div>
@@ -808,25 +712,25 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
 
             {/* Fees & Registration */}
             {prog.fees && prog.fees.length > 0 && (
-              <div className="flex flex-col gap-5 lg:gap-[30px]">
+              <div className="flex flex-col gap-4 lg:gap-6">
                 <SectionHeading>{prog.feesTitle ?? "Fees & Registration"}</SectionHeading>
                 <div className="bg-white rounded-[20px] p-6 lg:p-[40px] flex flex-col gap-4 border border-[#e8e0d8]">
                   {prog.registrationFee && (
                     <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#e8e0d8]">
-                      <span className="font-['Lato:SemiBold',sans-serif] text-[#151515] text-[15px] lg:text-[18px]">Registration Fee</span>
-                      <span className="font-['Marcellus:Regular',sans-serif] text-[#074240] text-[16px] lg:text-[20px]">{prog.registrationFee}</span>
+                      <span className="t-body text-[#151515]">Registration Fee</span>
+                      <span className="t-h4 text-[#074240]">{prog.registrationFee}</span>
                     </div>
                   )}
                   {prog.fees.map((fee, i) => (
                     <div key={i} className="flex items-center justify-between gap-4">
-                      <span className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[15px] lg:text-[18px]">{fee.label}</span>
-                      <span className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[16px] lg:text-[20px]">{fee.price}</span>
+                      <span className="t-body text-[#434a4a]">{fee.label}</span>
+                      <span className="t-h4 text-[#151515]">{fee.price}</span>
                     </div>
                   ))}
                   {prog.feesNotes && prog.feesNotes.length > 0 && (
                     <div className="flex flex-col gap-1.5 pt-3 mt-1 border-t border-[#e8e0d8]">
                       {prog.feesNotes.map((n, i) => (
-                        <p key={i} className="font-['Lato:Regular',sans-serif] text-[#8b8a82] text-[13px] lg:text-[15px] leading-[1.6]">{n}</p>
+                        <p key={i} className="t-small text-[#434a4a]">{n}</p>
                       ))}
                     </div>
                   )}
@@ -836,14 +740,14 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
 
             {/* Upcoming Dates */}
             {prog.dates && prog.dates.length > 0 && (
-              <div className="flex flex-col gap-5 lg:gap-[30px]">
+              <div className="flex flex-col gap-4 lg:gap-6">
                 <SectionHeading>{prog.datesTitle ?? "Upcoming Course Dates"}</SectionHeading>
                 <div className="flex flex-col gap-3">
                   {prog.dates.map((d, i) => (
-                    <div key={i} className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 bg-white rounded-[16px] px-5 lg:px-7 py-4 border border-[#e8e0d8]">
-                      <span className="flex-1 font-['Lato:Medium',sans-serif] text-[#151515] text-[14px] lg:text-[17px]">{d.period}</span>
-                      <span className="font-['Marcellus:Regular',sans-serif] text-[#074240] text-[15px] lg:text-[18px] sm:w-[100px]">{d.price}</span>
-                      <Link to={`/appointment?course=${encodeURIComponent(prog.title)}&date=${encodeURIComponent(d.period)}`} className="inline-flex justify-center bg-[#c3dbc5] rounded-full px-6 py-2.5 font-['Lato:Medium',sans-serif] text-[#151515] text-[13px] lg:text-[15px] hover:bg-[#074240] hover:text-white transition-colors">
+                    <div key={i} className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 bg-white rounded-[20px] px-5 lg:px-7 py-4 border border-[#e8e0d8]">
+                      <span className="t-body flex-1 text-[#151515]">{d.period}</span>
+                      <span className="t-h5 text-[#074240] sm:w-[100px] sm:text-right">{d.price}</span>
+                      <Link to={`/appointment?course=${encodeURIComponent(prog.title)}&date=${encodeURIComponent(d.period)}`} className="btn btn-sage">
                         Book Now
                       </Link>
                     </div>
@@ -854,13 +758,13 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
 
             {/* Course Fee Includes */}
             {prog.includes && prog.includes.length > 0 && (
-              <div className="flex flex-col gap-5 lg:gap-[30px]">
+              <div className="flex flex-col gap-4 lg:gap-6">
                 <SectionHeading>{prog.includesTitle ?? "Course Fee Includes"}</SectionHeading>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
                   {prog.includes.map((item, i) => (
                     <div key={i} className="flex gap-3">
                       <Bullet />
-                      <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.6]">{item}</p>
+                      <p className="t-body text-[#434a4a]">{item}</p>
                     </div>
                   ))}
                 </div>
@@ -871,7 +775,7 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
             {prog.accommodation && (
               <div className="flex flex-col gap-4 lg:gap-[20px]">
                 <SectionHeading>{prog.accommodationTitle ?? "Our Accommodation"}</SectionHeading>
-                <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.8]">{prog.accommodation}</p>
+                <p className="t-body text-[#434a4a]">{prog.accommodation}</p>
               </div>
             )}
 
@@ -880,19 +784,19 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
 
             {/* Assistance */}
             {(prog.assistanceEmail || prog.assistanceWhatsapp) && (
-              <div className="bg-[#074240] rounded-[20px] p-7 lg:p-[50px] flex flex-col gap-4 text-white">
-                <p className="font-['Marcellus:Regular',sans-serif] text-[24px] lg:text-[32px]">{prog.assistanceTitle ?? "Assistance"}</p>
+              <div className="bg-[#074240] rounded-[20px] p-6 lg:p-10 flex flex-col gap-4 text-white">
+                <p className="t-h3">{prog.assistanceTitle ?? "Assistance"}</p>
                 {prog.assistanceNote && (
-                  <p className="font-['Lato:Regular',sans-serif] text-white/80 text-[14px] lg:text-[16px] leading-[1.7]">{prog.assistanceNote}</p>
+                  <p className="t-small text-white/80">{prog.assistanceNote}</p>
                 )}
                 <div className="flex flex-col gap-2 mt-1">
                   {prog.assistanceEmail && (
-                    <a href={`mailto:${prog.assistanceEmail}`} className="font-['Lato:Medium',sans-serif] text-[#c3dbc5] text-[15px] lg:text-[18px] hover:text-white transition-colors">
+                    <a href={`mailto:${prog.assistanceEmail}`} className="t-body text-[#c3dbc5] hover:text-white transition-colors">
                       E-mail: {prog.assistanceEmail}
                     </a>
                   )}
                   {prog.assistanceWhatsapp && (
-                    <a href={`https://wa.me/${prog.assistanceWhatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer" className="font-['Lato:Medium',sans-serif] text-[#c3dbc5] text-[15px] lg:text-[18px] hover:text-white transition-colors">
+                    <a href={`https://wa.me/${prog.assistanceWhatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer" className="t-body text-[#c3dbc5] hover:text-white transition-colors">
                       WhatsApp: {prog.assistanceWhatsapp}
                     </a>
                   )}
@@ -901,54 +805,22 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
             )}
 
             {/* Teachers section */}
-            <div className="flex flex-col gap-5 lg:gap-[40px]">
-              <SectionHeading>Program Teachers</SectionHeading>
-              <div className="flex flex-col sm:flex-row gap-4 lg:gap-[20px]">
-                {prog.teachers.map((t) => (
-                  <TeacherCard key={t.slug} teacher={t} />
-                ))}
-              </div>
-              <Link to="/teachers" className="flex items-center gap-2 self-start">
-                <span className="font-['Lato:Medium',sans-serif] text-[#1e1b1b] text-[14px] lg:text-[16px]">View More</span>
-                <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                  <path d={svgPaths.p29f60cc0} fill="#151515" />
-                </svg>
-              </Link>
+            <div className="flex flex-col gap-4 lg:gap-6">
+              <SectionHeading>{chosen ? "Program Teachers" : "Our Teachers"}</SectionHeading>
+              <div className="grid gap-5 sm:grid-cols-3">
+              {faculty.map((t) => <TeacherCard key={t.slug} name={t.name} title={t.title} photo={t.photo} slug={t.slug} compact />)}
+            </div>
+              <Link to="/teachers" className="group tap self-start"><ArrowText>View More</ArrowText></Link>
             </div>
 
           </div>
         </div>
       </section>
 
-      {/* ── Prev / Next ── */}
-      <section className="pb-12 lg:pb-16 px-4 sm:px-6 lg:px-10">
-        <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-6">
-          {prev ? (
-            <Link to={`/programs/${prev.slug}`} className="flex items-center gap-4 group">
-              <div className="w-[50px] h-[50px] rounded-full bg-[#C3DBC5] flex items-center justify-center shrink-0 group-hover:bg-[#074240] transition-colors rotate-180">
-                <svg width="16" height="16" viewBox="0 0 50 50" fill="none">
-                  <path d={svgPaths.pb429800} fill="#074240" />
-                </svg>
-              </div>
-              <span className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[16px] lg:text-[24px] group-hover:text-[#074240] transition-colors">
-                {prev.title}
-              </span>
-            </Link>
-          ) : <div />}
-          {next ? (
-            <Link to={`/programs/${next.slug}`} className="flex items-center gap-4 group">
-              <span className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[16px] lg:text-[24px] group-hover:text-[#074240] transition-colors text-right">
-                {next.title}
-              </span>
-              <div className="w-[50px] h-[50px] rounded-full bg-[#C3DBC5] flex items-center justify-center shrink-0 group-hover:bg-[#074240] transition-colors">
-                <svg width="16" height="16" viewBox="0 0 50 50" fill="none">
-                  <path d={svgPaths.pb429800} fill="#074240" />
-                </svg>
-              </div>
-            </Link>
-          ) : <div />}
-        </div>
-      </section>
+      <PrevNext
+        prev={prev && { to: `/programs/${prev.slug}`, title: prev.title }}
+        next={next && { to: `/programs/${next.slug}`, title: next.title }}
+      />
 
     </div>
   );

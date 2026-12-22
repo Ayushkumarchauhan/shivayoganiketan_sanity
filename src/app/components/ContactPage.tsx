@@ -1,81 +1,35 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router";
+import { useNavigate } from "react-router";
 import { Clock } from "lucide-react";
-import svgPaths from "../../imports/svg-5su6po4af3";
 
-import imgHeroBg from "../../assets/site/texture-soft.webp";
 import imgHeroPerson from "../../assets/site/contact-hero-yoga-mat.webp";
 import imgMap from "../../assets/site/contact-ganges-rishikesh.webp";
-import imgAppleValley from "../../assets/site/location-1.webp";
-import imgWhiteBearLake from "../../assets/site/location-2.webp";
 import imgMeditationWoman from "../../assets/site/contact-meditation.webp";
 import imgTeam from "../../assets/site/contact-class.webp";
-import { SectionBadge, StarRating } from "./ZenShared";
-import { Breadcrumbs, FaqSection, TextField, PrimaryButton, SITE, submitForm, Honeypot, FormError, type Faq } from "./SiteExtras";
+import { ArrowCircleButton, SectionBadge, StarRating } from "./ZenShared";
+import { PageHero } from "./Kit";
+import { FaqSection, TextField, PrimaryButton, SITE, submitForm, Honeypot, FormError, type Faq } from "./SiteExtras";
 
 const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-const dirUrl = (q: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`;
 
 // ─── CONTACT HERO ─────────────────────────────────────────────────────────────
 
 function ContactHero() {
   return (
-    <section className="px-4 sm:px-6 lg:px-10 pt-4 lg:pt-10">
-      <div className="relative w-full h-[360px] sm:h-[480px] md:h-[580px] lg:h-[780px] rounded-[16px] lg:rounded-[20px] overflow-hidden">
-        {/* Rainbow gradient background */}
-        <img loading="lazy" decoding="async"
-          src={imgHeroBg}
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover mix-blend-lighten opacity-70"
-        />
-        {/* Light bg wash */}
-        <div className="absolute inset-0 bg-white/60" />
-        {/* Person with yoga mat */}
-        <img loading="lazy" decoding="async"
-          src={imgHeroPerson}
-          alt="Person holding yoga mat"
-          className="absolute right-0 top-0 h-full w-auto object-cover object-left hidden md:block"
-          style={{ maxWidth: "50%" }}
-        />
-        {/* Dark tint on right */}
-        <div className="absolute inset-0 bg-[rgba(0,0,0,0.04)]" />
-
-        {/* Content */}
-        <div className="absolute inset-0 flex items-center">
-          <div className="px-6 sm:px-10 lg:px-[160px] max-w-[800px] flex flex-col gap-6 lg:gap-[30px]">
-            <SectionBadge text="Contact Us" />
-            <h1 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[32px] sm:text-[52px] md:text-[68px] lg:text-[90px] leading-[1] tracking-[-2px] lg:tracking-[-5px]">
-              Contact Us{" "}
-              <span className="font-['Playfair_Display:Italic',sans-serif] text-[#074240]">Easily Online</span>
-              {", "}
-              by Phone or by Dropping In
-            </h1>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 lg:gap-[50px]">
-              <Link to="/about" className="bg-white flex items-center gap-2 pl-5 pr-2 py-2 rounded-full cursor-pointer hover:opacity-90 transition-opacity shrink-0">
-                <span className="font-['Lato:Medium',sans-serif] text-[#1e1b1b] text-[13px] lg:text-[16px] whitespace-nowrap">
-                  Learn More
-                </span>
-                <div className="w-8 h-8 lg:w-10 lg:h-10 bg-[#FAE1FB] rounded-full flex items-center justify-center -rotate-90 shrink-0">
-                  <svg width="16" height="16" viewBox="0 0 40 40" fill="none">
-                    <path d={svgPaths.p17b45500} fill="#151515" />
-                  </svg>
-                </div>
-              </Link>
-              <div className="flex flex-col gap-0.5">
-                <p className="font-['Lato:SemiBold',sans-serif] text-[#434a4a] text-[11px] lg:text-[12px] tracking-[1px] uppercase">
-                  Give Us a Call:
-                </p>
-                <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[14px] lg:text-[18px] tracking-[1px] uppercase">
-                  <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>
-                </p>
-              </div>
-            </div>
-          </div>
+    <PageHero
+      long
+      title={<>Contact Us <span className="accent">Easily Online</span>, by Phone or by Dropping In</>}
+      image={imgHeroPerson} imageAlt="Woman holding a rolled yoga mat" imagePosition="object-left"
+      above={<SectionBadge text="Contact Us" />}
+    >
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+        <ArrowCircleButton label="Ask a Question" to="#ask" />
+        <div>
+          <p className="t-label text-[#434a4a]">Give us a call</p>
+          <a href={`tel:${SITE.phone}`} className="t-h4 tap !min-h-[32px] text-[#151515] hover:text-[#074240] transition-colors">{SITE.phoneDisplay}</a>
         </div>
       </div>
-    </section>
+    </PageHero>
   );
 }
 
@@ -83,27 +37,27 @@ function ContactHero() {
 
 function ContactInfoSection() {
   return (
-    <section className="py-16 sm:py-20 lg:py-[120px] px-4 sm:px-6 lg:px-10">
-      <div className="max-w-[1280px] mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-[80px]">
+    <section className="sec">
+      <div className="wrap flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
         {/* Left: info */}
-        <div className="flex-1 flex flex-col gap-6 lg:gap-[30px]">
-          <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[28px] sm:text-[38px] lg:text-[60px] leading-[1.1] tracking-[-1px] lg:tracking-[-2px]">
+        <div className="w-full flex-1 flex flex-col gap-5 lg:gap-6">
+          <h2 className="t-h2 text-[#151515]">
             Contact{" "}
-            <span className="font-['Playfair_Display:Italic',sans-serif] text-[#074240]">Information</span>
+            <span className="accent">Information</span>
           </h2>
-          <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.7] max-w-[480px]">
+          <p className="t-body text-[#434a4a] max-w-[480px]">
             Down to earth, thorough instruction in yoga and mindfulness for the benefit of all bodies.
           </p>
-          <div className="flex gap-8 lg:gap-[60px] flex-wrap">
+          <div className="flex gap-7 lg:gap-9 flex-wrap">
             <div className="flex flex-col gap-3">
-              <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[14px] lg:text-[18px] tracking-[1px] uppercase">
+              <p className="t-eyebrow text-[#151515]">
                 Address:
               </p>
               <a
                 href={mapsUrl(SITE.mapQuery)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.7] hover:text-[#074240] transition-colors"
+                className="t-body text-[#434a4a] hover:text-[#074240] transition-colors"
               >
                 <p>Laxman Jhula Road, Tapovan</p>
                 <p>Rishikesh, Uttarakhand 249192</p>
@@ -111,20 +65,20 @@ function ContactInfoSection() {
               </a>
             </div>
             <div className="flex flex-col gap-3">
-              <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[14px] lg:text-[18px] tracking-[1px] uppercase">
-                Service Times:
+              <p className="t-eyebrow text-[#151515]">
+                Opening Hours:
               </p>
-              <div className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.7]">
-                <p>Saturdays 4 pm</p>
-                <p>Sundays 9 &amp; 11 am</p>
+              <div className="t-body text-[#434a4a]">
+                <p>Monday – Saturday</p>
+                <p>8:00 am – 6:00 pm</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Right: Map */}
-        <div className="w-full lg:w-[600px] xl:w-[740px] lg:shrink-0">
-          <div className="relative w-full h-[260px] sm:h-[360px] lg:h-[580px] rounded-[16px] lg:rounded-br-[15px] lg:rounded-tr-[15px] overflow-hidden">
+        <div className="w-full lg:w-[52%] lg:shrink-0">
+          <div className="relative w-full h-[260px] sm:h-[360px] lg:h-[460px] rounded-[20px] overflow-hidden">
             <img
               src={imgMap}
               alt="The River Ganges and the hills at Rishikesh"
@@ -139,116 +93,8 @@ function ContactInfoSection() {
   );
 }
 
-// ─── ALL LOCATIONS ────────────────────────────────────────────────────────────
 
-function LocationCard({
-  image,
-  city,
-  address,
-  serviceTimes,
-}: {
-  image: string;
-  city: string;
-  address: string[];
-  serviceTimes: string[];
-}) {
-  return (
-    <div className="flex flex-col gap-6 lg:gap-[35px]">
-      {/* Location image */}
-      <div className="w-full h-[200px] sm:h-[280px] lg:h-[360px] rounded-[16px] lg:rounded-[20px] overflow-hidden relative">
-        <img
-          src={image}
-          alt={city}
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <img
-          src={imgHeroBg}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 w-full h-full object-cover mix-blend-lighten opacity-10 pointer-events-none"
-        />
-      </div>
 
-      {/* Location info */}
-      <div className="flex flex-col gap-3 lg:gap-[30px]">
-        <div className="flex flex-col gap-3 lg:gap-[15px]">
-          <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[22px] sm:text-[26px] lg:text-[32px] leading-[1.4] tracking-[-0.5px] lg:tracking-[-1px]">
-            {city}
-          </p>
-          <div className="flex gap-6 lg:gap-[20px] flex-wrap">
-            <div className="flex flex-col gap-2">
-              <p className="font-['Marcellus:Regular',sans-serif] text-[#434a4a] text-[12px] lg:text-[18px] tracking-[1px] uppercase">
-                Address:
-              </p>
-              <div className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.7]">
-                {address.map((line, i) => (
-                  <p key={i}>{line}</p>
-                ))}
-              </div>
-            </div>
-            <div className="flex flex-col gap-2">
-              <p
-                className="font-['Marcellus:Regular',sans-serif] text-[#434a4a] text-[12px] lg:text-[18px] tracking-[1px] uppercase"
-                style={{ color: "#fae1fb" }}
-              >
-                Service Times:
-              </p>
-              <div className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.7]">
-                {serviceTimes.map((line, i) => (
-                  <p key={i}>{line}</p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Get Directions link → Google Maps */}
-        <a
-          href={dirUrl(`${city} ${address.join(" ")}`)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-1.5 group cursor-pointer w-fit"
-        >
-          <span className="font-['Lato:Medium',sans-serif] text-[#1e1b1b] text-[14px] lg:text-[16px] group-hover:text-[#074240] transition-colors">
-            Get Directions
-          </span>
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-            <path d={svgPaths.p29f60cc0} fill="#151515" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  );
-}
-
-function AllLocationsSection() {
-  return (
-    <section className="py-0 px-4 sm:px-6 lg:px-10 pb-16 sm:pb-20 lg:pb-[120px]">
-      <div className="max-w-[1280px] mx-auto flex flex-col gap-10 lg:gap-[50px]">
-        <h2 className="font-['Marcellus:Regular',sans-serif] text-[#1f1f1f] text-[28px] sm:text-[40px] lg:text-[60px] text-center tracking-[-1px] lg:tracking-[-2px] leading-tight">
-          All Locations
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-[60px]">
-          <LocationCard
-            image={imgAppleValley}
-            city="Apple Valley"
-            address={["14960 Florence Trail", "Apple Valley, MN 55124"]}
-            serviceTimes={["Saturdays 4 pm", "Sundays 9 & 11 am"]}
-          />
-          <LocationCard
-            image={imgWhiteBearLake}
-            city="White Bear Lake"
-            address={["2401 East Buffalo St.", "White Bear Lake, MN 55110"]}
-            serviceTimes={["Saturdays 4 & 6 pm", "Sundays 9 & 11 am"]}
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
 
 // ─── ASK A QUESTION ──────────────────────────────────────────────────────────
 
@@ -256,18 +102,18 @@ function AllLocationsSection() {
 
 function ResponsePromise() {
   return (
-    <section className="px-4 sm:px-6 lg:px-10 pb-16 sm:pb-20 lg:pb-[120px]">
-      <div className="max-w-[1280px] mx-auto bg-[#c3dbc5] rounded-[20px] px-6 sm:px-10 lg:px-[70px] py-8 lg:py-[50px] flex flex-col sm:flex-row items-center gap-6 lg:gap-10 text-center sm:text-left">
+    <section className="sec">
+      <div className="max-w-[1280px] mx-auto bg-[#c3dbc5] rounded-[20px] px-6 sm:px-10 lg:px-12 py-8 lg:py-10 flex flex-col sm:flex-row items-start sm:items-center gap-5 lg:gap-8">
         <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-white flex items-center justify-center shrink-0">
-          <Clock size={34} className="text-[#074240]" />
+          <Clock size={32} aria-hidden="true" className="text-[#074240]" />
         </div>
         <div className="flex flex-col gap-2">
-          <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[24px] lg:text-[34px] tracking-[-1px] leading-[1.2]">
+          <h2 className="t-h3 text-[#151515]">
             We reply within one business day
-          </p>
-          <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[17px] leading-[1.7] max-w-[620px]">
+          </h2>
+          <p className="t-body text-[#434a4a] max-w-[620px]">
             Every enquiry is answered by a real member of our Rishikesh team — never an automated
-            bot. Reach us any time on WhatsApp at {SITE.phone} for the fastest response.
+            bot. Reach us any time on WhatsApp at {SITE.phoneDisplay} for the fastest response.
           </p>
         </div>
       </div>
@@ -285,21 +131,21 @@ const REVIEWS = [
 
 function ReviewsSection() {
   return (
-    <section className="px-4 sm:px-6 lg:px-10 pb-16 sm:pb-20 lg:pb-[120px]">
-      <div className="max-w-[1280px] mx-auto flex flex-col gap-10 lg:gap-[50px]">
-        <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[28px] sm:text-[40px] lg:text-[60px] text-center tracking-[-1px] lg:tracking-[-2px] leading-tight">
+    <section id="reviews" className="sec">
+      <div className="wrap flex flex-col gap-8 lg:gap-12">
+        <h2 className="t-h2 text-[#151515] text-center">
           What Our Students Say
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid-cards lg:grid-cols-3">
           {REVIEWS.map((r) => (
             <div key={r.name} className="bg-white rounded-[20px] border border-[#e8e0d8] p-7 lg:p-9 flex flex-col gap-4">
               <StarRating />
-              <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[15px] lg:text-[17px] leading-[1.8] flex-1">
+              <p className="t-body text-[#434a4a] flex-1">
                 &ldquo;{r.text}&rdquo;
               </p>
               <div>
-                <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[18px] lg:text-[20px] tracking-[-0.5px]">{r.name}</p>
-                <p className="font-['Lato:Regular',sans-serif] text-[#8b8a82] text-[13px] lg:text-[14px]">{r.place}</p>
+                <p className="t-h4 text-[#151515]">{r.name}</p>
+                <p className="t-small text-[#434a4a]">{r.place}</p>
               </div>
             </div>
           ))}
@@ -313,9 +159,9 @@ function ReviewsSection() {
 
 function TeamSection() {
   return (
-    <section className="px-4 sm:px-6 lg:px-10 pb-16 sm:pb-20 lg:pb-[120px]">
-      <div className="max-w-[1280px] mx-auto flex flex-col gap-6 lg:gap-10">
-        <div className="w-full h-[260px] sm:h-[380px] lg:h-[520px] rounded-[20px] overflow-hidden">
+    <section className="sec">
+      <div className="wrap flex flex-col gap-5 lg:gap-7">
+        <div className="w-full h-[260px] sm:h-[380px] lg:h-[460px] rounded-[20px] overflow-hidden">
           <img
             src={imgTeam}
             alt="Students in white during a yoga class"
@@ -324,7 +170,7 @@ function TeamSection() {
             className="w-full h-full object-cover object-center"
           />
         </div>
-        <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.8] max-w-[720px] mx-auto text-center">
+        <p className="t-body text-[#434a4a] max-w-[720px] mx-auto text-center">
           Our teaching family in Rishikesh — a close-knit team of masters, therapists and guest
           faculty devoted to sharing authentic yoga with every student who joins us.
         </p>
@@ -373,15 +219,15 @@ function AskQuestionSection() {
   };
 
   return (
-    <section className="py-0 px-4 sm:px-6 lg:px-10 pb-16 sm:pb-20 lg:pb-[120px]">
-      <div className="max-w-[1280px] mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-[100px]">
+    <section id="ask" className="sec">
+      <div className="wrap flex flex-col lg:flex-row items-center gap-10 lg:gap-20">
         {/* Decorative image — woman meditating outdoors */}
-        <div className="w-full max-w-[380px] sm:max-w-[420px] lg:w-[440px] lg:shrink-0 mx-auto lg:mx-0">
+        <div className="w-full lg:w-[440px] lg:shrink-0">
           <div
             className="w-full overflow-hidden"
             style={{
-              borderRadius: "300px 300px 20px 20px",
-              height: "clamp(340px, 50vw, 700px)",
+              borderRadius: "clamp(120px,22vw,300px) clamp(120px,22vw,300px) 20px 20px",
+              height: "clamp(320px, 42vw, 560px)",
             }}
           >
             <img
@@ -395,12 +241,12 @@ function AskQuestionSection() {
         </div>
 
         {/* Form */}
-        <div className="flex-1 flex flex-col gap-8 lg:gap-[50px] w-full">
-          <div className="flex flex-col gap-4 lg:gap-[30px]">
-            <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[26px] sm:text-[38px] lg:text-[60px] leading-[1.1] tracking-[-0.5px] lg:tracking-[-2px]">
+        <div className="flex-1 flex flex-col gap-7 lg:gap-9 w-full">
+          <div className="flex flex-col gap-4 lg:gap-5">
+            <h2 className="t-h2 text-[#151515]">
               Ask a Question
             </h2>
-            <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.7]">
+            <p className="t-body text-[#434a4a]">
               Down to earth, thorough instruction in yoga and mindfulness for the benefit of all bodies.
             </p>
           </div>
@@ -459,16 +305,14 @@ function AskQuestionSection() {
 
 export default function ContactPage() {
   return (
-    <main>
-      <Breadcrumbs />
+    <div>
       <ContactHero />
       <ContactInfoSection />
       <ResponsePromise />
-      {/* <AllLocationsSection /> — hidden: it showed two sample addresses in Minnesota, USA. Restore once real branches are filled in. */}
       <ReviewsSection />
       <TeamSection />
       <AskQuestionSection />
       <FaqSection items={CONTACT_FAQS} />
-    </main>
+    </div>
   );
 }

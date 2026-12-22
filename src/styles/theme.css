@@ -219,3 +219,115 @@
 @media (max-width: 767px) {
   input:not([type="search"]), select, textarea { font-size: 16px !important; }
 }
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   DESIGN RULES — one place for text sizes, spacing, buttons and form fields.
+   Every page uses these classes, so a change here changes the whole website.
+   Explained in guidelines/Design_Rules.md.
+   Sizes grow smoothly between phone and desktop: clamp(phone, growth, desktop).
+   ═════════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  /* ── Text ── */
+  .t-h1, .t-h1-long, .t-h2, .t-h2-sm, .t-h3, .t-h4, .t-h5, .t-eyebrow, .t-quote { font-family: 'Marcellus', serif; font-weight: 400; }
+  .t-h1      { font-size: clamp(2.25rem, 1.35rem + 3.9vw, 5rem);   line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
+  .t-h1-long { font-size: clamp(2rem, 1.35rem + 2.75vw, 4rem);     line-height: 1.1;  letter-spacing: -0.03em;  text-wrap: balance; }
+  .t-h2      { font-size: clamp(1.75rem, 1.1rem + 2.7vw, 3.5rem);  line-height: 1.12; letter-spacing: -0.03em;  text-wrap: balance; }
+  .t-h2-sm   { font-size: clamp(1.5rem, 1.15rem + 1.45vw, 2.5rem); line-height: 1.18; letter-spacing: -0.025em; text-wrap: balance; }
+  .t-h3      { font-size: clamp(1.25rem, 1.08rem + 0.7vw, 1.75rem); line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+  .t-h4      { font-size: clamp(1.125rem, 1.03rem + 0.4vw, 1.375rem); line-height: 1.3; letter-spacing: -0.01em; }
+  .t-h5      { font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);  line-height: 1.4; }
+  .t-quote   { font-size: clamp(1.25rem, 1rem + 1.05vw, 1.875rem); line-height: 1.4;  letter-spacing: -0.02em;  text-wrap: balance; }
+  .t-eyebrow { font-size: clamp(0.8125rem, 0.75rem + 0.27vw, 1rem); line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; }
+  .t-stat    { font-size: clamp(3.5rem, 2.6rem + 3.8vw, 6rem);     line-height: 1;    letter-spacing: -0.04em; }
+  .t-lead, .t-body, .t-small, .t-note, .t-label { font-family: 'Lato', sans-serif; }
+  .t-lead    { font-size: clamp(1rem, 0.9rem + 0.42vw, 1.25rem);   line-height: 1.6; text-wrap: pretty; }
+  .t-body    { font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);  line-height: 1.7; text-wrap: pretty; }
+  .t-small   { font-size: clamp(0.875rem, 0.83rem + 0.18vw, 1rem); line-height: 1.6; }
+  .t-note    { font-size: 0.8125rem; line-height: 1.5; }
+  .t-label   { font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; }
+  .accent    { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; color: #074240; }
+  .tap       { display: inline-flex; align-items: center; min-height: 44px; }
+  .link      { color: #074240; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ── Layout ── every section shares the same side margins, width and rhythm */
+  .sec, .sec-tight, .sec-end, .hero { padding-inline: clamp(1rem, 0.4rem + 2.6vw, 2.5rem); }
+  .sec       { padding-block: clamp(2.25rem, 1.6rem + 2.8vw, 4rem); }
+  .sec-tight { padding-block: clamp(1.25rem, 1rem + 1.1vw, 2rem); }
+  .sec-end   { padding-block: 1rem clamp(3rem, 2.4rem + 2.7vw, 5rem); }
+  .wrap      { width: 100%; max-width: 1440px; margin-inline: auto; }
+  .stack-lg  { display: flex; flex-direction: column; gap: clamp(1.75rem, 1.3rem + 1.9vw, 3.25rem); }
+  .stack     { display: flex; flex-direction: column; gap: clamp(1rem, 0.85rem + 0.6vw, 1.5rem); }
+  .grid-cards { display: grid; gap: clamp(1.25rem, 1.05rem + 0.8vw, 1.875rem); }
+  .bleed     { padding-inline: max(clamp(1rem, 0.4rem + 2.6vw, 2.5rem), (100vw - 1440px) / 2); scroll-padding-inline: max(clamp(1rem, 0.4rem + 2.6vw, 2.5rem), (100vw - 1440px) / 2); }
+  .bleed > * { flex-shrink: 0; }
+  .hero      { padding-top: clamp(1rem, 0.75rem + 1vw, 1.5rem); padding-bottom: clamp(1rem, 0.6rem + 1.7vw, 2rem); }
+  .hero-card { position: relative; width: 100%; max-width: 1440px; margin-inline: auto; overflow: hidden; border-radius: 20px; }
+  @media (min-width: 768px) { .hero-card { min-height: clamp(400px, 38vw, 600px); } }
+  .hero-text { position: relative; z-index: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+               gap: clamp(1rem, 0.8rem + 0.9vw, 1.75rem); padding: clamp(2rem, 1.2rem + 3.4vw, 4.5rem) clamp(1.5rem, 0.6rem + 3.9vw, 5rem); }
+  .card      { background: #fff; border-radius: 20px; padding: clamp(1.25rem, 0.95rem + 1.3vw, 2.25rem); }
+  .panel     { background: #fff; border: 1px solid #e8e0d8; border-radius: 20px; box-shadow: 0 12px 32px rgba(7, 66, 64, 0.14); }
+  .photo-shade { background: linear-gradient(180deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,.38) 26%, rgba(0,0,0,0) 52%, rgba(0,0,0,.12) 64%, rgba(0,0,0,.6) 100%); }
+
+  .article > * + * { margin-top: clamp(1rem, 0.9rem + 0.4vw, 1.375rem); }
+  .article > * + :is(h2, h3) { margin-top: clamp(2rem, 1.7rem + 1.2vw, 3rem); }
+  .article > * + :is(figure, blockquote, div) { margin-top: clamp(1.75rem, 1.5rem + 1vw, 2.5rem); }
+  .article > :is(figure, blockquote, div) + :not(h2, h3) { margin-top: clamp(1.75rem, 1.5rem + 1vw, 2.5rem); }
+
+  /* ── Tags ── */
+  .tag       { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; padding: 4px 12px; border-radius: 20px; background: #c3dbc5; color: #151515;
+               font-family: 'Lato', sans-serif; font-size: 0.75rem; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; }
+  .tag-white { background: #fff; }
+  .tag-photo { background: rgba(7, 42, 40, .72); color: #fcff91; border: 1px solid rgba(252, 255, 145, .7); text-align: right; }
+
+  /* ── Buttons ── */
+  .btn       { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 26px; border: 1px solid transparent; border-radius: 9999px;
+               font-family: 'Lato', sans-serif; font-weight: 400; font-size: clamp(0.9375rem, 0.92rem + 0.07vw, 1rem); line-height: 1.4; text-align: center; white-space: nowrap; cursor: pointer;
+               transition: background-color .2s, color .2s, border-color .2s; }
+  .btn:disabled { opacity: .6; cursor: not-allowed; }
+  .btn-sage  { background: #c3dbc5; color: #151515; }
+  .btn-sage:hover:not(:disabled)  { background: #a8d0ac; }
+  .btn-teal  { background: #074240; color: #fff; }
+  .btn-teal:hover:not(:disabled)  { background: #0a5552; }
+  .btn-outline { border-color: #151515; color: #151515; }
+  .btn-outline:hover:not(:disabled) { background: #151515; color: #fff; }
+  .btn-white { background: #fff; color: #151515; padding-block: 4px; padding-right: 6px; }
+  .btn-white:hover:not(:disabled) { background: #c3dbc5; }
+  .btn-white > i { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: #fae1fb; }
+  .icon-btn  { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: #151515; cursor: pointer; transition: background-color .2s, color .2s; }
+  .icon-btn:hover { background: #c3dbc5; }
+  .icon-btn-sage { background: #c3dbc5; }
+  .icon-btn-sage:hover { background: #074240; color: #fff; }
+
+  /* ── Form fields ── */
+  .field     { display: block; width: 100%; min-width: 0; min-height: 52px; padding: 12px 22px; background: #fff; border: 1px solid #e8e0d8; border-radius: 26px; outline: none;
+               font-family: 'Lato', sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.5; color: #151515; transition: border-color .2s, box-shadow .2s; }
+  button.field { cursor: pointer; }
+  .field:focus, .field:focus-visible, .field[aria-expanded="true"] { border-color: #074240; box-shadow: 0 0 0 3px rgba(7, 66, 64, .14); outline: none; }
+  .field::placeholder, .field-hint { color: rgba(67, 74, 74, .85); opacity: 1; }
+  .field[aria-invalid="true"] { border-color: #b23b2e; }
+  textarea.field { border-radius: 20px; resize: vertical; min-height: 130px; }
+  .field-label { font-family: 'Lato', sans-serif; font-size: 0.875rem; line-height: 1.5; color: #151515; }
+  .form-grid { display: grid; gap: 14px; }
+  @media (min-width: 640px) { .form-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .form-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  /* ── Accordions ── */
+  .acc-btn   { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; text-align: left; cursor: pointer; }
+  .acc-btn > svg { flex-shrink: 0; color: #074240; transition: transform .3s; }
+  .acc-btn[aria-expanded="true"] > svg { transform: rotate(180deg); }
+}
+
+/* ── Scroll bars ──────────────────────────────────────────────────────────────
+   The page itself shows none (wheel, touch and keyboard scrolling all still work).
+   Lists inside dropdowns get a slim rounded one in the brand colours. */
+@layer base {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.scroll-soft::-webkit-scrollbar { width: 6px; }
+.scroll-soft::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.scroll-soft::-webkit-scrollbar-thumb { background: #c3dbc5; border-radius: 9999px; }
+.scroll-soft::-webkit-scrollbar-thumb:hover { background: #074240; }
+@supports not selector(::-webkit-scrollbar) { .scroll-soft { scrollbar-width: thin; scrollbar-color: #c3dbc5 transparent; } }

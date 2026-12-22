@@ -1,11 +1,11 @@
-import { useState, useEffect, useRef, useCallback } from "react";
-import { Link, useNavigate } from "react-router";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 import { submitForm, Honeypot, FormError } from "./SiteExtras";
+import { CardRow, DatePicker, PhotoCard, TeacherCard } from "./Kit";
+import { ChevronDown } from "lucide-react";
 import { useCms } from "../cms/useCms";
-import svgPaths from "../../imports/svg-qtx3rc5tzi";
-import { imgQuote2 } from "../../imports/svg-3af3l";
 import { initialsAvatar, LCP } from "./imagePlaceholder";
-import { PROGRAM_IMAGES, RETREAT_IMAGES } from "./siteImages";
+import { PROGRAM_IMAGES, RETREAT_IMAGES, TEACHER_IMAGES } from "./siteImages";
 import {
   SectionBadge,
   StarRating,
@@ -16,7 +16,7 @@ import {
 } from "./ZenShared";
 import imgFrame1000007866 from "../../assets/site/home-hero-tree-pose-mountains.webp";
 import imgFrame1000007867 from "../../assets/site/texture-soft.webp";
-import imgVector from "../../assets/site/icon-flower.webp";
+import logoMark from "../../assets/site/logo-mark.svg";
 import imgHome2 from "../../assets/site/home-next-retreat-valley.webp";
 import imgP2044 from "../../assets/site/home-daily-yoga.webp";
 import imgP2045 from "../../assets/site/home-daily-meditation.webp";
@@ -46,37 +46,30 @@ import imgHome4 from "../../assets/site/home-booking.webp";
 
 function HeroSection() {
   return (
-    <section className="px-4 sm:px-6 lg:px-10 pt-4 lg:pt-10 pb-0">
-      <div className="relative w-full h-[460px] sm:h-[600px] md:h-[720px] lg:h-[920px] xl:h-[980px] rounded-[16px] lg:rounded-[20px] overflow-hidden">
+    <section className="sec">
+      <div className="hero-card h-[clamp(500px,calc(100svh-110px),860px)]">
         {/* Background — above fold: eager + high priority */}
         <img {...LCP} loading="eager" decoding="async" src={imgFrame1000007866} alt="" className="absolute inset-0 w-full h-full object-cover object-center" />
         <img loading="eager" decoding="async" src={imgFrame1000007867} alt="" className="absolute inset-0 w-full h-full object-cover mix-blend-lighten opacity-70" />
 
         {/* Content overlay */}
         <div className="absolute inset-0 flex flex-col items-center justify-center px-4 sm:px-10">
-          <div className="relative bg-white/70 backdrop-blur-sm rounded-[16px] lg:rounded-[20px] px-6 sm:px-10 lg:px-16 py-8 sm:py-12 lg:py-16 flex flex-col items-center gap-6 lg:gap-10 max-w-[680px] w-full mx-auto text-center">
-            {/* Heading */}
-            {/* SEO: the single page <h1>. Visual is unchanged; a visually-hidden suffix adds the primary keyword. */}
-            <h1 className="font-['Marcellus:Regular',sans-serif] font-normal">
-              <span className="block text-[#151515] text-[40px] sm:text-[56px] md:text-[70px] lg:text-[90px] leading-[1] tracking-[-3px] lg:tracking-[-5px]">
-                Awaken Your
-              </span>
-              <span className="block text-[#151515] text-[40px] sm:text-[56px] md:text-[70px] lg:text-[90px] leading-[1] tracking-[-3px] lg:tracking-[-5px]">
-                Inner{" "}
-                <span className="font-['Playfair_Display:Italic',sans-serif] text-[#074240]">Stillness</span>
-              </span>
+          <div className="relative bg-white/70 backdrop-blur-sm rounded-[20px] px-5 sm:px-10 lg:px-14 py-8 sm:py-12 flex flex-col items-center gap-5 lg:gap-7 max-w-[640px] w-full mx-auto text-center">
+            {/* SEO: the single page <h1>; a visually-hidden suffix adds the primary keyword. */}
+            <h1 className="t-h1 text-[#151515]">
+              Awaken Your <br />Inner <span className="accent">Stillness</span>
               <span className="sr-only"> — Yoga Teacher Training &amp; Retreats in Rishikesh, India</span>
             </h1>
 
             {/* Sub-text */}
-            <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] sm:text-[16px] lg:text-[20px] leading-[1.6] opacity-80 max-w-[420px]">
+            <p className="t-lead text-[#434a4a] max-w-[440px]">
               Join us for a transformative journey through yoga, breath, and meditation — in nature's embrace.
             </p>
 
             {/* Buttons */}
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <OutlinedButton label="Explore Retreats" />
-              <GreenButton label="Book Your Spot" />
+              <OutlinedButton label="Explore Retreats" to="/retreats" />
+              <GreenButton label="Book Your Spot" to="/appointment" />
             </div>
           </div>
         </div>
@@ -89,15 +82,15 @@ function HeroSection() {
 
 function WelcomeSection() {
   return (
-    <section className="py-16 sm:py-20 lg:py-[120px] px-4 sm:px-6 lg:px-10">
-      <div className="max-w-[1280px] mx-auto flex flex-col items-center gap-10 lg:gap-[50px]">
+    <section className="sec">
+      <div className="wrap flex flex-col items-center gap-8 lg:gap-12">
         {/* Lotus icon */}
-        <div className="flex flex-col items-center gap-6 lg:gap-[30px]">
-          <img src={imgVector} alt="Lotus" loading="lazy" decoding="async" className="w-[90px] h-[90px] sm:w-[120px] sm:h-[120px] lg:w-[150px] lg:h-[150px]" />
+        <div className="flex flex-col items-center gap-5 lg:gap-6">
+          <img src={logoMark} alt="" loading="lazy" decoding="async" className="w-[90px] h-[90px] sm:w-[120px] sm:h-[120px] lg:w-[150px] lg:h-[150px]" />
           <SectionBadge text="Welcome to Shiva Yoga Niketan" />
         </div>
         {/* Quote */}
-        <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[18px] sm:text-[22px] lg:text-[32px] leading-[1.5] lg:leading-[42px] text-center tracking-[-0.5px] lg:tracking-[-1px] max-w-[900px]">
+        <p className="t-quote text-[#151515] text-center max-w-[900px]">
           Shiva Yoga Niketan is the dream of a few simple yoga teachers who wish to live a quiet life in nature, and to instruct a small number of committed, advanced students — rooted in the universal principles of Love, Peace and Wisdom.
         </p>
       </div>
@@ -109,11 +102,11 @@ function WelcomeSection() {
 
 function NextRetreatSection() {
   return (
-    <section className="py-0 px-4 sm:px-6 lg:px-10 pb-16 sm:pb-20 lg:pb-[120px]">
-      <div className="max-w-[1280px] mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-[100px]">
+    <section className="sec">
+      <div className="wrap flex flex-col lg:flex-row items-center gap-10 lg:gap-[100px]">
         {/* Image */}
-        <div className="w-full lg:w-[590px] lg:shrink-0">
-          <div className="w-full h-[300px] sm:h-[420px] lg:h-[600px] xl:h-[680px] overflow-hidden rounded-t-[16px] lg:rounded-tl-[20px] lg:rounded-tr-[20px] rounded-b-[120px] sm:rounded-b-[200px] lg:rounded-b-[300px]">
+        <div className="w-full lg:w-[46%] lg:shrink-0">
+          <div className="w-full h-[300px] sm:h-[420px] lg:h-[560px] overflow-hidden rounded-t-[16px] lg:rounded-tl-[20px] lg:rounded-tr-[20px] rounded-b-[120px] sm:rounded-b-[200px] lg:rounded-b-[300px]">
             <img src={imgHome2} alt="Retreat landscape" loading="lazy" decoding="async" className="w-full h-full object-cover object-center" />
           </div>
         </div>
@@ -121,23 +114,16 @@ function NextRetreatSection() {
         {/* Content */}
         <div className="flex flex-col items-center lg:items-start gap-8 lg:gap-10 flex-1 text-center lg:text-left">
           <SectionBadge text="Next Retreat" />
-          <div>
-            <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[28px] sm:text-[38px] lg:text-[60px] leading-[1.1] tracking-[-1px] lg:tracking-[-2px]">
-              Whispers of Stillness
-            </p>
-            <p className="font-['Playfair_Display:Italic',sans-serif] text-[#074240] text-[28px] sm:text-[38px] lg:text-[60px] leading-[1.1] tracking-[-1px] lg:tracking-[-2px]">
-              Amalfi Coast
-            </p>
-          </div>
-          <p className="font-['Lato:SemiBold',sans-serif] text-[#8b8a82] text-[10px] sm:text-[11px] lg:text-[12px] tracking-[1px] uppercase opacity-80">
+          <h2 className="t-h2 text-[#151515]">Whispers of Stillness <br /><span className="accent">Amalfi Coast</span></h2>
+          <p className="t-label text-[#434a4a] opacity-80">
             Sept 18–24 / Limited spots available
           </p>
-          <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] sm:text-[16px] lg:text-[20px] leading-[1.6] max-w-[520px]">
+          <p className="t-lead text-[#434a4a] max-w-[520px]">
             Awaken to the gentle embrace of the Amalfi Coast, where sea breezes, golden light, and serene landscapes invite deep rest and renewal. Each day blends sunrise yoga, nourishing cuisine, and time to explore or simply be.
           </p>
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-            <ArrowCircleButton label="Learn More" />
-            <GreenButton label="Book Your Spot" />
+            <ArrowCircleButton label="View Retreats" to="/retreats" />
+            <GreenButton label="Book Your Spot" to="/appointment" />
           </div>
         </div>
       </div>
@@ -149,16 +135,16 @@ function NextRetreatSection() {
 // Hoisted here so these objects are never recreated on re-render.
 
 const WHATS_INCLUDED_ITEMS = [
-  { img: imgP2044, title: "Daily Yoga Classes",        desc: "Grounding practices to start and end your day.",             borderRadius: "rounded-tl-[100px] sm:rounded-tl-[200px] lg:rounded-tl-[250px] rounded-tr-[16px] lg:rounded-tr-[20px] rounded-b-[16px] lg:rounded-b-[20px]" },
-  { img: imgP2045, title: "Daily Meditation Classes",  desc: "Guided practices to ground, center, and awaken.",            borderRadius: "rounded-t-[100px] sm:rounded-t-[200px] lg:rounded-t-[250px] rounded-b-[16px] lg:rounded-b-[20px]" },
-  { img: imgP2046, title: "Sustainable Stays",         desc: "Eco-friendly spaces designed for rest and renewal.",         borderRadius: "rounded-tl-[16px] lg:rounded-tl-[20px] rounded-tr-[100px] sm:rounded-tr-[200px] lg:rounded-tr-[250px] rounded-b-[16px] lg:rounded-b-[20px]" },
-  { img: imgP2047, title: "Organic, plant-based meals",desc: "Plant-powered nourishment made with love.",                  borderRadius: "rounded-t-[16px] lg:rounded-t-[20px] rounded-bl-[100px] sm:rounded-bl-[200px] lg:rounded-bl-[250px] rounded-br-[100px] sm:rounded-br-[200px] lg:rounded-br-[250px]" },
+  { img: imgP2044, title: "Daily Yoga Classes",        desc: "Grounding practices to start and end your day.",             borderRadius: "rounded-[clamp(70px,14vw,180px)_20px_20px_20px]" },
+  { img: imgP2045, title: "Daily Meditation Classes",  desc: "Guided practices to ground, center, and awaken.",            borderRadius: "rounded-[clamp(70px,14vw,180px)_clamp(70px,14vw,180px)_20px_20px]" },
+  { img: imgP2046, title: "Sustainable Stays",         desc: "Eco-friendly spaces designed for rest and renewal.",         borderRadius: "rounded-[20px_clamp(70px,14vw,180px)_20px_20px]" },
+  { img: imgP2047, title: "Organic, plant-based meals",desc: "Plant-powered nourishment made with love.",                  borderRadius: "rounded-[20px_20px_clamp(70px,14vw,180px)_clamp(70px,14vw,180px)]" },
 ];
 
 const STATS = [
-  { number: "450+", label: "Hearts Reconnected Through Retreats",  cta: "Explore Retreats"  },
-  { number: "12",   label: "Sacred Locations\nAcross the Globe",   cta: "Explore Locations" },
-  { number: "98%",  label: "Of Guests Return or Recommend Us",     cta: "Explore Reviews"   },
+  { number: "450+", label: "Hearts Reconnected Through Retreats",  cta: "Explore Retreats", to: "/retreats" },
+  { number: "12",   label: "Sacred Locations Across the Globe",   cta: "Explore Locations", to: "/retreats" },
+  { number: "98%",  label: "Of Guests Return or Recommend Us",     cta: "Explore Reviews", to: "/#reviews" },
 ];
 
 // Homepage teacher-training / retreat showcase. `href` points each card to the
@@ -169,14 +155,14 @@ export const RETREATS = [
   { title: "200 Hr Hatha Yoga TTC",          href: "/programs/200-hrs-hatha-yoga-teacher-training",    img: imgP2049, date: "7 Jul – 3 Aug 2027", location: "Rishikesh, India", type: "Yoga Alliance, USA", price: "USD 1450", desc: "A 200-hour Hatha teacher training in compliance with Yoga Alliance (USA) standards." },
   { title: "200 Hr Vinyasa Yoga TTC",        href: "/programs/200-hrs-vinyasa-yoga-teacher-training",  img: imgP2050, date: "7 Jul – 3 Aug 2027", location: "Rishikesh, India", type: "Yoga Alliance, USA", price: "USD 1450", desc: "Accredited by Yoga Alliance (USA) — open to beginner trainees and practitioners alike." },
   { title: "200 Hr Kundalini Yoga TTC",      href: "/programs/200-hrs-kundalini-yoga-teacher-training",img: imgP2051, date: "7 Jul – 3 Aug 2027", location: "Rishikesh, India", type: "Yoga Alliance, USA", price: "USD 1450", desc: "Blend academic knowledge with primary yoga practice on this accredited program." },
-  { title: "15 Days Meditation & Yoga Retreat", href: "/retreats",                                    img: imgP2052, date: "Year-round",        location: "Rishikesh, India", type: "Retreat",           price: "On request", desc: "One of the most precise and affordable 15-day rejuvenating yoga experiences, offered all year round." },
-  { title: "7 Days Meditation & Yoga Retreat",  href: "/retreats",                                    img: imgP2049, date: "Year-round",        location: "Rishikesh, India", type: "Retreat",           price: "On request", desc: "A wonderful recreating holiday for beginners and instructors — understand your body and its patterns." },
+  { title: "15 Days Meditation & Yoga Retreat", href: "/retreats",                                    img: imgP2052, date: "Year-round",        location: "Rishikesh, India", type: "Retreat",           price: "From USD 650", desc: "One of the most precise and affordable 15-day rejuvenating yoga experiences, offered all year round." },
+  { title: "7 Days Meditation & Yoga Retreat",  href: "/retreats",                                    img: imgP2049, date: "Year-round",        location: "Rishikesh, India", type: "Retreat",           price: "From USD 400", desc: "A wonderful recreating holiday for beginners and instructors — understand your body and its patterns." },
 ];
 
 const INSTRUCTORS = [
-  { name: "Angela Carbone", role: "Yoga Teacher & Therapist",        img: initialsAvatar("Angela Carbone") },
-  { name: "Marco Sereni",   role: "Meditation Guide & Breathwork",   img: initialsAvatar("Marco Sereni") },
-  { name: "Lucia Mori",     role: "Holistic Wellness Practitioner",  img: initialsAvatar("Lucia Mori") },
+  { name: "Raj Singh",       title: "Hatha & Ashtanga Teacher",              slug: "raj-singh",       photo: TEACHER_IMAGES["raj-singh"] },
+  { name: "Gokul Bisht",     title: "Anatomy & Physiology Teacher",          slug: "gokul-bisht",     photo: TEACHER_IMAGES["gokul-bisht"] },
+  { name: "Shashank Badoni", title: "Eclectic Philosopher · Guest Faculty",  slug: "shashank-badoni", photo: TEACHER_IMAGES["shashank-badoni"] },
 ];
 
 const REVIEWS = [
@@ -210,19 +196,14 @@ type ReviewItem = { quote: string; author: string; img: string };
 
 function ReviewCard({ review }: { review: ReviewItem }) {
   return (
-    <div className="bg-white rounded-[16px] lg:rounded-[20px] p-6 lg:p-[40px] flex flex-col gap-6 lg:gap-[40px] break-inside-avoid mb-5 lg:mb-[40px]">
+    <div className="bg-white rounded-[20px] p-6 lg:p-8 flex flex-col gap-5 break-inside-avoid mb-5 lg:mb-[30px]">
       <StarRating />
-      <p className="font-['Lato:Regular',sans-serif] text-[#151515] text-[14px] sm:text-[15px] lg:text-[18px] leading-[1.7]">
+      <p className="t-body text-[#151515]">
         {review.quote}
       </p>
-      <div className="flex flex-col items-center gap-3">
-        <div
-          className="w-[70px] h-[70px] lg:w-[100px] lg:h-[100px] rounded-full overflow-hidden"
-          style={{ maskImage: `url('${imgQuote2}')`, maskSize: "cover" }}
-        >
-          <img src={review.img} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
-        </div>
-        <p className="font-['Marcellus:Regular',sans-serif] text-[#074240] text-[12px] lg:text-[16px] text-center leading-[1.5]">
+      <div className="flex items-center gap-4">
+        <img src={review.img} alt="" loading="lazy" decoding="async" className="w-14 h-14 rounded-full object-cover shrink-0" />
+        <p className="t-h5 text-[#074240]">
           {review.author}
         </p>
       </div>
@@ -232,7 +213,7 @@ function ReviewCard({ review }: { review: ReviewItem }) {
 
 function VideoCard({ src }: { src: string }) {
   return (
-    <div className="relative h-[220px] sm:h-[300px] lg:h-[540px] rounded-[16px] lg:rounded-[20px] overflow-hidden group break-inside-avoid mb-5 lg:mb-[40px]">
+    <div className="relative h-[220px] sm:h-[300px] lg:h-[440px] rounded-[20px] overflow-hidden group break-inside-avoid mb-5 lg:mb-[30px]">
       <img
         src={src}
         alt=""
@@ -249,27 +230,18 @@ function VideoCard({ src }: { src: string }) {
 // ─── WHAT'S INCLUDED ──────────────────────────────────────────────────────────
 
 function WhatsIncludedSection() {
-
   return (
-    <section className="py-0 px-4 sm:px-6 lg:px-10 pb-16 sm:pb-20 lg:pb-[120px]">
-      <div className="max-w-[1840px] mx-auto flex flex-col gap-10 lg:gap-[60px]">
-        <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[28px] sm:text-[40px] lg:text-[60px] text-center tracking-[-1px] lg:tracking-[-2px] leading-tight">
-          What's included:
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-10">
+    <section className="sec">
+      <div className="wrap stack-lg">
+        <h2 className="t-h2 text-[#151515] text-center">What&rsquo;s included</h2>
+        <div className="grid-cards grid-cols-2 lg:grid-cols-4">
           {WHATS_INCLUDED_ITEMS.map((item) => (
-            <div key={item.title} className="flex flex-col gap-3 lg:gap-[10px]">
-              <div className={`h-[220px] sm:h-[320px] lg:h-[550px] w-full overflow-hidden ${item.borderRadius}`}>
-                <img src={item.img} alt={item.title} loading="lazy" decoding="async" className="w-full h-full object-cover object-center" />
+            <div key={item.title} className="flex flex-col gap-3">
+              <div className={`aspect-[4/5] lg:aspect-[3/4] w-full overflow-hidden ${item.borderRadius}`}>
+                <img src={item.img} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </div>
-              <div className="pt-1 lg:pt-2">
-                <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[18px] sm:text-[22px] lg:text-[32px] leading-[1.4] tracking-[-0.5px] lg:tracking-[-1px]">
-                  {item.title}
-                </p>
-                <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[13px] sm:text-[14px] lg:text-[16px] leading-[1.6] mt-1">
-                  {item.desc}
-                </p>
-              </div>
+              <h3 className="t-h3 text-[#151515]">{item.title}</h3>
+              <p className="t-small text-[#434a4a]">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -282,28 +254,28 @@ function WhatsIncludedSection() {
 
 function AboutSection() {
   return (
-    <section className="py-12 sm:py-16 lg:py-[120px] px-4 sm:px-6 lg:px-10 bg-[#f8f3ed]">
-      <div className="max-w-[1280px] mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-[100px]">
+    <section className="sec bg-[#f8f3ed]">
+      <div className="wrap flex flex-col lg:flex-row items-center gap-10 lg:gap-[100px]">
         {/* Content */}
-        <div className="flex flex-col gap-6 lg:gap-10 flex-1 order-2 lg:order-1">
-          <div className="flex flex-col gap-4 lg:gap-[30px]">
+        <div className="flex flex-col gap-5 lg:gap-7 flex-1 order-2 lg:order-1">
+          <div className="flex flex-col gap-4 lg:gap-5">
             <SectionBadge text="About us" />
-            <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[26px] sm:text-[38px] lg:text-[60px] leading-[1.1] tracking-[-1px] lg:tracking-[-2px]">
+            <h2 className="t-h2 text-[#151515]">
               What Makes Shiva Yoga Niketan{" "}
-              <span className="font-['Playfair_Display:Italic',sans-serif] text-[#074240]">Different</span>
+              <span className="accent">Different</span>
             </h2>
           </div>
-          <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.7]">
+          <p className="t-body text-[#434a4a]">
             We are modeled around non-sectarian and non-religious teachings, rooted in the universal principles of Love, Peace and Wisdom. We consider all beings to be Divine, with the potential to live an amazing, healthy and peaceful life under any of the circumstances of this challenging modern lifestyle.
           </p>
-          <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.7]">
+          <p className="t-body text-[#434a4a]">
             We do not represent any particular tradition or style. Most of our teachers have their own gurus and practices, but we never impose a single path — we present the best wisdom from all traditions. We don't teach you what is Truth; instead, we assist you in finding your own Truth.
           </p>
-          <GreenButton label="Learn More" />
+          <div className="flex"><GreenButton label="Read Our Story" to="/about" /></div>
         </div>
 
         {/* Flower image */}
-        <div className="order-1 lg:order-2 shrink-0 w-full max-w-[380px] sm:max-w-[480px] lg:max-w-[600px] xl:max-w-[650px]">
+        <div className="order-1 lg:order-2 shrink-0 w-full max-w-[380px] sm:max-w-[480px] lg:max-w-none lg:w-[46%]">
           <div className="aspect-square overflow-hidden" style={{ borderRadius: "40% 40% 50% 50% / 40% 40% 50% 50%" }}>
             <img
               src={imgScreenshot20250724At1547072}
@@ -323,26 +295,18 @@ function AboutSection() {
 
 function StatsSection() {
   return (
-    <section className="py-12 sm:py-16 lg:py-[80px] px-4 sm:px-6 lg:px-10">
-      <div className="max-w-[1280px] mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-0">
-          {STATS.map((stat, i) => (
-            <div
-              key={stat.number}
-              className={`flex flex-col gap-6 lg:gap-10 py-8 sm:py-0 sm:px-6 lg:px-10 ${i > 0 ? "border-t sm:border-t-0 sm:border-l border-[#8B8A82]/30" : ""}`}
-            >
-              <div className="flex flex-col gap-4 lg:gap-[30px]">
-                <p className="font-['Playfair_Display:Italic',sans-serif] text-[#151515] text-[64px] sm:text-[72px] lg:text-[100px] leading-[1] tracking-[-3px] lg:tracking-[-5px]">
-                  {stat.number}
-                </p>
-                <p className="font-['Marcellus:Regular',sans-serif] text-[#074240] text-[18px] sm:text-[20px] lg:text-[32px] leading-[1.4] tracking-[-0.5px] lg:tracking-[-1px] whitespace-pre-line">
-                  {stat.label}
-                </p>
-              </div>
-              <ArrowCircleButton label={stat.cta} />
-            </div>
-          ))}
-        </div>
+    <section className="sec">
+      <div className="wrap grid grid-cols-1 sm:grid-cols-3">
+        {STATS.map((stat, i) => (
+          <div
+            key={stat.number}
+            className={`flex flex-col gap-4 py-7 first:pt-0 last:pb-0 sm:py-0 sm:px-6 lg:px-10 sm:first:pl-0 sm:last:pr-0 ${i > 0 ? "border-t sm:border-t-0 sm:border-l border-[#8b8a82]/30" : ""}`}
+          >
+            <p className="t-stat accent !text-[#151515]">{stat.number}</p>
+            <p className="t-h3 text-[#074240]">{stat.label}</p>
+            <div className="mt-auto flex pt-2"><ArrowCircleButton label={stat.cta} to={stat.to} /></div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -352,100 +316,6 @@ function StatsSection() {
 
 type Retreat = typeof RETREATS[0];
 
-/** Individual retreat card — image bg + hover slides up sage-green detail panel */
-function RetreatScrollCard({ retreat }: { retreat: Retreat }) {
-  return (
-    <div className="group shrink-0 w-[72vw] sm:w-[46vw] md:w-[38vw] lg:w-[30vw] xl:w-[380px] relative h-[380px] sm:h-[480px] lg:h-[600px] rounded-[16px] lg:rounded-[20px] overflow-hidden cursor-pointer">
-
-      {/* Background image */}
-      <img
-        src={retreat.img}
-        alt={retreat.title}
-        loading="lazy"
-        decoding="async"
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-      />
-      {/* Dark gradient */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-      {/* ── Default state content ── */}
-      <div className="relative z-10 flex flex-col items-start justify-between w-full h-full p-4 lg:p-[30px] transition-opacity duration-300 group-hover:opacity-0 pointer-events-none">
-        <div className="flex items-center gap-2">
-          <svg width="20" height="20" viewBox="0 0 25 25" fill="none" className="shrink-0">
-            <path clipRule="evenodd" d={svgPaths.p5631b00} fill="#FCFF91" fillRule="evenodd" />
-          </svg>
-          <p className="font-['Marcellus:Regular',sans-serif] text-[#fcff91] text-[18px] sm:text-[22px] lg:text-[32px] leading-[1.2] tracking-[-0.5px] lg:tracking-[-1px]">
-            {retreat.title}
-          </p>
-        </div>
-        <div className="flex flex-col items-end gap-2 self-end">
-          {[retreat.date, retreat.location, retreat.type].map((tag) => (
-            <div key={tag} className="backdrop-blur-sm bg-white/20 border border-[#fcff91] px-3 py-1 rounded-full">
-              <span className="font-['Lato:SemiBold',sans-serif] text-[#fcff91] text-[10px] lg:text-[12px] tracking-[1px] uppercase">
-                {tag}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ── Hover state: sage-green panel slides up from bottom ── */}
-      <div className="absolute inset-0 z-20 bg-[#c3dbc5] rounded-[16px] lg:rounded-[20px] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out overflow-hidden">
-        {/* Subtle texture overlay */}
-        <img loading="lazy" decoding="async"
-          src={imgFrame1000007867}
-          alt=""
-          className="absolute w-[200%] h-[140%] top-[-14%] left-[-36%] max-w-none object-cover opacity-50 pointer-events-none"
-        />
-        {/* Panel content */}
-        <div className="relative z-10 flex flex-col items-start justify-between w-full h-full p-4 lg:p-[30px]">
-          <div className="flex flex-col gap-4 lg:gap-6">
-            {/* Flower icon */}
-            <div className="opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-100">
-              <svg width="22" height="22" viewBox="0 0 25 25" fill="none" className="shrink-0">
-                <path clipRule="evenodd" d={svgPaths.p5631b00} fill="#151515" fillRule="evenodd" />
-              </svg>
-            </div>
-            {/* Title */}
-            <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[22px] sm:text-[26px] lg:text-[32px] tracking-[-1px] leading-[1.3] opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-150">
-              {retreat.title}
-            </p>
-            {/* Info rows */}
-            <div className="flex flex-col gap-[10px] opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-[185ms]">
-              {([
-                { label: "Dates",    value: retreat.date     },
-                { label: "Location", value: retreat.location },
-                { label: "Style",    value: retreat.type     },
-                { label: "Fee",      value: retreat.price    },
-              ] as const).map((item) => (
-                <div key={item.label} className="flex items-start gap-2">
-                  <span className="font-['Lato:SemiBold',sans-serif] text-[#151515] text-[10px] lg:text-[11px] tracking-[1px] uppercase mt-[3px] shrink-0">
-                    {item.label}:
-                  </span>
-                  <span className="font-['Lato:Regular',sans-serif] text-[#151515] text-[13px] lg:text-[14px] leading-[1.5]">
-                    {item.value}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-          {/* View Details CTA */}
-          <Link
-            to={retreat.href}
-            className="flex items-center gap-2 px-5 lg:px-7 py-3 lg:py-4 rounded-full border border-[#151515] hover:bg-[#151515] transition-all duration-300 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 [transition-delay:225ms] [&>span]:text-[#1e1b1b] [&:hover>span]:text-white"
-          >
-            <span className="font-['Lato:Medium',sans-serif] text-[13px] lg:text-[16px] whitespace-nowrap">
-              View Details
-            </span>
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" className="shrink-0">
-              <path d={svgPaths.p29f60cc0} fill="currentColor" />
-            </svg>
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 // Upcoming cards = programs + retreats marked "Show on homepage" in Sanity.
 // Either half falls back to the built-in cards if that list isn't in Sanity yet.
@@ -470,120 +340,28 @@ function useUpcoming(): Retreat[] {
 
 function UpcomingRetreatsSection() {
   const upcoming = useUpcoming();
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const isPaused  = useRef(false);
-  const rafRef    = useRef<number | null>(null);
-  const posRef    = useRef(0); // fractional pixel position for smooth sub-pixel scrolling
-
-  const SPEED = 0.55; // px per animation frame ≈ 33 px/s at 60 fps
-
-  /* ── Auto-scroll loop (duplicated cards → seamless infinite marquee) ── */
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-
-    // Performance: only animate while the carousel is on screen (and respect
-    // the OS "reduce motion" setting) — saves CPU/battery and keeps scrolling smooth.
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let onScreen = true;
-    const io = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; }, { rootMargin: "100px" });
-    io.observe(el);
-    function tick() {
-      if (el && onScreen && !isPaused.current && !reduceMotion) {
-        posRef.current += SPEED;
-        const half = el.scrollWidth / 2; // content is duplicated, so half = one full set
-        if (posRef.current >= half) posRef.current -= half;
-        el.scrollLeft = posRef.current;
-      }
-      rafRef.current = requestAnimationFrame(tick);
-    }
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => { io.disconnect(); if (rafRef.current) cancelAnimationFrame(rafRef.current); };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  /* ── Arrow click: advance/retreat by one card width ── */
-  const scrollCards = useCallback((dir: "left" | "right") => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const firstCard = el.firstElementChild as HTMLElement | null;
-    const step = firstCard ? firstCard.offsetWidth + 32 : 340;
-    posRef.current += dir === "right" ? step : -step;
-    const half = el.scrollWidth / 2;
-    if (posRef.current < 0)     posRef.current += half;
-    if (posRef.current >= half) posRef.current -= half;
-    el.scrollLeft = posRef.current;
-  }, []);
-
   return (
-    <section className="py-12 sm:py-16 lg:py-[120px]">
-
-      {/* ── Section header ── */}
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8 lg:mb-[70px]">
-        <div className="flex flex-col gap-3 lg:gap-5">
-          <SectionBadge text="Teacher Training in Rishikesh" />
-          <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[28px] sm:text-[40px] lg:text-[60px] leading-[1.1] tracking-[-1px] lg:tracking-[-2px]">
-            Yoga Teacher{" "}
-            <span className="font-['Playfair_Display:Italic',sans-serif] text-[#074240]">Training</span>
-          </h2>
-          <p className="font-['Lato:SemiBold',sans-serif] text-[#8b8a82] text-[11px] lg:text-[13px] tracking-[1px] uppercase">
-            Hatha · Kundalini · Vinyasa · Meditation — accredited by Yoga Alliance, USA
-          </p>
+    <section className="sec !px-0">
+      <div className="sec !py-0">
+        <div className="wrap flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 pb-8 lg:pb-12">
+          <div className="flex flex-col gap-3">
+            <SectionBadge text="Teacher Training in Rishikesh" />
+            <h2 className="t-h2 text-[#151515]">Yoga Teacher <span className="accent">Training</span></h2>
+            <p className="t-label text-[#434a4a]">Hatha · Kundalini · Vinyasa · Meditation — accredited by Yoga Alliance, USA</p>
+          </div>
+          <div className="flex shrink-0"><OutlinedButton label="View all Programs" to="/programs" /></div>
         </div>
-        <Link
-          to="/programs"
-          className="border border-[#151515] self-start sm:self-auto flex items-center gap-2 px-5 lg:px-7 py-3 lg:py-[17px] rounded-full cursor-pointer hover:bg-[#151515] hover:text-white transition-colors shrink-0 group"
-        >
-          <span className="font-['Lato:Medium',sans-serif] text-[13px] lg:text-[16px] text-[#151515] group-hover:text-white whitespace-nowrap">
-            View all Programs
-          </span>
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" className="shrink-0">
-            <path d={svgPaths.p29f60cc0} fill="currentColor" className="text-[#151515] group-hover:text-white" />
-          </svg>
-        </Link>
       </div>
-
-      {/* ── Scroll track with flanking arrows ── */}
-      <div className="relative">
-
-        {/* Left arrow */}
-        <button
-          onClick={() => scrollCards("left")}
-          aria-label="Previous retreat"
-          className="absolute left-3 lg:left-6 top-1/2 -translate-y-[60%] z-30 w-11 h-11 lg:w-[52px] lg:h-[52px] rounded-full bg-white shadow-[0_4px_20px_rgba(0,0,0,0.14)] flex items-center justify-center hover:bg-[#c3dbc5] transition-colors shrink-0"
-        >
-          <svg width="14" height="14" viewBox="0 0 40 40" fill="none" className="rotate-90">
-            <path d={svgPaths.p17b45500} fill="#151515" />
-          </svg>
-        </button>
-
-        {/* Card track — overflow-x-hidden clips the duplicated items */}
-        <div
-          ref={scrollRef}
-          className="flex gap-4 lg:gap-8 overflow-x-hidden px-4 sm:px-6 lg:px-10 pb-4"
-          style={{ scrollbarWidth: "none" }}
-          onMouseEnter={() => { isPaused.current = true;  }}
-          onMouseLeave={() => { isPaused.current = false; }}
-        >
-          {/* Render cards twice for seamless infinite loop */}
-          {[...upcoming, ...upcoming].map((retreat, i) => (
-            <RetreatScrollCard key={`${retreat.href}-${i}`} retreat={retreat} />
-          ))}
-        </div>
-
-        {/* Right arrow */}
-        <button
-          onClick={() => scrollCards("right")}
-          aria-label="Next retreat"
-          className="absolute right-3 lg:right-6 top-1/2 -translate-y-[60%] z-30 w-11 h-11 lg:w-[52px] lg:h-[52px] rounded-full bg-white shadow-[0_4px_20px_rgba(0,0,0,0.14)] flex items-center justify-center hover:bg-[#c3dbc5] transition-colors shrink-0"
-        >
-          <svg width="14" height="14" viewBox="0 0 40 40" fill="none" className="-rotate-90">
-            <path d={svgPaths.p17b45500} fill="#151515" />
-          </svg>
-        </button>
-
-      </div>
+      <CardRow label="Programs and retreats">
+        {(duplicate) => upcoming.map((r) => (
+          <PhotoCard
+            key={`${r.href}-${duplicate}`} duplicate={duplicate} to={r.href} title={r.title} image={r.img}
+            tags={[r.date, r.location, r.type]}
+            info={[{ label: "Dates", value: r.date }, { label: "Location", value: r.location }, { label: "Style", value: r.type }, { label: "Fee", value: r.price }]}
+            className="w-[min(78vw,320px)] sm:w-[340px] lg:w-[380px]"
+          />
+        ))}
+      </CardRow>
     </section>
   );
 }
@@ -594,56 +372,19 @@ function InstructorsSection() {
   // First 3 teachers listed in Sanity, else the built-in three.
   const { teachers } = useCms();
   const instructors = teachers
-    ? teachers.filter((t) => t.listed).slice(0, 3).map((t, i) => ({ name: t.name, role: t.title, img: t.photo ?? INSTRUCTORS[i % INSTRUCTORS.length].img }))
+    ? teachers.filter((t) => t.listed).slice(0, 3).map((t) => ({ name: t.name, title: t.title, slug: t.slug, photo: t.photo ?? TEACHER_IMAGES[t.slug] ?? initialsAvatar(t.name) }))
     : INSTRUCTORS;
-
   return (
-    <section className="py-12 sm:py-16 lg:py-[120px] px-4 sm:px-6 lg:px-10">
-      <div className="max-w-[1280px] mx-auto flex flex-col gap-10 lg:gap-[70px]">
-        {/* Header */}
-        <div className="flex flex-col items-center gap-4 lg:gap-6 text-center">
+    <section className="sec">
+      <div className="wrap stack-lg">
+        <div className="flex flex-col items-center gap-3 text-center">
           <SectionBadge text="Meet our team" />
-          <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[26px] sm:text-[38px] lg:text-[60px] leading-[1.1] tracking-[-1px] lg:tracking-[-2px]">
-            Meet the People{" "}
-            <span className="font-['Playfair_Display:Italic',sans-serif] text-[#074240]">Who Make It Sacred</span>
-          </h2>
+          <h2 className="t-h2 text-[#151515]">Meet the People <span className="accent">Who Make It Sacred</span></h2>
         </div>
-
-        {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-[30px]">
-          {instructors.map((inst) => (
-            <div key={inst.name} className="bg-white rounded-[16px] lg:rounded-[20px] overflow-hidden flex flex-col p-5 lg:p-[30px] gap-5 lg:gap-[30px]">
-              {/* Name & role */}
-              <div>
-                <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[20px] lg:text-[32px] leading-[1.3] tracking-[-0.5px] lg:tracking-[-1px]">
-                  {inst.name}
-                </p>
-                <p className="font-['Marcellus:Regular',sans-serif] text-[#074240] text-[13px] lg:text-[16px] leading-[1.5]">
-                  {inst.role}
-                </p>
-              </div>
-              {/* Photo */}
-              <div className="w-full aspect-[4/3] rounded-[12px] overflow-hidden">
-                <img src={inst.img} alt={inst.name} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
-              </div>
-              {/* Footer */}
-              <div className="flex items-center justify-between">
-                {/* Open profile */}
-                <Link to="/teachers" className="border border-[#151515] flex items-center gap-2 px-4 py-2 lg:px-6 xl:px-[30px] lg:py-3 xl:py-[16px] whitespace-nowrap rounded-full cursor-pointer hover:bg-[#151515] hover:text-white transition-colors group">
-                  <span className="font-['Lato:Medium',sans-serif] text-[12px] lg:text-[16px] text-[#1e1b1b] group-hover:text-white">Open Profile</span>
-                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                    <path d={svgPaths.p29f60cc0} fill="currentColor" className="group-hover:text-white text-[#151515]" />
-                  </svg>
-                </Link>
-              </div>
-            </div>
-          ))}
+        <div className="grid-cards sm:grid-cols-3">
+          {instructors.map((t) => <TeacherCard key={t.slug} {...t} />)}
         </div>
-
-        {/* Meet the Team button */}
-        <div className="flex justify-center">
-          <GreenButton label="Meet the Team" />
-        </div>
+        <div className="flex justify-center"><GreenButton label="Meet the Team" to="/teachers" /></div>
       </div>
     </section>
   );
@@ -684,46 +425,25 @@ function CountdownSection() {
   ];
 
   return (
-    <section className="px-4 sm:px-6 lg:px-10 py-4">
-      <div className="relative w-full rounded-[16px] lg:rounded-[20px] overflow-hidden py-16 sm:py-20 lg:py-[150px] flex items-center justify-center">
+    <section className="sec">
+      <div className="wrap relative rounded-[20px] overflow-hidden py-14 sm:py-20 lg:py-24 flex items-center justify-center">
         <img src={imgFrame1000007885} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
         <img src={imgFrame1000007867} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover mix-blend-lighten opacity-85" />
 
-        <div className="relative z-10 flex flex-col items-center gap-8 lg:gap-[50px] px-4 text-center">
-          <div className="flex flex-col items-center gap-2 lg:gap-4">
-            <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[24px] sm:text-[36px] lg:text-[60px] leading-[1.1] tracking-[-1px] lg:tracking-[-2px]">
-              Join Us at
-            </p>
-            <p className="font-['Playfair_Display:Italic',sans-serif] text-[#074240] text-[24px] sm:text-[36px] lg:text-[60px] leading-[1.1] tracking-[-1px] lg:tracking-[-2px]">
-              Whispers of Stillness
-            </p>
-            <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[24px] sm:text-[36px] lg:text-[60px] leading-[1.1] tracking-[-1px] lg:tracking-[-2px]">
-              Retreat
-            </p>
-          </div>
+        <div className="relative z-10 flex flex-col items-center gap-7 lg:gap-9 px-4 text-center">
+          <h2 className="t-h2 text-[#151515]">Join Us at <br /><span className="accent">Whispers of Stillness</span> <br />Retreat</h2>
 
           {/* Timer */}
-          <div className="flex items-end gap-3 sm:gap-5 lg:gap-[40px]">
-            {units.map((unit, i) => (
-              <div key={unit.label} className="flex items-end gap-3 sm:gap-5 lg:gap-[40px]">
-                <div className="flex flex-col items-center gap-2 lg:gap-[15px]">
-                  <p className="font-['Playfair_Display:Italic',sans-serif] text-[#151515] text-[40px] sm:text-[60px] lg:text-[100px] leading-[1] tracking-[-2px] lg:tracking-[-5px]">
-                    {String(unit.value).padStart(2, "0")}
-                  </p>
-                  <p className="font-['Lato:SemiBold',sans-serif] text-[#151515] text-[10px] lg:text-[12px] tracking-[1px] uppercase">
-                    {unit.label}
-                  </p>
-                </div>
-                {i < 3 && (
-                  <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[24px] sm:text-[40px] lg:text-[60px] leading-[1] pb-6 lg:pb-8">
-                    :
-                  </p>
-                )}
-              </div>
+          <div className="grid grid-cols-4 gap-3 sm:gap-8 lg:gap-12" role="timer">
+            {units.map((unit) => (
+            <div key={unit.label} className="flex flex-col items-center gap-1">
+              <p className="accent tabular-nums !text-[#151515] leading-[1.2] text-[clamp(2.5rem,1.5rem+4.4vw,5.5rem)]">{String(unit.value).padStart(2, "0")}</p>
+              <p className="t-label text-[#151515]">{unit.label}</p>
+            </div>
             ))}
           </div>
 
-          <ArrowCircleButton label="Book Your Spot" />
+          <ArrowCircleButton label="Book Your Spot" to="/appointment" />
         </div>
       </div>
     </section>
@@ -734,16 +454,16 @@ function CountdownSection() {
 
 function TestimonialsSection() {
   return (
-    <section className="py-12 sm:py-16 lg:py-[120px] px-4 sm:px-6 lg:px-10">
-      <div className="max-w-[1280px] mx-auto flex flex-col gap-10 lg:gap-[70px]">
+    <section id="reviews" className="sec">
+      <div className="wrap flex flex-col gap-8 lg:gap-12">
         {/* Heading */}
-        <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[26px] sm:text-[38px] lg:text-[60px] text-center leading-[1.1] tracking-[-1px] lg:tracking-[-2px]">
+        <h2 className="t-h2 text-[#151515] text-center">
           Stories of{" "}
-          <span className="font-['Playfair_Display:Italic',sans-serif] text-[#074240]">Stillness & Transformation</span>
+          <span className="accent">Stillness & Transformation</span>
         </h2>
 
         {/* Masonry — 1 col mobile, 2 col tablet, 3 col desktop */}
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 lg:gap-[40px]">
+        <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 lg:gap-6">
           <ReviewCard review={REVIEWS[0]} />
           <VideoCard src={VIDEO_THUMBS[0]} />
           <ReviewCard review={REVIEWS[3]} />
@@ -756,7 +476,7 @@ function TestimonialsSection() {
         </div>
 
         <div className="flex justify-center">
-          <GreenButton label="More Reviews" />
+          <GreenButton label="More Reviews" to="/contact#reviews" />
         </div>
       </div>
     </section>
@@ -766,42 +486,21 @@ function TestimonialsSection() {
 // ─── GALLERY ──────────────────────────────────────────────────────────────────
 
 function GallerySection() {
+  const photos = [...GALLERY_ROW1, ...GALLERY_ROW2];
   return (
-    <section className="py-4 px-4 sm:px-6 lg:px-10">
-      <div className="flex flex-col gap-3 lg:gap-5">
-        {/* Row 1 — 3 columns, middle one has overlay text */}
-        <div className="grid grid-cols-3 gap-3 lg:gap-5">
-          {GALLERY_ROW1.map((img, i) => (
-            <div
-              key={i}
-              className="relative rounded-[12px] lg:rounded-[20px] overflow-hidden aspect-[3/4] sm:aspect-[4/3]"
-            >
-              <img src={img} alt={GALLERY_ALT[i]} loading="lazy" decoding="async" style={{ willChange: "transform" }} className="absolute inset-0 w-full h-full object-cover" />
-              {i === 1 && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#f8f3ed]/75 p-2 sm:p-4 text-center">
-                  <p className="font-['Marcellus:Regular',sans-serif] text-[#074240] text-[10px] sm:text-[12px] lg:text-[18px] tracking-[1px] uppercase mb-2">
-                    Photo gallery
-                  </p>
-                  <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[16px] sm:text-[22px] lg:text-[46px] leading-[1.1] tracking-[-0.5px] lg:tracking-[-2px]">
-                    Retreat Life
-                  </p>
-                  <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[16px] sm:text-[22px] lg:text-[46px] leading-[1.1] tracking-[-0.5px] lg:tracking-[-2px]">
-                    in Photos
-                  </p>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Row 2 — 4 columns */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 lg:gap-5">
-          {GALLERY_ROW2.map((img, i) => (
-            <div key={i} className="relative rounded-[12px] lg:rounded-[20px] overflow-hidden aspect-[3/4] sm:aspect-[4/3]">
-              <img src={img} alt={GALLERY_ALT[i + 3]} loading="lazy" decoding="async" style={{ willChange: "transform" }} className="absolute inset-0 w-full h-full object-cover" />
-            </div>
-          ))}
-        </div>
+    <section className="sec">
+      <div className="wrap grid grid-cols-2 sm:grid-cols-12 gap-3 lg:gap-5">
+        {photos.map((img, i) => (
+          <div key={i} className={`relative rounded-[20px] overflow-hidden aspect-square sm:aspect-[4/3] ${i === 1 ? "order-first col-span-2 !aspect-[2/1] sm:!aspect-[4/3] sm:order-none" : ""} ${i < 3 ? "sm:col-span-4" : "sm:col-span-3"}`}>
+            <img src={img} alt={i === 1 ? "" : GALLERY_ALT[i]} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+            {i === 1 && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#f8f3ed]/80 p-3 text-center">
+                <p className="t-eyebrow text-[#074240]">Photo gallery</p>
+                <h2 className="t-h2-sm text-[#151515]">Retreat Life in Photos</h2>
+              </div>
+            )}
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -813,66 +512,46 @@ function WellnessSection() {
   const [expanded, setExpanded] = useState<string>("tension");
 
   return (
-    <section className="py-12 sm:py-16 lg:py-[120px] px-4 sm:px-6 lg:px-10">
-      <div className="max-w-[1280px] mx-auto flex flex-col gap-8 lg:gap-[60px]">
+    <section className="sec">
+      <div className="wrap flex flex-col gap-7 lg:gap-9">
         {/* Header row */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="flex flex-col gap-4 lg:gap-[30px]">
+          <div className="flex flex-col gap-4 lg:gap-5">
             <SectionBadge text="How We Support Your Healing" />
-            <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[24px] sm:text-[36px] lg:text-[60px] leading-[1.1] tracking-[-0.5px] lg:tracking-[-2px]">
+            <h2 className="t-h2 text-[#151515]">
               Supporting Your Journey
               <br />
-              <span className="font-['Playfair_Display:Italic',sans-serif] text-[#074240]">Back to Balance.</span>
+              <span className="accent">Back to Balance.</span>
             </h2>
           </div>
-          <img src={imgVector1} alt="" loading="lazy" decoding="async" className="w-[60px] h-[60px] lg:w-[120px] lg:h-[120px] shrink-0 self-start sm:self-center" />
+          <img src={imgVector1} alt="" loading="lazy" decoding="async" className="w-[60px] h-[60px] lg:w-[120px] lg:h-[120px] shrink-0 hidden sm:block" />
         </div>
 
         {/* Content */}
-        <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-[120px]">
+        <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-20">
           {/* Accordion */}
-          <div className="flex flex-col gap-3 lg:gap-[15px] w-full lg:w-[600px] lg:shrink-0">
-            {CONDITIONS.map((c) => (
-              <div key={c.id}>
-                {c.id === expanded ? (
-                  <div className="bg-[#c3dbc5] rounded-[10px] px-5 lg:px-[30px] py-5 lg:py-[35px]">
-                    <div
-                      className="flex items-center justify-between cursor-pointer"
-                      onClick={() => setExpanded("")}
-                    >
-                      <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[16px] sm:text-[20px] lg:text-[32px] tracking-[-0.5px] lg:tracking-[-1px] leading-[1.3]">
-                        {c.label}
-                      </p>
-                      <svg width="14" height="8" viewBox="0 0 18.24 10.62" fill="none" className="shrink-0 rotate-180">
-                        <path d={svgPaths.p22282f80} stroke="#151515" strokeLinecap="square" strokeLinejoin="round" strokeWidth="3" />
-                      </svg>
-                    </div>
-                    {c.desc && (
-                      <p className="font-['Lato:Regular',sans-serif] text-[#151515] text-[13px] lg:text-[18px] leading-[1.7] mt-4">
-                        {c.desc}
-                      </p>
-                    )}
-                  </div>
-                ) : (
-                  <div
-                    className="bg-white rounded-[10px] px-5 lg:px-[30px] py-4 lg:py-[35px] flex items-center justify-between cursor-pointer hover:bg-[#f0f7f0] transition-colors"
-                    onClick={() => setExpanded(c.id)}
-                  >
-                    <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[16px] sm:text-[20px] lg:text-[32px] tracking-[-0.5px] lg:tracking-[-1px] leading-[1.3]">
-                      {c.label}
-                    </p>
-                    <svg width="14" height="8" viewBox="0 0 18.24 10.62" fill="none" className="shrink-0">
-                      <path d={svgPaths.p22282f80} stroke="#074240" strokeLinecap="square" strokeLinejoin="round" strokeWidth="3" />
-                    </svg>
-                  </div>
-                )}
-              </div>
-            ))}
+          <div className="flex flex-col gap-3.5 w-full lg:w-[52%] lg:shrink-0">
+            {CONDITIONS.map((c) => {
+              const isOpen = c.id === expanded;
+              return (
+                <div key={c.id} className={`rounded-[20px] px-5 lg:px-7 py-3 transition-colors duration-300 ${isOpen ? "bg-[#c3dbc5]" : "bg-white"}`}>
+                  {c.desc ? (
+                    <button type="button" aria-expanded={isOpen} onClick={() => setExpanded(isOpen ? "" : c.id)} className="acc-btn">
+                      <span className="t-h4 text-[#151515]">{c.label}</span>
+                      <ChevronDown size={20} aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <p className="t-h4 text-[#151515] flex min-h-[48px] items-center">{c.label}</p>
+                  )}
+                  {isOpen && c.desc && <p className="t-body text-[#151515] pb-3">{c.desc}</p>}
+                </div>
+              );
+            })}
           </div>
 
           {/* Image */}
           <div className="w-full lg:flex-1">
-            <div className="w-full h-[300px] sm:h-[420px] lg:h-[709px] overflow-hidden rounded-t-[16px] lg:rounded-t-[20px] rounded-b-[120px] sm:rounded-b-[200px] lg:rounded-b-[300px]">
+            <div className="w-full h-[300px] sm:h-[420px] lg:h-[520px] overflow-hidden rounded-t-[16px] lg:rounded-t-[20px] rounded-b-[120px] sm:rounded-b-[200px] lg:rounded-b-[300px]">
               <img src={imgHome3} alt="Wellness" loading="lazy" decoding="async" className="w-full h-full object-cover object-center" />
             </div>
           </div>
@@ -915,26 +594,26 @@ function BookingSection() {
   };
 
   return (
-    <section className="py-12 sm:py-16 lg:py-[120px] px-4 sm:px-6 lg:px-10">
-      <div className="max-w-[1280px] mx-auto flex flex-col lg:flex-row items-stretch gap-8 lg:gap-[120px]">
+    <section className="sec">
+      <div className="wrap flex flex-col lg:flex-row items-stretch gap-8 lg:gap-20">
         {/* Image — hidden on mobile, shown on tablet+ */}
-        <div className="hidden md:block w-full lg:w-[560px] lg:shrink-0">
-          <div className="w-full h-[360px] lg:h-[709px] overflow-hidden rounded-b-[16px] lg:rounded-b-[20px] rounded-t-[120px] sm:rounded-t-[200px] lg:rounded-t-[300px]">
+        <div className="hidden md:block w-full lg:w-[44%] lg:shrink-0">
+          <div className="w-full h-[360px] lg:h-[600px] overflow-hidden rounded-b-[16px] lg:rounded-b-[20px] rounded-t-[120px] sm:rounded-t-[200px] lg:rounded-t-[300px]">
             <img src={imgHome4} alt="Booking" loading="lazy" decoding="async" className="w-full h-full object-cover object-center scale-x-[-1]" />
           </div>
         </div>
 
         {/* Form */}
-        <div className="flex-1 flex flex-col justify-center gap-8 lg:gap-[60px]">
-          <div className="flex flex-col gap-4 lg:gap-[30px]">
+        <div className="flex-1 flex flex-col justify-center gap-7 lg:gap-9">
+          <div className="flex flex-col gap-4 lg:gap-5">
             <SectionBadge text="Book your spot" />
-            <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[26px] sm:text-[38px] lg:text-[60px] leading-[1.1] tracking-[-0.5px] lg:tracking-[-2px]">
+            <h2 className="t-h2 text-[#151515]">
               Reserve Your Place{" "}
-              <span className="font-['Playfair_Display:Italic',sans-serif] text-[#074240]">on the Retreat</span>
+              <span className="accent">on the Retreat</span>
             </h2>
           </div>
 
-          <form className="flex flex-col gap-3 lg:gap-[15px]" onSubmit={onSubmit} noValidate>
+          <form className="flex flex-col gap-3.5" onSubmit={onSubmit} noValidate>
             <input
               type="text"
               name="name"
@@ -942,16 +621,16 @@ function BookingSection() {
               required
               aria-label="Your name"
               placeholder="Your Name"
-              className="w-full bg-white rounded-[30px] px-5 lg:px-[25px] py-3 lg:py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none focus:ring-2 focus:ring-[#c3dbc5]"
+              className="field"
             />
-            <div className="flex flex-col sm:flex-row gap-3 lg:gap-[15px]">
+            <div className="flex flex-col sm:flex-row gap-3.5">
               <input
                 type="tel"
                 name="phone"
                 autoComplete="tel"
                 aria-label="Your phone"
                 placeholder="Your Phone"
-                className="flex-1 min-w-0 bg-white rounded-[30px] px-5 lg:px-[25px] py-3 lg:py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none focus:ring-2 focus:ring-[#c3dbc5]"
+                className="field"
               />
               <input
                 type="email"
@@ -960,29 +639,17 @@ function BookingSection() {
                 required
                 aria-label="Your email"
                 placeholder="Your Email"
-                className="flex-1 min-w-0 bg-white rounded-[30px] px-5 lg:px-[25px] py-3 lg:py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none focus:ring-2 focus:ring-[#c3dbc5]"
+                className="field"
               />
             </div>
-            <SelectMenu
-              value={retreat}
-              onChange={setRetreat}
-              placeholder="Choose a Retreat"
-              triggerClassName="bg-white rounded-[30px] px-5 lg:px-[25px] py-3 lg:py-4 font-['Lato:Regular',sans-serif] text-[14px] lg:text-[16px]"
-              options={retreatOptions}
-            />
-            <input
-              type="date"
-              name="date"
-              aria-label="Preferred date"
-              placeholder="Select Date"
-              className="w-full bg-white rounded-[30px] px-5 lg:px-[25px] py-3 lg:py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none focus:ring-2 focus:ring-[#c3dbc5]"
-            />
+            <SelectMenu value={retreat} onChange={setRetreat} placeholder="Choose a Retreat" options={retreatOptions} />
+            <DatePicker name="date" placeholder="Preferred date" ariaLabel="Preferred date" />
             <Honeypot />
             <FormError message={sendError} />
             <button
               type="submit"
               disabled={sending}
-              className="w-full bg-[#c3dbc5] rounded-[30px] py-3 lg:py-[18px] font-['Lato:Medium',sans-serif] text-[#151515] text-[14px] lg:text-[16px] text-center cursor-pointer hover:bg-[#a8d0ac] transition-colors mt-1 disabled:opacity-60"
+              className="btn btn-sage w-full"
             >
               {sending ? "Sending…" : "Book Your Spot"}
             </button>
@@ -998,7 +665,7 @@ function BookingSection() {
 
 export default function YogaLandingPage() {
   return (
-    <main>
+    <div>
       <HeroSection />
       <WelcomeSection />
       <NextRetreatSection />
@@ -1012,6 +679,6 @@ export default function YogaLandingPage() {
       <GallerySection />
       <WellnessSection />
       <BookingSection />
-    </main>
+    </div>
   );
 }

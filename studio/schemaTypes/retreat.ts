@@ -26,7 +26,8 @@ export default defineType({
     defineField({ name: "endDate", title: "End date", type: "date", group: "basics" }),
     defineField({ name: "time", title: "Daily time", type: "string", group: "basics", description: "e.g. 7:00 am – 6:00 pm" }),
     defineField({ name: "location", title: "Location", type: "string", group: "basics", description: "e.g. Rishikesh, India", validation: (r) => r.required() }),
-    defineField({ name: "price", title: "Price", type: "string", group: "basics", description: "e.g. USD 650 — or “On request”" }),
+    defineField({ name: "price", title: "Price", type: "string", group: "basics", description: "e.g. USD 650 — or “On request”. Shown on the retreat page and on the Prices page." }),
+    defineField({ name: "prices", title: "Price list (optional)", type: "array", group: "basics", description: "Use this when there is more than one price, e.g. “Single room — USD 650” and “Shared room — USD 480”. It is shown instead of the single price above.", of: [defineArrayMember({ type: "priceRow" })] }),
     { ...imageField("heroImage", "Main photo", "Portrait or landscape, at least 1200 px wide."), group: "basics" },
     defineField({ name: "featured", title: "Show on homepage / About", type: "boolean", group: "basics", initialValue: true }),
 

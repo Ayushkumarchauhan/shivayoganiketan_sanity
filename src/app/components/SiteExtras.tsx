@@ -1,5 +1,5 @@
-import { useState, useEffect, useMemo, useSyncExternalStore } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { useState, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { Link, useLocation } from "react-router";
 import { Check, AlertCircle, ChevronDown, ArrowRight, MessageCircle } from "lucide-react";
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -40,7 +40,7 @@ export const SITE = {
   // Approximate map coordinates for Tapovan, Rishikesh — refine with your exact pin.
   geo: { lat: 30.1290, lng: 78.3234 },
   // Opening hours in schema.org format.
-  openingHours: ["Mo-Su 06:00-20:00"],
+  openingHours: ["Mo-Sa 08:00-18:00"],
   // Social profiles. Generic homepages ("https://facebook.com") are treated as placeholders and
   // are NOT emitted into structured data. Replace with your real profile URLs.
   social: {
@@ -110,7 +110,7 @@ export function Honeypot() {
 export function FormError({ message }: { message?: string | null }) {
   if (!message) return null;
   return (
-    <p role="alert" className="flex items-center gap-1.5 font-['Lato:Regular',sans-serif] text-[13px] lg:text-[14px]" style={{ color: ERROR_COLOR }}>
+    <p role="alert" className="t-small flex items-center gap-1.5" style={{ color: ERROR_COLOR }}>
       <AlertCircle size={14} /> {message}
     </p>
   );
@@ -151,13 +151,7 @@ export function PrimaryButton({
   children, onClick, type = "button", variant = "primary",
   loading = false, disabled = false, fullWidth = false, to, href, className = "",
 }: PrimaryButtonProps) {
-  const base =
-    "inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 font-['Lato:Medium',sans-serif] text-[14px] lg:text-[16px] transition-all disabled:cursor-not-allowed";
-  const look =
-    variant === "primary"
-      ? "bg-[#074240] text-white hover:bg-[#0a5552] disabled:opacity-60"
-      : "bg-[#c3dbc5] text-[#151515] hover:bg-[#a8d0ac] disabled:opacity-60";
-  const cls = `${base} ${look} ${fullWidth ? "w-full" : ""} ${className}`;
+  const cls = `btn ${variant === "primary" ? "btn-teal" : "btn-sage"} ${fullWidth ? "w-full" : ""} ${className}`;
 
   const inner = loading ? (
     <>
@@ -208,17 +202,10 @@ export function TextField({
   required, error, success, textarea,
 }: TextFieldProps) {
   const fieldId = id ?? label.toLowerCase().replace(/\s+/g, "-");
-  const shared =
-    "w-full bg-white rounded-[20px] px-5 lg:px-6 py-3 lg:py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none transition-all border";
-  const state = error
-    ? "border-[#b23b2e] focus:ring-2 focus:ring-[#b23b2e]/30"
-    : success
-    ? "border-[#074240] focus:ring-2 focus:ring-[#c3dbc5]"
-    : "border-[#e8e0d8] focus:border-[#c3dbc5] focus:ring-2 focus:ring-[#c3dbc5]";
 
   return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={fieldId} className="font-['Lato:SemiBold',sans-serif] text-[#074240] text-[11px] lg:text-[12px] tracking-[1px] uppercase">
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={fieldId} className="field-label">
         {label}{required && <span aria-hidden="true"> *</span>}
       </label>
       {textarea ? (
@@ -226,23 +213,23 @@ export function TextField({
           id={fieldId} value={value} onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder} rows={6} required={required}
           aria-invalid={!!error} aria-describedby={error ? `${fieldId}-err` : undefined}
-          className={`${shared} ${state} resize-none rounded-[20px]`}
+          className="field"
         />
       ) : (
         <input
           id={fieldId} type={type} value={value} onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder} required={required}
           aria-invalid={!!error} aria-describedby={error ? `${fieldId}-err` : undefined}
-          className={`${shared} ${state} h-[50px] lg:h-[55px] rounded-[30px]`}
+          className="field"
         />
       )}
       {error && (
-        <p id={`${fieldId}-err`} className="flex items-center gap-1.5 font-['Lato:Regular',sans-serif] text-[13px]" style={{ color: ERROR_COLOR }}>
+        <p id={`${fieldId}-err`} className="t-note flex items-center gap-1.5" style={{ color: ERROR_COLOR }}>
           <AlertCircle size={14} /> {error}
         </p>
       )}
       {success && !error && (
-        <p className="flex items-center gap-1.5 font-['Lato:Regular',sans-serif] text-[13px]" style={{ color: SUCCESS_COLOR }}>
+        <p className="t-note flex items-center gap-1.5" style={{ color: SUCCESS_COLOR }}>
           <Check size={14} /> Looks good.
         </p>
       )}
@@ -251,7 +238,7 @@ export function TextField({
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// 3 · BREADCRUMBS — auto-generated from the URL, DS typography
+// 3 · PAGE NAMES — used for the page trail that Google reads (not shown on the page)
 // ═══════════════════════════════════════════════════════════════════════════════
 const CRUMB_LABELS: Record<string, string> = {
   about: "About Us", teachers: "Our Teachers", programs: "Programs",
@@ -262,37 +249,6 @@ const CRUMB_LABELS: Record<string, string> = {
 
 function deslugify(seg: string) {
   return seg.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-}
-
-export function Breadcrumbs() {
-  const { pathname } = useLocation();
-  const override = useSyncExternalStore(metaStore.subscribe, metaStore.get, metaStore.get);
-  const segments = pathname.split("/").filter(Boolean);
-  if (segments.length === 0) return null; // no breadcrumb on the homepage
-
-  const crumbs = segments.map((seg, i) => {
-    const to = "/" + segments.slice(0, i + 1).join("/");
-    const isLast = i === segments.length - 1;
-    // Detail pages register their real title via usePageMeta — prefer it over the slug.
-    const label = isLast && override && !override.noindex ? override.title.split(" — ")[0].split(" | ")[0] : CRUMB_LABELS[seg] ?? deslugify(seg);
-    return { to, label, last: i === segments.length - 1 };
-  });
-
-  return (
-    <nav aria-label="Breadcrumb" className="px-4 sm:px-6 lg:px-10 pt-5 lg:pt-6">
-      <ol className="max-w-[1280px] mx-auto flex flex-wrap items-center gap-2 font-['Lato:Regular',sans-serif] text-[13px] lg:text-[14px] text-[#434a4a]">
-        <li><Link to="/" className="hover:text-[#074240] transition-colors">Home</Link></li>
-        {crumbs.map((c) => (
-          <li key={c.to} className="flex items-center gap-2">
-            <span className="text-[#8b8a82]">/</span>
-            {c.last
-              ? <span className="text-[#151515]" aria-current="page">{c.label}</span>
-              : <Link to={c.to} className="hover:text-[#074240] transition-colors">{c.label}</Link>}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -309,28 +265,28 @@ export function FaqSection({ title = "Frequently Asked Questions", items }: { ti
     mainEntity: items.map((it) => ({ "@type": "Question", name: it.q, acceptedAnswer: { "@type": "Answer", text: it.a } })),
   } : null);
   return (
-    <section className="py-14 sm:py-20 lg:py-[100px] px-4 sm:px-6 lg:px-10">
-      <div className="max-w-[880px] mx-auto flex flex-col gap-8 lg:gap-12">
-        <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[28px] sm:text-[40px] lg:text-[52px] tracking-[-1px] lg:tracking-[-2px] leading-[1.1] text-center">
+    <section className="sec">
+      <div className="max-w-[880px] mx-auto stack-lg">
+        <h2 className="t-h2 text-[#151515] text-center">
           {title}
         </h2>
         <div className="flex flex-col gap-3">
           {items.map((item, i) => {
             const isOpen = open === i;
             return (
-              <div key={i} className="bg-white rounded-[16px] border border-[#e8e0d8] overflow-hidden">
+              <div key={i} className="bg-white rounded-[20px] border border-[#e8e0d8] overflow-hidden">
                 <button
                   onClick={() => setOpen(isOpen ? -1 : i)}
                   aria-expanded={isOpen}
-                  className="flex items-center justify-between w-full text-left gap-4 px-5 lg:px-7 py-4 lg:py-5"
+                  className="acc-btn px-5 lg:px-7 py-4"
                 >
-                  <span className={`font-['Marcellus:Regular',sans-serif] text-[17px] lg:text-[22px] tracking-[-0.5px] ${isOpen ? "text-[#074240]" : "text-[#151515]"}`}>
+                  <span className={`t-h4 ${isOpen ? "text-[#074240]" : "text-[#151515]"}`}>
                     {item.q}
                   </span>
-                  <ChevronDown size={20} className={`shrink-0 text-[#074240] transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
+                  <ChevronDown size={20} aria-hidden="true" />
                 </button>
                 {isOpen && (
-                  <p className="px-5 lg:px-7 pb-5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[17px] leading-[1.8]">
+                  <p className="t-body px-5 lg:px-7 pb-5 text-[#434a4a]">
                     {item.a}
                   </p>
                 )}
@@ -346,49 +302,26 @@ export function FaqSection({ title = "Frequently Asked Questions", items }: { ti
 // ═══════════════════════════════════════════════════════════════════════════════
 // 5 · STICKY MOBILE CTA — bottom bar, mobile breakpoint only
 // ═══════════════════════════════════════════════════════════════════════════════
-/** "Book" button for the short enquiry boxes: whatever the visitor typed (name, phone,
- *  email) is carried into the application form instead of being lost. It travels in
- *  memory, never in the web address. */
-export function BookingLink({ to, className, children }: { to: string; className?: string; children: React.ReactNode }) {
-  const navigate = useNavigate();
-  return (
-    <Link
-      to={to}
-      className={className}
-      onClick={(e) => {
-        const box = e.currentTarget.parentElement;
-        const val = (type: string) => box?.querySelector<HTMLInputElement>(`input[type="${type}"]`)?.value.trim() ?? "";
-        const typed = { name: val("text"), mobile: val("tel"), email: val("email") };
-        if (!typed.name && !typed.mobile && !typed.email) return;
-        e.preventDefault();
-        navigate(to, { state: { typed } });
-      }}
-    >
-      {children}
-    </Link>
-  );
-}
-
 export function StickyMobileCTA() {
   const { pathname } = useLocation();
   // Hide on the booking page itself (already the destination).
   if (pathname.startsWith("/appointment")) return null;
   return (
-    <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-[#e8e0d8] px-3 sm:px-4 py-3 flex items-center gap-2 sm:gap-3 shadow-[0_-6px_20px_rgba(7,66,64,0.08)]">
-      <a href={`tel:${SITE.phone}`} className="shrink-0 rounded-full border border-[#151515] px-3 min-[375px]:px-5 py-3 font-['Lato:Medium',sans-serif] text-[#151515] text-[14px]">
+    <nav aria-label="Quick contact" className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-[#e8e0d8] px-3 sm:px-4 py-3 flex items-center gap-2 sm:gap-3 shadow-[0_-6px_20px_rgba(7,66,64,0.08)]">
+      <a href={`tel:${SITE.phone}`} className="btn btn-outline shrink-0 !px-3 min-[375px]:!px-5">
         Call
       </a>
       <a
         href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi! I'd like to know more about your yoga courses.")}`}
         target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"
-        className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-[#151515] px-4 py-3 font-['Lato:Medium',sans-serif] text-[#151515] text-[14px]"
+        className="btn btn-outline shrink-0 !px-4"
       >
-        <MessageCircle size={16} /> <span className="hidden min-[375px]:inline">WhatsApp</span>
+        <MessageCircle size={18} aria-hidden="true" /> <span className="hidden min-[375px]:inline">WhatsApp</span>
       </a>
-      <Link to="/appointment" className="flex-1 min-w-0 whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full bg-[#074240] px-3 py-3 font-['Lato:Medium',sans-serif] text-white text-[14px]">
-        Book Your Place <ArrowRight size={16} />
+      <Link to="/appointment" className="btn btn-teal flex-1 min-w-0 whitespace-nowrap !px-3">
+        Book Your Place <ArrowRight size={18} aria-hidden="true" className="max-[374px]:hidden" />
       </Link>
-    </div>
+    </nav>
   );
 }
 
@@ -415,20 +348,20 @@ export function CookieBanner() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-50 lg:bottom-4 lg:inset-x-auto lg:right-4 lg:max-w-[440px]">
-      <div className="m-3 lg:m-0 bg-white rounded-[16px] border border-[#e8e0d8] shadow-[0_12px_40px_rgba(7,66,64,0.16)] p-5 lg:p-6 flex flex-col gap-4">
-        <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[18px] lg:text-[20px] tracking-[-0.5px]">
+    <div role="region" aria-label="Cookie notice" className="fixed bottom-0 inset-x-0 z-50 lg:bottom-4 lg:inset-x-auto lg:right-4 lg:max-w-[440px]">
+      <div className="m-3 lg:m-0 bg-white rounded-[20px] border border-[#e8e0d8] shadow-[0_12px_40px_rgba(7,66,64,0.16)] p-5 lg:p-6 flex flex-col gap-4">
+        <p className="t-h4 text-[#151515]">
           We value your privacy
         </p>
-        <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[13px] lg:text-[14px] leading-[1.7]">
+        <p className="t-small text-[#434a4a]">
           We use cookies to improve your experience and understand site traffic. See our{" "}
           <Link to="/privacy" className="text-[#074240] underline">Privacy Policy</Link>.
         </p>
         <div className="flex items-center gap-3">
-          <button onClick={() => decide("declined")} className="flex-1 rounded-full border border-[#151515] py-3 font-['Lato:Medium',sans-serif] text-[#151515] text-[14px] hover:bg-[#f8f3ed] transition-colors">
+          <button onClick={() => decide("declined")} className="btn btn-outline flex-1">
             Decline
           </button>
-          <button onClick={() => decide("accepted")} className="flex-1 rounded-full bg-[#074240] py-3 font-['Lato:Medium',sans-serif] text-white text-[14px] hover:bg-[#0a5552] transition-colors">
+          <button onClick={() => decide("accepted")} className="btn btn-teal flex-1">
             Accept
           </button>
         </div>
@@ -554,7 +487,7 @@ function upsertLink(rel: string, href: string) {
 }
 
 // Favicon — the seated figure from the Shiva Yoga Niketan logo. Files are in /public.
-const FAVICON = "/favicon-48.png";
+const FAVICON = "/favicon-48.png?v=3";
 
 // ─── Page-level overrides ──────────────────────────────────────────────────────
 // Detail pages call usePageMeta() with their REAL title/description (instead of the
@@ -621,7 +554,7 @@ export function RouteHead() {
   useEffect(() => {
     document.documentElement.lang = "en";
     upsertLink("icon", FAVICON);
-    upsertLink("apple-touch-icon", "/apple-touch-icon.png");
+    upsertLink("apple-touch-icon", "/apple-touch-icon.png?v=3");
     upsertMeta('meta[name="theme-color"]', { name: "theme-color", content: "#074240" });
     upsertMeta('meta[name="viewport"]', { name: "viewport", content: "width=device-width, initial-scale=1" });
     upsertMeta('meta[property="og:locale"]', { property: "og:locale", content: "en_IN" });
@@ -729,5 +662,9 @@ export function RouteHead() {
     : null;
   useJsonLd("syn-breadcrumb-schema", crumbSchema);
 
-  return null;
+  // Screen readers hear the name of the new page after every click (a normal website does this by itself).
+  const first = useRef(pathname);
+  const [moved, setMoved] = useState(false);
+  useEffect(() => { if (pathname !== first.current) setMoved(true); }, [pathname]);
+  return <p className="sr-only" aria-live="polite">{moved ? meta.title : ""}</p>;
 }

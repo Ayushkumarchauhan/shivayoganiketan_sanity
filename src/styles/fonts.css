@@ -9,7 +9,14 @@
    `display=swap` keeps text visible immediately using a
    fallback while the webfont loads (no invisible-text delay).
 ------------------------------------------------------- */
-/* The fonts are loaded from index.html, so they no longer hold up the first paint. */
+/* The fonts are served from our own website (public/fonts): faster than Google Fonts and
+   no visitor data goes to Google. Open Font License. */
+@font-face { font-family: 'Marcellus'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/marcellus-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Lato'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/lato-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Lato'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/lato-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/playfair-display-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 500; font-display: swap; src: url('/fonts/playfair-display-latin-500-italic.woff2') format('woff2'); }
+
 
 /* -------------------------------------------------------
    Map Figma-exported font-family names → real Google Fonts

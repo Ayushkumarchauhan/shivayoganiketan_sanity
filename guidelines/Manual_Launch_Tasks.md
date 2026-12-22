@@ -15,10 +15,10 @@ Most settings live in **one object**: `SITE` at the top of `src/app/components/S
 
 ## 🔴 Open after 22 December 2026 (only the owner can decide these)
 
-- [ ] **Six sample retreats abroad** (Tuscany, Bali, Costa Rica ×2, Lapland, Sedona): visitors can book them. Unpublish them in Sanity, or put in real dates.
+- [ ] **Six retreats abroad** (Tuscany, Bali, Costa Rica ×2, Lapland, Sedona): dates set to 2027 on 22 Dec 2026. Confirm they really take place; the two in Costa Rica start on 5 January 2027.
 - [ ] **"Whispers of Stillness, Amalfi Coast"** on the homepage and its countdown: also sample content. Replace it with a real retreat (`YogaLandingPage.tsx`).
 - [ ] **Reviews** on Home, About and Contact name people and sample retreats. Keep only reviews from real students.
-- [ ] **Six sample teachers** and the **medical blog posts** (wound care, toothbrushes, COVID text): replace or unpublish.
+- [ ] In the `studio` folder: `npx sanity exec seed/update-content.mjs --with-user-token` (deletes the six sample teachers in Sanity and adds the retreat price lists).
 - [ ] **Homepage numbers** (450+, 12, 98%) and the **package prices** on Prices: confirm they are true.
 - [ ] **"Service times"** on Contact (Saturdays 4 pm, Sundays 9 & 11 am) look like template text: confirm or correct.
 - [ ] **Founder's photo:** Yogi Bhupesh shows initials until you say which photo is his (`imgFounder` in `TeachersPage.tsx`).
@@ -30,6 +30,19 @@ Most settings live in **one object**: `SITE` at the top of `src/app/components/S
 - [ ] **Check the inbox** for the test message "WEBSITE TEST - please ignore" (sent 22 Dec 2026).
 
 ---
+
+### Added with v1.3.0
+- [ ] Put the original articles into Sanity, in a terminal in the `studio` folder: `npx sanity login`, then `npx sanity exec seed/update-blog.mjs --with-user-token`.
+- [ ] Update the Sanity dashboard so the "Price list" field appears: `npm run deploy` in the `studio` folder.
+- [ ] Yogi Bhupesh to read the nine articles that carry his name.
+- [ ] Retreat prices: both Rishikesh retreats still say "On request".
+- [ ] Reviews on Home, About and Contact, and the numbers 450+ / 12 / 98%, came with the template. Replace them with real ones or remove them.
+- [x] Six sample teachers: not real, removed from the website (22 Dec 2026).
+- [ ] Confirm the Rishikesh retreat prices (7 days USD 400 / 500, 15 days USD 650 / 850; taken from similar schools) and the opening hours (Mon–Sat 8:00–18:00).
+- [ ] **E-mail:** the domain has no mail (MX) record, so info@ and support@shivayoganiketan.com probably receive nothing. Set up a mailbox or forwarding.
+- [ ] **Cloudflare move:** settings are in `wrangler.jsonc`. Build command `npm run build`, deploy command `npx wrangler deploy`. Domain is registered at GoDaddy, DNS is at Netlify.
+- [ ] Photos: keep proof of the licence for each stock photo.
+- [ ] Links of the real Facebook, Instagram, X and YouTube pages (`SITE.social` in `SiteExtras.tsx`).
 
 ## 🟣 Sanity CMS setup (in progress)
 
@@ -56,7 +69,7 @@ Editing guide: `Editing_Content_in_Sanity.md`.
   - [ ] Fix **teacher credentials** marked "to be confirmed"; review the 6 template teachers (untick "Show on the Teachers page", or delete them and remove them from programs).
   - [ ] Upload real **photos** (with alt text and hotspot) for every item. This replaces most of the placeholder work in `Replacing_Images.md`.
 - [ ] **S6. (Optional) Auto-rebuild on publish:** if your host pre-renders the site or you want the sitemap refreshed instantly, add a Sanity **webhook** (API → Webhooks) pointing at your host's "build hook" URL (Netlify/Vercel give you one).
-- [ ] **S7. Prices page pricing cards** link to retreat pages that don't exist (`/retreats/3-day-reset` etc.). Decide what they should link to (a real retreat, or `/appointment`).
+- [x] **S7. Prices page** now follows Programs and Retreats in Sanity (22 December 2026).
 
 ---
 
@@ -159,11 +172,7 @@ and link-preview bots that don't run JavaScript (WhatsApp, LinkedIn, Facebook) s
     <meta property="og:description" content="200-hour Hatha, Vinyasa and Kundalini yoga teacher training and retreats in Rishikesh, India." />
     <meta property="og:image" content="https://www.shivayoganiketan.com/og-cover.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Load fonts here (non-blocking) and remove the @import from src/styles/fonts.css -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Lato:wght@400;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Lato:wght@400;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" />
   </head>
   <body>
     <div id="root"></div>

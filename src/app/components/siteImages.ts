@@ -56,12 +56,12 @@ export const TEACHER_IMAGES: Record<string, string> = {
 };
 
 export const POST_IMAGES: Record<string, string> = {
-  "three-years-post-injury-2": movement,
-  "life-devoted-helping-others-2": ancient,
-  "three-years-post-injury-3": silence,
-  "life-devoted-helping-others-3": gratitude,
-  "wound-care-rehab-recovery-3": environment,
-  "wound-care-rehab-recovery-1": care,
-  "life-devoted-helping-others-1": community,
-  "three-years-post-injury-1": recovery,
+  "moving-with-the-breath-vinyasa": movement,
+  "hand-mudras-meditation-where-to-begin": ancient,
+  "silence-in-a-yoga-retreat": silence,
+  "five-minute-gratitude-practice": gratitude,
+  "practising-yoga-outdoors": environment,
+  "gentle-yoga-for-older-beginners": care,
+  "gurukul-way-learning-yoga-together": community,
+  "returning-to-yoga-after-a-break": recovery,
 };

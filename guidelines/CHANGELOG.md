@@ -13,6 +13,8 @@ were touched, and any follow-up notes.
 - **Programs, Retreats, Teachers and Blog are edited in Sanity.** All other content, dates and fees are edited in code, so they can be
   changed easily in VS Code after export. Look for the relevant `const` arrays at the top of each
   page component.
+- **Sizes and spacing** come from the classes in `Design_Rules.md`; never type them on a page.
+- **Prices** are never typed in code: Programs and Retreats in Sanity feed the Prices page.
 - **Images** are `.webp` files in `src/assets/site/` — see `Replacing_Images.md`. People without a real photo
   show their initials.
 - **Design tokens are fixed** — no new brand colors or fonts. Palette: cream `#f8f3ed`,
@@ -24,6 +26,40 @@ were touched, and any follow-up notes.
 - Shared design-system components live in `src/app/components/ZenShared.tsx`
   (`Navbar`, `Footer`, `SectionBadge`, `StarRating`, `SelectMenu`, buttons, etc.) and
   `src/app/components/SiteExtras.tsx` (SEO/UX chrome — see below).
+
+---
+
+## [2026-12-22] Design audit, accessibility, prices from Sanity, original blog — v1.3.0
+
+**Request:** audit text sizes, spacing, alignment, forms, tags, animations, SEO, PageSpeed and accessibility on all devices; hide the page
+scroll bar; own date picker and dropdown scroller; full-screen phone menu; no breadcrumbs; larger logo; copyright-free blog by Yogi Bhupesh;
+Prices page that follows Sanity.
+
+- **One set of rules** in `src/styles/theme.css`, explained in the new `Design_Rules.md`. About 45 text sizes and 20 line heights became one scale.
+- **New `Kit.tsx`**: shared page header, photo card, teacher card, article card, moving card row, previous/next, booking box, date and time picker.
+- **Buttons that did nothing** on the homepage now lead somewhere (Explore Retreats, Book Your Spot, View Retreats, Read Our Story, Meet the Team, More Reviews
+  and the three under the numbers). Social icons without a link were removed from the teacher cards. The arrows on the Prices page that moved nothing are gone.
+- **Phones:** home, about and program cards could not be opened by tapping; now the whole card is a link. The moving row can be swiped. Program cards are no longer squashed.
+  The menu fills the screen, closes on Back, Esc and page change, and long lists are not cut off.
+- **Homepage teachers** showed the wrong initials (AC, MS, LM); they now show the right person and open that person's page.
+- **Prices page** rebuilt. The six invented packages were removed. It reads fees, dates, notes and inclusions from Programs, and price or price list from Retreats.
+  Retreats whose dates have passed are left out. New optional field "Price list" in Sanity (`studio/schemaTypes/retreat.ts`).
+- **Blog:** the nine posts contained text about COVID, vaccines and toothbrushes that came with the template. Nine original articles were written (`src/app/cms/articles.json`), author Yogi Bhupesh,
+  with new addresses; the old ones redirect. The three invented comments were removed. `studio/seed/update-blog.mjs` puts the articles into Sanity; until it is run,
+  the website shows the originals instead of the copied text. Two template paragraphs on the About page were rewritten.
+- **Teacher pages:** lines still marked "to be confirmed" are hidden until filled in; the same phone number is no longer shown twice.
+- **Logo:** mark on the left, words on the right, redrawn as a sharp vector (`logo-wide.svg`, `logo-mark.svg`). The mark replaces the flower on the homepage.
+  Colours changed (twice, the second time with a darker centre) from red and maroon to saffron → darkest saffron, in the logo, all favicon files and the share picture (`og-cover.jpg`). The icon links end in `?v=3` so browsers fetch the new one.
+- **Sample teachers removed:** Angela Carbone, Meghan Conner, Sofia Renner, Lena Hart, Maya Tran, Priya Sharma do not exist. Their pages, links and sitemap lines are gone, old addresses go to `/teachers`.
+  A course with no teachers chosen in Sanity shows the school's own teachers. `studio/seed/update-content.mjs` deletes the six in Sanity.
+- **Rishikesh retreat prices** (owner asked for market prices, checked 22 Dec 2026 against other Rishikesh schools): 7 days USD 400 shared / 500 private, 15 days USD 650 / 850. **To be confirmed by the owner.**
+- **Dates:** the six retreats abroad are set to 2027 in Sanity too. **Opening hours** on Contact: Monday to Saturday, 8:00 am to 6:00 pm (also in the Google data).
+- **Accessibility:** automatic scan (axe, WCAG 2.2 A/AA) finds nothing on any page, phone and desktop. Keyboard use of menus, dropdowns and calendar; new pages are announced; pause button on moving rows.
+- **Speed:** fonts are served from our own website (`public/fonts`, Open Font License) instead of Google.
+- **SEO:** heading order corrected on every page, "Retreat Retreat" titles fixed, sitemap updated. The page trail for Google stays in the code; only the visible breadcrumbs were removed.
+
+Checked: 19 pages at 15 widths from 320 to 2560 px, all forms, 92 menu checks, damaged Sanity content. Lighthouse on the test build: 88–99 phone, 100 desktop, accessibility 100.
+No longer used, may be deleted: `blog-body-1…4.webp`, `location-1/2.webp`, `icon-flower.webp` in `src/assets/site`.
 
 ---
 

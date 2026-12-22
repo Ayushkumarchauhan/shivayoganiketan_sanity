@@ -18,6 +18,8 @@ to **[`Manual_Launch_Tasks.md`](./Manual_Launch_Tasks.md)**.
 - `Replacing_Images.md` — how to change pictures (all `.webp`, in `src/assets/site/`).
 - `ZenRetreat_VS_Code_Guide.md` — VS Code editing guide.
 
+- `Design_Rules.md`: text sizes, spacing, buttons, fields, icons and accessibility. Read it before changing any page.
+
 ## Content management (Sanity)
 Programs, Retreats, Teachers and Blog posts are managed in **Sanity** (project `ntvvkd3p`).
 - Website reads content through `src/app/cms/` (`useCms()` hook). **Never hard-code new items for these four types**; add them in Sanity. Each page keeps a built-in fallback array that is shown only when Sanity is empty or unreachable.
@@ -30,3 +32,6 @@ Programs, Retreats, Teachers and Blog posts are managed in **Sanity** (project `
 - Check every change at phone (375 px), tablet (768 and 1024 px) and desktop width.
 - Do not change `SmoothScroll.tsx` unless the owner asks.
 - Run `npm run build` before you commit.
+- No breadcrumbs on the pages (owner's decision, 22 December 2026).
+- Blog articles are original texts, signed by Yogi Bhupesh. Never paste text from another website. No invented comments or reviews.
+- Prices are changed in Sanity only; the Prices page, program pages and retreat pages follow.

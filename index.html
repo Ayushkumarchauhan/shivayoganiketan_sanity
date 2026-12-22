@@ -13,17 +13,15 @@
     <meta property="og:image" content="https://www.shivayoganiketan.com/og-cover.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=3" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
 
-    <!-- Speed: connect early to the content and font servers -->
+    <!-- Speed: connect early to the content server -->
     <link rel="preconnect" href="https://ntvvkd3p.apicdn.sanity.io" crossorigin />
     <link rel="preconnect" href="https://cdn.sanity.io" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Speed: fonts load in the background; text shows straight away in a fallback font -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Lato:wght@400;700&amp;family=Playfair+Display:ital,wght@1,400;1,500&amp;display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Lato:wght@400;700&amp;family=Playfair+Display:ital,wght@1,400;1,500&amp;display=swap" /></noscript>
+    <!-- Speed: the two main fonts come from our own website -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/marcellus-latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/lato-latin-400-normal.woff2" crossorigin />
 
     <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
   </head>

@@ -1,14 +1,12 @@
-import { BookingLink } from "./SiteExtras";
+import { ArticleCard, BookingBox, PageHero, PrevNext } from "./Kit";
 import NotFoundPage from "./NotFoundPage";
 import { usePageMeta, useJsonLd, absUrl, SITE } from "./SiteExtras";
-import { useParams, Link } from "react-router";
+import { useParams } from "react-router";
 import { useMemo } from "react";
 import { useCms } from "../cms/useCms";
-import svgPaths from "../../imports/svg-wqhud5k8ta";
-import { initialsAvatar, LCP } from "./imagePlaceholder";
-import { TEACHER_IMAGES } from "./siteImages";
+import { initialsAvatar } from "./imagePlaceholder";
+import { POST_IMAGES, TEACHER_IMAGES } from "./siteImages";
 
-import imgTexture from "../../assets/site/texture-soft.webp";
 import imgArticle1 from "../../assets/site/article-1.webp";
 import imgArticle2 from "../../assets/site/article-2.webp";
 
@@ -139,229 +137,19 @@ export const TEACHERS = [
     art2Tag:     "Recovery",
     art2Img:     imgArticle2,
   },
-  // ── Template profiles below (still linked from Program pages) ──
-  {
-    slug:        "angela-carbone",
-    name:        "Angela Carbone",
-    firstName:   "Angela",
-    title:       "Yoga Teacher & Therapist",
-    photo:       initialsAvatar("Angela Carbone"),
-    phone:       "+91 74558 55666",
-    office:      "+91 74558 55666",
-    email:       "angela@shivayoganiketan.com",
-    bio1:        "I enjoy getting to know my students and building meaningful relationships. I understand that each person is unique and that they have diverse cultural backgrounds, so I strive to actively listen and empower them to be an advocate for the health and wellness goals that are important to them. I'm dedicated to providing compassionate and individualized care through patient education and evidence-based yoga therapy.",
-    bio2:        "I find joy by doing almost any outdoor activity, including hiking, running, and exploring with our furbabies. I enjoy spending time with family and friends. I also strive to live mindfully and intentionally by creating uplifting routines and relaxing rituals.",
-    education:   "University of Virginia, M.D. of Medicine",
-    cert:        "National Commission on Certification of Physician Assistants",
-    expertise:   "Vinyasa Flow & Therapeutic Yoga",
-    experience:  "25 years of experience",
-    shifts:      [
-      { day: "Monday",    time: "09:00 – 14:00" },
-      { day: "Wednesday", time: "10:00 – 15:00" },
-      { day: "Friday",    time: "08:00 – 13:00" },
-      { day: "Tuesday",   time: "11:00 – 16:00" },
-      { day: "Thursday",  time: "09:00 – 14:00" },
-      { day: "Saturday",  time: "07:00 – 12:00" },
-    ],
-    art1Title:   "Yoga Breathwork for Stress and Anxiety Relief",
-    art1Tag:     "Wellness",
-    art1Img:     imgArticle1,
-    art2Title:   "Three Years Post Injury: Persistence and Progress",
-    art2Tag:     "Recovery",
-    art2Img:     imgArticle2,
-  },
-  {
-    slug:        "meghan-conner",
-    name:        "Meghan Conner",
-    firstName:   "Meghan",
-    title:       "Yoga Teacher & Therapist",
-    photo:       initialsAvatar("Meghan Conner"),
-    phone:       "+(012) 4567-890",
-    office:      "+(012) 4567-891",
-    email:       "meghan@shivayoganiketan.com",
-    bio1:        "My yoga journey began in my early twenties during a period of significant personal change. Through consistent practice I discovered how much yoga could offer beyond physical flexibility — it became my anchor in mindfulness and self-compassion. I now bring that transformative power to each of my students, guiding them with patience and warmth.",
-    bio2:        "Outside the studio, I love swimming, cooking plant-based meals, and reading. I believe that everything we do off the mat informs our practice, and I encourage my students to cultivate curiosity in every area of their lives.",
-    education:   "Kripalu School of Yoga & Health, RYT-500",
-    cert:        "Yoga Alliance – E-RYT 500, YACEP",
-    expertise:   "Restorative Yoga & Mindful Movement",
-    experience:  "18 years of experience",
-    shifts:      [
-      { day: "Tuesday",   time: "08:00 – 13:00" },
-      { day: "Thursday",  time: "09:00 – 14:00" },
-      { day: "Saturday",  time: "07:00 – 12:00" },
-      { day: "Monday",    time: "10:00 – 15:00" },
-      { day: "Wednesday", time: "11:00 – 16:00" },
-      { day: "Friday",    time: "08:30 – 13:30" },
-    ],
-    art1Title:   "Restorative Yoga: Healing the Nervous System",
-    art1Tag:     "Mindfulness",
-    art1Img:     imgArticle2,
-    art2Title:   "The Role of Breathwork in Emotional Balance",
-    art2Tag:     "Wellness",
-    art2Img:     imgArticle1,
-  },
-  {
-    slug:        "sofia-renner",
-    name:        "Sofia Renner",
-    firstName:   "Sofia",
-    title:       "Yoga Teacher & Therapist",
-    photo:       initialsAvatar("Sofia Renner"),
-    phone:       "+(012) 5678-901",
-    office:      "+(012) 5678-902",
-    email:       "sofia@shivayoganiketan.com",
-    bio1:        "My practice is rooted in the Iyengar tradition, which emphasises precision, alignment, and the use of props to bring the full benefits of postures to every body. I love working with students of all abilities, adapting my teaching to meet each person exactly where they are — whether beginners or experienced practitioners.",
-    bio2:        "When I am not teaching, you will find me in my garden, practising tai chi at sunrise, or writing about holistic health. I believe that stillness is one of the most radical acts of self-care, and I strive to create that space for every student.",
-    education:   "BKS Iyengar Yoga Institute, Pune – Certified Teacher",
-    cert:        "International Yoga Teachers Association – Certified Instructor",
-    expertise:   "Iyengar Yoga & Somatic Therapy",
-    experience:  "21 years of experience",
-    shifts:      [
-      { day: "Monday",    time: "07:00 – 12:00" },
-      { day: "Wednesday", time: "08:00 – 13:00" },
-      { day: "Friday",    time: "10:00 – 15:00" },
-      { day: "Tuesday",   time: "09:00 – 14:00" },
-      { day: "Thursday",  time: "11:00 – 16:00" },
-      { day: "Saturday",  time: "08:00 – 11:00" },
-    ],
-    art1Title:   "Alignment First: Why Iyengar Yoga Changes Everything",
-    art1Tag:     "Technique",
-    art1Img:     imgArticle1,
-    art2Title:   "Somatic Practices to Release Stored Trauma",
-    art2Tag:     "Healing",
-    art2Img:     imgArticle2,
-  },
-  {
-    slug:        "lena-hart",
-    name:        "Lena Hart",
-    firstName:   "Lena",
-    title:       "Yoga Teacher & Therapist",
-    photo:       initialsAvatar("Lena Hart"),
-    phone:       "+(012) 6789-012",
-    office:      "+(012) 6789-013",
-    email:       "lena@shivayoganiketan.com",
-    bio1:        "I came to yoga through dance, and that background informs the fluid, expressive way I teach. My classes feel more like moving meditations than structured exercise sessions. I want each student to find their own rhythm and trust their body's inner wisdom.",
-    bio2:        "In my free time I choreograph community dance events, paint watercolours, and walk barefoot along the coast whenever I can. Nature is my greatest teacher, and I try to weave its rhythms into every class I lead.",
-    education:   "Chopra Center for Wellbeing – Primordial Sound Meditation",
-    cert:        "Yoga Alliance – RYT-500, Prenatal Yoga Certified",
-    expertise:   "Dance-Informed Yoga & Prenatal Yoga",
-    experience:  "14 years of experience",
-    shifts:      [
-      { day: "Wednesday", time: "09:00 – 14:00" },
-      { day: "Friday",    time: "08:00 – 13:00" },
-      { day: "Sunday",    time: "10:00 – 13:00" },
-      { day: "Monday",    time: "07:30 – 12:30" },
-      { day: "Thursday",  time: "10:00 – 15:00" },
-      { day: "Saturday",  time: "09:00 – 12:00" },
-    ],
-    art1Title:   "Yoga for Expectant Mothers: A Gentle Guide",
-    art1Tag:     "Prenatal",
-    art1Img:     imgArticle2,
-    art2Title:   "How Dance and Yoga Unlock Creative Expression",
-    art2Tag:     "Movement",
-    art2Img:     imgArticle1,
-  },
-  {
-    slug:        "maya-tran",
-    name:        "Maya Tran",
-    firstName:   "Maya",
-    title:       "Yoga Teacher & Therapist",
-    photo:       initialsAvatar("Maya Tran"),
-    phone:       "+(012) 7890-123",
-    office:      "+(012) 7890-124",
-    email:       "maya@shivayoganiketan.com",
-    bio1:        "Growing up immersed in two cultures taught me how powerful it is to find common ground through shared practices. Yoga gave me that bridge. My teaching draws on classical Hatha roots while integrating modern anatomy and trauma-sensitive principles.",
-    bio2:        "Outside the mat I am passionate about herbalism, sound healing, and community building. I host monthly women's circles and seasonal fire ceremonies that help people reconnect with themselves and each other in deeply meaningful ways.",
-    education:   "Sivananda Yoga Vedanta Centre – Advanced Teachers Training",
-    cert:        "Trauma-Sensitive Yoga Facilitator – TCTSY",
-    expertise:   "Hatha Yoga & Trauma-Sensitive Practice",
-    experience:  "16 years of experience",
-    shifts:      [
-      { day: "Monday",    time: "06:30 – 11:30" },
-      { day: "Wednesday", time: "09:00 – 14:00" },
-      { day: "Friday",    time: "07:00 – 12:00" },
-      { day: "Tuesday",   time: "10:00 – 15:00" },
-      { day: "Thursday",  time: "08:00 – 13:00" },
-      { day: "Saturday",  time: "07:00 – 10:00" },
-    ],
-    art1Title:   "Trauma-Sensitive Yoga: Creating Safety in the Body",
-    art1Tag:     "Healing",
-    art1Img:     imgArticle1,
-    art2Title:   "Sound Healing and the Parasympathetic System",
-    art2Tag:     "Wellness",
-    art2Img:     imgArticle2,
-  },
-  {
-    slug:        "priya-sharma",
-    name:        "Priya Sharma",
-    firstName:   "Priya",
-    title:       "Yoga Teacher & Therapist",
-    photo:       initialsAvatar("Priya Sharma"),
-    phone:       "+(012) 8901-234",
-    office:      "+(012) 8901-235",
-    email:       "priya@shivayoganiketan.com",
-    bio1:        "My relationship with yoga started at age seven in Chennai, where I studied traditional Ashtanga under my grandmother's guidance. Those early years instilled in me a deep reverence for the practice as a whole life system — not just a physical discipline. I bring that reverence to every class I teach.",
-    bio2:        "I am also a certified Ayurvedic nutrition consultant, and I love integrating dietary and lifestyle wisdom into my teachings. Real transformation happens when we align our bodies, minds, and daily habits with the natural world around us.",
-    education:   "SVYASA University, Bangalore – Bachelor of Yogic Sciences",
-    cert:        "Yoga Alliance – E-RYT 500 & Ayurvedic Wellness Counselor",
-    expertise:   "Ashtanga Yoga & Ayurvedic Integration",
-    experience:  "29 years of experience",
-    shifts:      [
-      { day: "Tuesday",   time: "07:00 – 12:00" },
-      { day: "Thursday",  time: "08:00 – 13:00" },
-      { day: "Saturday",  time: "06:30 – 11:30" },
-      { day: "Monday",    time: "09:00 – 14:00" },
-      { day: "Wednesday", time: "10:00 – 15:00" },
-      { day: "Friday",    time: "07:30 – 12:30" },
-    ],
-    art1Title:   "Ashtanga Yoga: Discipline, Grace, and Inner Fire",
-    art1Tag:     "Technique",
-    art1Img:     imgArticle2,
-    art2Title:   "Eat for Your Dosha: Ayurvedic Nutrition Basics",
-    art2Tag:     "Nutrition",
-    art2Img:     imgArticle1,
-  },
 ];
 
 // ────────────────────────────────────────────────────────────────────────────
 // Small reusable pieces
 // ─────────────────────────────────────────────────────────────────────────────
 
-function Divider() {
-  return <div className="w-full h-px bg-[#8b8a82] opacity-40 my-1" />;
-}
 
-function SocialRow() {
-  return (
-    <div className="flex gap-[7px] items-center">
-      <div className="w-[46px] h-[46px] rounded-full bg-[#FAE1FB] flex items-center justify-center">
-        <svg width="10" height="16" viewBox="0 0 46 46" fill="none">
-          <path d={svgPaths.p77e9780} fill="#151515" />
-        </svg>
-      </div>
-      <div className="w-[46px] h-[46px] rounded-full bg-[#FAE1FB] flex items-center justify-center">
-        <svg width="18" height="18" viewBox="0 0 46 46" fill="none">
-          <path d={svgPaths.p4db5c00} fill="#151515" />
-          <path d={svgPaths.pc4e4500} fill="#151515" />
-          <path d={svgPaths.p73fc900} fill="#151515" />
-        </svg>
-      </div>
-      <div className="w-[46px] h-[46px] rounded-full bg-[#FAE1FB] flex items-center justify-center">
-        <svg width="20" height="14" viewBox="0 0 46 46" fill="none">
-          <path d={svgPaths.p38b6ae00} fill="#151515" />
-        </svg>
-      </div>
-      <div className="w-[46px] h-[46px] rounded-full bg-[#C3DBC5] flex items-center justify-center">
-        <svg width="16" height="14" viewBox="0 0 46 46" fill="none">
-          <path d={svgPaths.p31ff3080} fill="#151515" />
-        </svg>
-      </div>
-    </div>
-  );
-}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Page component
 // ─────────────────────────────────────────────────────────────────────────────
+
+const WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 // ── Content source: Sanity when published, otherwise the built-in TEACHERS ──
 type Teacher = (typeof TEACHERS)[number] & {
@@ -384,8 +172,8 @@ function useTeacherList(): Teacher[] {
       bio1: t.bio[0] ?? "", bio2: t.bio[1] ?? "", bioParas: t.bio,
       education: t.education, cert: t.cert, expertise: t.expertise, experience: t.experience,
       shifts: t.shifts.length ? t.shifts : tpl.shifts,
-      ...(a1 ? { art1Title: a1.title, art1Tag: a1.category, art1Img: a1.img ?? tpl.art1Img, art1Slug: a1.slug } : {}),
-      ...(a2 ? { art2Title: a2.title, art2Tag: a2.category, art2Img: a2.img ?? tpl.art2Img, art2Slug: a2.slug } : {}),
+      ...(a1 ? { art1Title: a1.title, art1Tag: a1.category, art1Img: a1.img ?? POST_IMAGES[a1.slug] ?? tpl.art1Img, art1Slug: a1.slug } : {}),
+      ...(a2 ? { art2Title: a2.title, art2Tag: a2.category, art2Img: a2.img ?? POST_IMAGES[a2.slug] ?? tpl.art2Img, art2Slug: a2.slug } : {}),
       seo: t.seo,
     }));
   }, [teachers, posts]);
@@ -422,184 +210,88 @@ function TeacherProfile({ slugParam, teachers }: { slugParam: string; teachers: 
   return (
     <div className="bg-[#f8f3ed]">
 
-      {/* ── Hero card ── */}
-      <section className="px-4 sm:px-6 lg:px-10 pt-4 sm:pt-6">
-        <div className="bg-white rounded-[20px] overflow-hidden flex flex-col md:flex-row min-h-[360px] lg:min-h-[520px]">
-
-          {/* Left: info */}
-          <div className="flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-[80px] py-10 lg:py-14 gap-6 lg:gap-10">
-            <div className="flex flex-col gap-3 lg:gap-5">
-              <span className="inline-flex self-start bg-[#c3dbc5] rounded-full px-3 py-1 font-['Lato:SemiBold',sans-serif] text-[#151515] text-[11px] lg:text-[12px] tracking-[1px] uppercase">
-                {t.title}
-              </span>
-              <h1 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[38px] sm:text-[56px] lg:text-[80px] xl:text-[90px] tracking-[-2px] lg:tracking-[-4px] leading-[1]">
-                {t.name}
-              </h1>
+      <PageHero tone="white" title={t.name} image={t.photo} imageAlt={t.name} imagePosition="object-top" above={<span className="tag">{t.title}</span>}>
+        <dl className="w-full max-w-[480px] t-body text-[#434a4a]">
+          {[["Phone", t.phone], ...(t.office && t.office !== t.phone ? [["Office", t.office]] : []), ["Email", t.email]].map(([label, value]) => (
+            <div key={label} className="flex gap-4 border-b border-[#8b8a82]/40 items-center py-0.5">
+              <dt className="w-[64px] shrink-0">{label}</dt>
+              <dd className="min-w-0 break-words"><a href={label === "Email" ? `mailto:${value}` : `tel:${value.replace(/[^+0-9]/g, "")}`} className="tap text-[#151515] hover:text-[#074240] transition-colors">{value}</a></dd>
             </div>
-
-            <div className="flex flex-col gap-2">
-              <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.7]">Phone: {t.phone}</p>
-              <Divider />
-              <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.7]">Office: {t.office}</p>
-              <Divider />
-              <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.7]">Email: {t.email}</p>
-              <Divider />
-            </div>
-
-            <SocialRow />
-          </div>
-
-          {/* Right: photo */}
-          <div className="hidden md:block relative w-[44%] shrink-0 overflow-hidden">
-            <img loading="eager" decoding="async" src={imgTexture} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none" />
-            <img {...LCP} loading="eager" decoding="async" src={t.photo} alt={t.name} className="relative z-10 w-full h-full object-cover object-top" />
-          </div>
-        </div>
-      </section>
+          ))}
+        </dl>
+      </PageHero>
 
       {/* ── Main 2-col layout ── */}
-      <section className="py-10 sm:py-14 lg:py-[80px] px-4 sm:px-6 lg:px-10">
-        <div className="max-w-[1280px] mx-auto flex flex-col lg:flex-row gap-8 lg:gap-[60px] xl:gap-[100px] items-start">
+      <section className="sec">
+        <div className="wrap flex flex-col lg:flex-row gap-10 lg:gap-14 xl:gap-20 items-start">
 
           {/* Sidebar: Booking */}
-          <div className="w-full lg:w-[280px] xl:w-[320px] shrink-0">
-            <div className="bg-white rounded-[20px] p-6 lg:p-[40px] flex flex-col gap-4 sticky top-24">
-              <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[16px] lg:text-[18px] tracking-[1px] uppercase text-center">
-                Book a Consultation:
-              </p>
-              <input
-                type="text"
-                placeholder="Your Full Name"
-                className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none placeholder:text-[#8b8a82]"
-              />
-              <input
-                type="tel"
-                placeholder="Your Phone"
-                className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none placeholder:text-[#8b8a82]"
-              />
-              <input
-                type="date" aria-label="Preferred date"
-                className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none"
-              />
-              <input
-                type="time" aria-label="Preferred time"
-                className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none"
-              />
-              <BookingLink to="/appointment" className="inline-flex items-center justify-center w-full bg-[#c3dbc5] rounded-full py-4 font-['Lato:Medium',sans-serif] text-[#151515] text-[14px] lg:text-[16px] hover:opacity-90 transition-opacity">
-                Book Now
-              </BookingLink>
+          <div className="w-full lg:w-[300px] xl:w-[340px] shrink-0 order-last lg:order-none lg:sticky lg:top-24">
+            <div className="card flex flex-col gap-4">
+              <h2 className="t-eyebrow text-[#151515]">Book a Consultation</h2>
+              <BookingBox />
             </div>
           </div>
 
           {/* Main content */}
-          <div className="flex-1 min-w-0 flex flex-col gap-12 lg:gap-[80px]">
+          <div className="flex-1 min-w-0 flex flex-col gap-12 lg:gap-16">
 
             {/* Biography */}
-            <div className="flex flex-col gap-5 lg:gap-[40px]">
-              <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[32px] sm:text-[44px] lg:text-[60px] tracking-[-1px] lg:tracking-[-2px] leading-[1.1]">
+            <div className="flex flex-col gap-4 lg:gap-6">
+              <h2 className="t-h2 text-[#151515]">
                 Short Biography
               </h2>
               {(t.bioParas ?? [t.bio1, t.bio2]).filter(Boolean).map((para, i) => (
-                <p key={i} className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.8]">{para}</p>
+                <p key={i} className="t-body text-[#434a4a]">{para}</p>
               ))}
             </div>
 
             {/* Education */}
-            <div className="flex flex-col gap-5 lg:gap-[40px]">
-              <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[28px] sm:text-[40px] lg:text-[60px] tracking-[-1px] lg:tracking-[-2px] leading-[1.1]">
+            <div className="flex flex-col gap-4 lg:gap-6">
+              <h2 className="t-h2 text-[#151515]">
                 Education &amp; Experience
               </h2>
               <div className="flex flex-col gap-3">
                 {[
-                  { label: "Education",         value: t.education  },
-                  { label: "Board Certification", value: t.cert      },
-                  { label: "Field of Expertise", value: t.expertise  },
-                  { label: "Years of Practice",  value: t.experience },
-                ].map(({ label, value }) => (
-                  <div key={label}>
-                    <div className="flex flex-col sm:flex-row gap-2 sm:gap-8 py-1">
-                      <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[12px] lg:text-[18px] tracking-[1px] uppercase sm:w-[180px] shrink-0 leading-[1.5]">
-                        {label}
-                      </p>
-                      <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.7] flex-1">
-                        {value}
-                      </p>
-                    </div>
-                    <Divider />
+                { label: "Education",           value: t.education },
+                { label: "Board Certification", value: t.cert },
+                { label: "Field of Expertise",  value: t.expertise },
+                { label: "Years of Practice",   value: t.experience },
+              // Details still marked "to be confirmed" in Sanity stay hidden until they are filled in.
+              ].filter(({ value }) => value && !/to be confirmed/i.test(value)).map(({ label, value }) => (
+                <div key={label} className="flex flex-col sm:flex-row gap-1 sm:gap-8 border-b border-[#8b8a82]/40 py-3 sm:items-baseline">
+                  <p className="t-eyebrow text-[#151515] sm:w-[210px] shrink-0">{label}</p>
+                  <p className="t-body text-[#434a4a] flex-1">{value}</p>
+                </div>
+              ))}
+            </div>
+            </div>
+
+            {/* Working Shifts */}
+            <div className="flex flex-col gap-4 lg:gap-6">
+              <h2 className="t-h2 text-[#151515]">
+                Working Shifts
+              </h2>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 lg:gap-4">
+                {[...t.shifts].sort((a, b) => WEEK.indexOf(a.day.slice(0, 3)) - WEEK.indexOf(b.day.slice(0, 3))).map((s) => (
+                  <div key={s.day} className="bg-white rounded-[20px] flex flex-col gap-1 py-4 px-3 text-center">
+                    <p className="t-h5 text-[#151515]">{s.day}</p>
+                    <p className="t-small text-[#434a4a] whitespace-nowrap">{s.time}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Working Shifts */}
-            <div className="flex flex-col gap-5 lg:gap-[40px]">
-              <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[28px] sm:text-[40px] lg:text-[60px] tracking-[-1px] lg:tracking-[-2px] leading-[1.1]">
-                Working Shifts
-              </h2>
-              <div className="flex flex-col gap-4">
-                <div className="flex gap-3 flex-wrap">
-                  {t.shifts.slice(0, 3).map((s) => (
-                    <div key={s.day + "a"} className="bg-white rounded-[20px] flex flex-col gap-1 py-5 px-4 flex-1 min-w-[100px] text-center">
-                      <p className="font-['Lato:Regular',sans-serif] text-[#151515] text-[16px] lg:text-[18px] leading-[1.6]">{s.day}</p>
-                      <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[13px] lg:text-[16px] leading-[1.6]">{s.time}</p>
-                    </div>
-                  ))}
-                </div>
-                <div className="flex gap-3 flex-wrap">
-                  {t.shifts.slice(3, 6).map((s) => (
-                    <div key={s.day + "b"} className="bg-white rounded-[20px] flex flex-col gap-1 py-5 px-4 flex-1 min-w-[100px] text-center">
-                      <p className="font-['Lato:Regular',sans-serif] text-[#151515] text-[16px] lg:text-[18px] leading-[1.6]">{s.day}</p>
-                      <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[13px] lg:text-[16px] leading-[1.6]">{s.time}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
             {/* Related Articles */}
-            <div className="flex flex-col gap-5 lg:gap-[40px]">
-              <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[28px] sm:text-[40px] lg:text-[60px] tracking-[-1px] lg:tracking-[-2px] leading-[1.1]">
-                Related Articles:
+            <div className="flex flex-col gap-4 lg:gap-6">
+              <h2 className="t-h2 text-[#151515]">
+                Related Articles
               </h2>
-              <div className="flex flex-col sm:flex-row gap-5">
-                {/* Article 1 */}
-                <div className="bg-white flex-1 rounded-[20px] overflow-hidden flex flex-col relative">
-                  <div className="h-[200px] relative shrink-0">
-                    <img src={t.art1Img} alt={t.art1Title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                    <img src={imgTexture} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover mix-blend-lighten opacity-10 pointer-events-none" />
-                    <div className="absolute bottom-[-12px] left-8 bg-[#c3dbc5] px-3 py-1 rounded-full z-10">
-                      <span className="font-['Lato:SemiBold',sans-serif] text-[#151515] text-[11px] tracking-[1px] uppercase">{t.art1Tag}</span>
-                    </div>
-                  </div>
-                  <div className="p-6 flex flex-col gap-4 mt-2">
-                    <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[20px] lg:text-[26px] tracking-[-0.5px] leading-[1.3]">{t.art1Title}</p>
-                    <Link to={t.art1Slug ? `/blog/${t.art1Slug}` : "/blog"} className="flex items-center gap-2 self-start">
-                      <span className="font-['Lato:Medium',sans-serif] text-[#1e1b1b] text-[14px] lg:text-[16px]">Read More</span>
-                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                        <path d={svgPaths.p29f60cc0} fill="#151515" />
-                      </svg>
-                    </Link>
-                  </div>
-                </div>
-                {/* Article 2 */}
-                <div className="bg-white flex-1 rounded-[20px] overflow-hidden flex flex-col relative">
-                  <div className="h-[200px] relative shrink-0">
-                    <img src={t.art2Img} alt={t.art2Title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                    <img src={imgTexture} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover mix-blend-lighten opacity-10 pointer-events-none" />
-                    <div className="absolute bottom-[-12px] left-8 bg-[#c3dbc5] px-3 py-1 rounded-full z-10">
-                      <span className="font-['Lato:SemiBold',sans-serif] text-[#151515] text-[11px] tracking-[1px] uppercase">{t.art2Tag}</span>
-                    </div>
-                  </div>
-                  <div className="p-6 flex flex-col gap-4 mt-2">
-                    <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[20px] lg:text-[26px] tracking-[-0.5px] leading-[1.3]">{t.art2Title}</p>
-                    <Link to={t.art2Slug ? `/blog/${t.art2Slug}` : "/blog"} className="flex items-center gap-2 self-start">
-                      <span className="font-['Lato:Medium',sans-serif] text-[#1e1b1b] text-[14px] lg:text-[16px]">Read More</span>
-                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                        <path d={svgPaths.p29f60cc0} fill="#151515" />
-                      </svg>
-                    </Link>
-                  </div>
-                </div>
+              <div className="grid-cards sm:grid-cols-2">
+                {[
+                  { title: t.art1Title, tag: t.art1Tag, img: t.art1Img, slug: t.art1Slug },
+                  { title: t.art2Title, tag: t.art2Tag, img: t.art2Img, slug: t.art2Slug },
+                ].map((a) => <ArticleCard key={a.title} to={a.slug ? `/blog/${a.slug}` : "/blog"} title={a.title} category={a.tag} image={a.img} />)}
               </div>
             </div>
 
@@ -607,35 +299,10 @@ function TeacherProfile({ slugParam, teachers }: { slugParam: string; teachers: 
         </div>
       </section>
 
-      {/* ── Prev / Next ── */}
-      <section className="pb-12 lg:pb-16 px-4 sm:px-6 lg:px-10">
-        <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-6">
-          {prev ? (
-            <Link to={`/teachers/${prev.slug}`} className="flex items-center gap-4 group">
-              <div className="w-[50px] h-[50px] rounded-full bg-[#C3DBC5] flex items-center justify-center shrink-0 group-hover:bg-[#074240] transition-colors rotate-180">
-                <svg width="16" height="16" viewBox="0 0 50 50" fill="none">
-                  <path d={svgPaths.pb429800} fill="#151515" />
-                </svg>
-              </div>
-              <span className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[18px] lg:text-[24px] group-hover:text-[#074240] transition-colors">
-                {prev.name}
-              </span>
-            </Link>
-          ) : <div />}
-          {next ? (
-            <Link to={`/teachers/${next.slug}`} className="flex items-center gap-4 group">
-              <span className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[18px] lg:text-[24px] group-hover:text-[#074240] transition-colors">
-                {next.name}
-              </span>
-              <div className="w-[50px] h-[50px] rounded-full bg-[#C3DBC5] flex items-center justify-center shrink-0 group-hover:bg-[#074240] transition-colors">
-                <svg width="16" height="16" viewBox="0 0 50 50" fill="none">
-                  <path d={svgPaths.pb429800} fill="#151515" />
-                </svg>
-              </div>
-            </Link>
-          ) : <div />}
-        </div>
-      </section>
+      <PrevNext
+        prev={prev && { to: `/teachers/${prev.slug}`, title: prev.name }}
+        next={next && { to: `/teachers/${next.slug}`, title: next.name }}
+      />
 
     </div>
   );

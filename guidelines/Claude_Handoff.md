@@ -189,7 +189,7 @@ The `../../` prefix is always needed because component files live at
 
 ### Typography
 
-Fonts are loaded from Google Fonts in `src/styles/fonts.css`. They are referenced in Tailwind like this:
+Fonts are served from `public/fonts` and declared in `src/styles/fonts.css`. Text sizes are the `t-…` classes in `Design_Rules.md`; the size tables further down are history. They are referenced in Tailwind like this:
 
 ```tsx
 // Serif display heading
@@ -603,32 +603,7 @@ Body text is in module-level constants: `BODY_TEXT_1`, `BODY_TEXT_2`, `BODY_TEXT
 
 ### 7j. Prices — `PricesPage.tsx`
 
-```tsx
-// ~Line 33
-const PRICING_CARDS: PricingCard[] = [
-  {
-    id:          "3-day-reset",
-    title:       "3-Day Reset",
-    description: "A gentle weekend to unplug and begin again.",
-    highlighted: true,           // true = sage-green featured card; false = white card
-    detailSlug:  "3-day-reset",
-    sections: [
-      {
-        roomType: "Single Room",
-        rows: [
-          { label: "3 Days",                 regular: "$420", earlyBook: "" },
-          { label: "3 Days (Early Booking)", regular: "$380", earlyBook: "" },
-        ],
-      },
-      {
-        roomType: "Shared Room",
-        rows: [ ... ],
-      },
-    ],
-  },
-  // Additional packages follow the same shape
-];
-```
+No content in this file. It uses `useProgramList()` and `useRetreatList()`, the same data as the detail pages. See "Prices page" in `Editing_Content_in_Sanity.md`.
 
 ---
 
