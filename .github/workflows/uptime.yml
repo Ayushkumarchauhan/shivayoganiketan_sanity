@@ -1,0 +1,44 @@
+# Opens the live website every 30 minutes. If three tries in a row fail, this run fails
+# and GitHub sends an e-mail to the person who added this file.
+name: Website uptime check
+
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch: # the "Run workflow" button
+    inputs:
+      test_alarm:
+        description: "Fail on purpose, to test the e-mail"
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Open the website
+        env:
+          SITE: https://www.shivayoganiketan.com/
+          TEXT: Shiva Yoga Niketan
+          PAUSE: "60"
+          TEST_ALARM: ${{ inputs.test_alarm }}
+        run: |
+          if [ "$TEST_ALARM" = "true" ]; then
+            echo "::error::Test alarm. The website is fine."
+            exit 1
+          fi
+          for try in 1 2 3; do
+            code=$(curl -sSL --max-time 30 -A "ShivaYogaNiketan-uptime-check" -o page.html -w '%{http_code}' "$SITE") || code="no answer"
+            if [ "$code" = "200" ] && grep -q "$TEXT" page.html; then
+              echo "Online (try $try)."
+              exit 0
+            fi
+            echo "Try $try failed: $code"
+            rm -f page.html
+            if [ "$try" -lt 3 ]; then sleep "$PAUSE"; fi
+          done
+          echo "::error::$SITE does not open correctly. Last answer: $code"
+          exit 1

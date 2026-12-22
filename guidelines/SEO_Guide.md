@@ -76,23 +76,26 @@ Ask only once per page: asking again does not make it faster. The report "Pages"
 5. **Real reviews**: send past students your Google review link. Never offer a gift for one, never write one yourself.
 6. **Yoga Alliance**: the website says "Yoga Alliance". The school was not found in a search of their directory. Send the link of your RYS page so it
    can be shown, or the wording must be changed.
-7. **Rebuild when Sanity changes**: Cloudflare → Workers & Pages → shivayoganiketan → Settings → Builds → **Deploy Hooks** → the hook `sanity` (branch `main`) exists since 22 December 2026. Copy its address.
-   Then sanity.io/manage → project → API → **Webhooks** → new, paste the address, method POST, on create, update and delete. Keep the address secret.
+7. **Rebuild when Sanity changes** (connected and tested 23 December 2026): publishing a program, retreat, teacher or post in Sanity starts a new build at Cloudflare.
+   Cloudflare: Settings → Builds → Deploy Hooks → `sanity`. Sanity: manage → API → Webhooks → "Rebuild website on Cloudflare". Keep the address secret.
+   To check it: publish a change, then see "Last triggered" beside the hook in Cloudflare. The older webhook "Sanity publish" belongs to Netlify.
    Visitors always see new Sanity content at once; this keeps Google's copy equal.
 8. **One useful article a month** by Yogi Bhupesh, from his own experience. Good first ones: what 200-hour training costs in Rishikesh and why; Hatha, Vinyasa or
    Kundalini: which to choose; visa and travel to Rishikesh; a real day at the school.
 
-## 6. "Temporarily closed" on Google Maps
+## 6. Google Business Profile (Maps)
 
-The listing is managed and verified by **bhupesh.yoga@gmail.com**. "Temporarily closed" is set in that account itself (seen 22 December 2026).
-The saved hours there are "24 hours" every day; the website says Monday to Saturday, 8:00 to 18:00. Make both the same. The profile has no e-mail field.
+Managed with **bhupesh.yoga@gmail.com** at <https://business.google.com/locations>.
 
-1. Only if the school is really open. Sign in with bhupesh.yoga@gmail.com.
-2. Open <https://business.google.com/locations> → Shiva Yoga Niketan → **Edit profile** → **Hours** → **Open with main hours** → Save.
-3. In the same place: website `https://www.shivayoganiketan.com`, PIN code, category, new photos.
-4. If nobody knows the account: open the listing in Google Maps → **Claim this business** or **Own this business?**, or
-   <https://business.google.com/add>, search the name, **Request access**. The present owner has a few days to answer.
-5. Without the account, anyone can use **Suggest an edit** → *Change name or other details* / opening status. Google decides.
+**Done on 23 December 2026:** "Temporarily closed" removed (owner confirmed the school is open); description rewritten; categories Yoga Retreat Center (main),
+Yoga studio, Meditation Centre; six services; WhatsApp; website `https://www.shivayoganiketan.com/`. Google may check changes for about a day.
+
+Hours: Monday to Saturday 8:00–18:00, as on the website. If they change, change both: `SITE.openingHours` and `ContactPage.tsx`, and Google.
+
+**Open:** PIN code (needs the map pin placed by hand), facilities under *More*, own photos.
+
+**Every month:** a few new photos of your own, one post (next course date, new article), an answer to every review, and the review link to students who finish:
+<https://g.page/r/CVV0ErojlYPiEAE/review>. Do not put keywords into the business name; Google can suspend the profile for it.
 
 ## 7. Counting visitors
 

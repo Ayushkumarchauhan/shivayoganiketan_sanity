@@ -119,5 +119,5 @@ There is nothing to edit for this page itself. It is put together from:
 - Studio code: `/studio` (separate app, Sanity v6). Content forms: `studio/schemaTypes/`.
 - Website side: `src/app/cms/`. `content.ts` holds the single GROQ query and the mapping into page shapes, `RichText.tsx` renders Portable Text in the site's styles, and `useCms()` is the hook every page uses.
 - Content loads **once per visit** in the root route `loader` (`routes.tsx`). The last good copy is kept in the browser for up to 24 hours (`STORE_KEY` in `cms/content.ts`; raise the number if you change the data shapes) and newer content is swapped in by itself. Each list falls back to the page's built-in array if it's empty in Sanity.
-- After adding or removing items, run `npm run sitemap` to rebuild `public/sitemap.xml` from Sanity, then commit it.
+- After every Publish, Cloudflare builds the website again by itself (webhook, tested 23 December 2026). This renews the page copies for Google and the sitemap. Nothing to run by hand.
 - Adding a field: add it to the schema → add it to the mapping in `cms/content.ts` → use it in the page → redeploy the Studio (`cd studio && npx sanity deploy`).

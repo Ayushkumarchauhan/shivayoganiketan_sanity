@@ -29,6 +29,21 @@ were touched, and any follow-up notes.
 
 ---
 
+## [2026-12-23] Uptime alert
+
+- New `.github/workflows/uptime.yml`: GitHub opens the website every 30 minutes and sends an e-mail if three tries in a row fail. The website code is unchanged.
+
+---
+
+## [2026-12-23] Google Business Profile, Analytics test, Sanity build, guides
+
+- Business Profile opened again and filled in; Analytics seen working in Realtime. Details in `SEO_Guide.md`, part 6.
+- Sanity webhook "Rebuild website on Cloudflare" for programs, retreats, teachers and posts. Tested by removing a stray space from a teacher's name.
+- `ZenRetreat_VS_Code_Guide.md`, `FileStructure.md`, `Claude_Handoff.md` and `Manual_Launch_Tasks.md` rewritten: they still described Netlify, Figma
+  pictures, sample teachers and old addresses. The other guides were checked and corrected where needed. No code change.
+
+---
+
 ## [2026-12-22] Accounts: Search Console, e-mail, forms
 
 **Request:** use bhupesh.yoga@gmail.com for everything about the website; all forms to that Gmail under one label.
@@ -36,7 +51,7 @@ were touched, and any follow-up notes.
 - Search Console verified, sitemap accepted, nine pages requested. No penalty or security problem.
 - Cloudflare Email Routing: info@ and support@ → bhupesh.yoga@gmail.com.
 - Web3Forms receiver changed to bhupesh.yoga@gmail.com; Gmail filter with the label "Website Forms".
-- Cloudflare Web Analytics on; deploy hook `sanity` made (not yet in Sanity).
+- Cloudflare Web Analytics on; deploy hook `sanity` connected to a Sanity webhook (23 December).
 - Privacy page names Cloudflare Web Analytics. No other code change.
 
 ---

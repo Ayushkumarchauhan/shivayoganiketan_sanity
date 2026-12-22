@@ -13,10 +13,12 @@ to **[`Manual_Launch_Tasks.md`](./Manual_Launch_Tasks.md)**.
 - `CHANGELOG.md` — full history of changes (keep updated).
 - `Manual_Launch_Tasks.md` — **owner to-do list** (API keys, real content, Google accounts, hosting). Add an item whenever a change creates a manual step; tick items off when done.
 - `Editing_Content_in_Sanity.md` — **how to edit Programs, Retreats, Teachers & Blog** in the Sanity dashboard (for admin + manager), plus developer notes.
-- `Claude_Handoff.md` — project handoff notes.
-- `FileStructure.md` — file/folder map.
+- `Claude_Handoff.md` — how everything is connected, accounts, owner's rules. For a new developer or AI assistant.
+- `FileStructure.md` — file and page map.
+- `SEO_Guide.md` — Google, AI search, Google Maps, counting visitors.
+- `Gmail_Email_Setup.md` — info@ and the website forms in Gmail.
 - `Replacing_Images.md` — how to change pictures (all `.webp`, in `src/assets/site/`).
-- `ZenRetreat_VS_Code_Guide.md` — VS Code editing guide.
+- `ZenRetreat_VS_Code_Guide.md` — working in VS Code and publishing (Git → Cloudflare).
 
 - `Design_Rules.md`: text sizes, spacing, buttons, fields, icons and accessibility. Read it before changing any page.
 
