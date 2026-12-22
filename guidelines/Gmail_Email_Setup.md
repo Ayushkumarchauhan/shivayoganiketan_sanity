@@ -2,8 +2,8 @@
 
 Written 22 December 2026. Everything here is free. It takes about 20 minutes.
 
-**Today info@shivayoganiketan.com cannot receive e-mail.** The domain has no mail record yet. After Part 1, everything sent to
-info@ arrives in your normal Gmail inbox. After Part 2, you can also answer *as* info@.
+**Part 1 is done (22 December 2026).** info@ and support@ arrive in **bhupesh.yoga@gmail.com**. A test to info@ arrived.
+Part 2, answering *as* info@, is still open: it needs an app password that only you may make.
 
 You need: the Cloudflare login, and the login of the Gmail account that should get the messages. Never share the passwords or the
 codes with anyone.
@@ -79,9 +79,12 @@ answer it, a real mailbox such as Google Workspace (paid) is the better choice.
 
 ## The website's forms
 
-The forms do **not** use info@. Web3Forms sends them to the address that was used when the access key was made. To move them to
-info@, finish Part 1 first, make a new key at <https://web3forms.com> for info@shivayoganiketan.com, and put it in
-`web3formsKey` in `src/app/components/SiteExtras.tsx`.
+All forms go to **bhupesh.yoga@gmail.com** since 22 December 2026 (before: handlingforbhupesh@gmail.com). Tested with the newsletter form.
+Gmail gives them the label **Website Forms**, keeps them in the inbox and never sends them to Spam. The filter looks for
+"Shiva Yoga Niketan website" in the subject, so do not change that text in `submitForm` (`SiteExtras.tsx`).
+
+To change the receiver: sign in at <https://app.web3forms.com> with handlingforbhupesh@gmail.com → **Contact page form** → **Settings** →
+**Email Configuration** → **Recipient Emails**. The free plan has one receiver and 250 forms a month. The website code stays the same.
 
 ---
 
@@ -107,4 +110,4 @@ accounts (POP)*. This guide uses neither.
 - Google, app passwords: <https://support.google.com/accounts/answer/185833>
 - Google, what changes in January 2027: <https://support.google.com/mail/answer/17101213>
 
-The button names were read in these help pages; the steps have not been carried out on your account yet, so a label may differ slightly.
+The button names were read in these help pages; Part 1 was carried out on 22 December 2026; Part 2 was not, so a label there may differ slightly.

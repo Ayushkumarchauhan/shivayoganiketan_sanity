@@ -1,6 +1,8 @@
 # Shiva Yoga Niketan — robots.txt
 # Everything may be read, by search engines and by AI assistants (Google, Bing, ChatGPT, Claude, Perplexity …).
+# Content-Signal: these pages may be used for search results and for answers by AI assistants.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes
 Allow: /
 # Utility pages (/thank-you, 404) are kept out of search with <meta name="robots" content="noindex">.
 # Do NOT Disallow them here — crawlers must be able to fetch the page to see the noindex tag.

@@ -21,7 +21,7 @@ const SECTIONS: LegalSection[] = [
     id: "cookies",
     heading: "Cookies & Analytics",
     paras: [
-      "Our website uses cookies to remember your preferences and to measure traffic with analytics services such as Google Analytics and Microsoft Clarity, which show us which pages are read and how the site is used. Analytics cookies are only set after you accept them via our cookie banner.",
+      "Our website uses cookies to remember your preferences and to measure traffic with analytics services such as Google Analytics and Microsoft Clarity, which show us which pages are read and how the site is used. Analytics cookies are only set after you accept them via our cookie banner. We also use Cloudflare Web Analytics, which counts page views without cookies and does not track individual visitors.",
       "You can decline non-essential cookies at any time, and you can clear cookies through your browser settings without affecting the core functionality of the site.",
     ],
   },

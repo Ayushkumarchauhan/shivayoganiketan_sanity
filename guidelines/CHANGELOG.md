@@ -29,6 +29,18 @@ were touched, and any follow-up notes.
 
 ---
 
+## [2026-12-22] Accounts: Search Console, e-mail, forms
+
+**Request:** use bhupesh.yoga@gmail.com for everything about the website; all forms to that Gmail under one label.
+
+- Search Console verified, sitemap accepted, nine pages requested. No penalty or security problem.
+- Cloudflare Email Routing: info@ and support@ → bhupesh.yoga@gmail.com.
+- Web3Forms receiver changed to bhupesh.yoga@gmail.com; Gmail filter with the label "Website Forms".
+- Cloudflare Web Analytics on; deploy hook `sanity` made (not yet in Sanity).
+- Privacy page names Cloudflare Web Analytics. No other code change.
+
+---
+
 ## [2026-12-22] SEO and AI search — v1.6.0
 
 **Request:** SEO and AI SEO, keywords from comparable schools, white-hat only. Everything is explained in `SEO_Guide.md`.

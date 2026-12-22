@@ -94,7 +94,7 @@ export interface SelectOption {
 // ─── LIST WITH A SCROLL BAR THAT STAYS VISIBLE ───────────────────────────────
 // Phones and tablets hide the browser's own bar until you scroll, so a long list looks
 // finished when it isn't. This bar is always there when there is more to see, and can be dragged.
-export function ScrollList({ listRef, className = "", children, ...rest }: React.HTMLAttributes<HTMLDivElement> & { listRef: React.RefObject<HTMLDivElement> }) {
+export function ScrollList({ listRef, className = "", children, ...rest }: React.HTMLAttributes<HTMLDivElement> & { listRef: { readonly current: HTMLDivElement | null } }) {
   const track = useRef<HTMLDivElement>(null);
   const fade = useRef<HTMLDivElement>(null);
   const update = () => {

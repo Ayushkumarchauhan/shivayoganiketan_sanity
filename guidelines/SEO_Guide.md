@@ -59,7 +59,12 @@ If Search Console shows a security problem or manual action, add several weeks f
 
 ## 5. Your steps
 
-1. **Search Console** (most important): <https://search.google.com/search-console> → *Add a website* → **Domain** → `shivayoganiketan.com`. Google gives a TXT text;
+**Done on 22 December 2026 with bhupesh.yoga@gmail.com:** domain verified in Search Console (TXT record in Cloudflare; never delete it), sitemap
+accepted, no manual action, no security problem, only one user. Indexing requested for Home, Programs, the four courses, Fees, Retreats and the 7-day retreat.
+**Why the home page was missing:** Google's last visit (16 December) found a `noindex` tag on it. The new website does not have that tag on normal pages.
+Ask only once per page: asking again does not make it faster. The report "Pages" fills after a day or two.
+
+1. **Search Console** (done, for reference): <https://search.google.com/search-console> → *Add a website* → **Domain** → `shivayoganiketan.com`. Google gives a TXT text;
    add it in Cloudflare → DNS → Records. Then:
    - *Security & Manual Actions*: read both pages. If something is listed, the reason is the old hacked site, which is gone. Ask for a review.
    - *Settings → Users*: remove anyone you do not know.
@@ -71,7 +76,7 @@ If Search Console shows a security problem or manual action, add several weeks f
 5. **Real reviews**: send past students your Google review link. Never offer a gift for one, never write one yourself.
 6. **Yoga Alliance**: the website says "Yoga Alliance". The school was not found in a search of their directory. Send the link of your RYS page so it
    can be shown, or the wording must be changed.
-7. **Rebuild when Sanity changes**: Cloudflare → Workers & Pages → shivayoganiketan → Settings → Builds → **Deploy Hooks** → create `sanity`, branch `main`. Copy the address.
+7. **Rebuild when Sanity changes**: Cloudflare → Workers & Pages → shivayoganiketan → Settings → Builds → **Deploy Hooks** → the hook `sanity` (branch `main`) exists since 22 December 2026. Copy its address.
    Then sanity.io/manage → project → API → **Webhooks** → new, paste the address, method POST, on create, update and delete. Keep the address secret.
    Visitors always see new Sanity content at once; this keeps Google's copy equal.
 8. **One useful article a month** by Yogi Bhupesh, from his own experience. Good first ones: what 200-hour training costs in Rishikesh and why; Hatha, Vinyasa or
@@ -79,11 +84,12 @@ If Search Console shows a security problem or manual action, add several weeks f
 
 ## 6. "Temporarily closed" on Google Maps
 
-The listing has photos "By owner", so somebody manages it. The Google account used in Chrome on this PC does not.
+The listing is managed and verified by **bhupesh.yoga@gmail.com**. "Temporarily closed" is set in that account itself (seen 22 December 2026).
+The saved hours there are "24 hours" every day; the website says Monday to Saturday, 8:00 to 18:00. Make both the same. The profile has no e-mail field.
 
-1. Only if the school is really open. Ask Yogi Bhupesh which Gmail address he used, and sign in with it.
+1. Only if the school is really open. Sign in with bhupesh.yoga@gmail.com.
 2. Open <https://business.google.com/locations> → Shiva Yoga Niketan → **Edit profile** → **Hours** → **Open with main hours** → Save.
-3. In the same place: e-mail info@, website `https://www.shivayoganiketan.com`, PIN code, category, new photos.
+3. In the same place: website `https://www.shivayoganiketan.com`, PIN code, category, new photos.
 4. If nobody knows the account: open the listing in Google Maps → **Claim this business** or **Own this business?**, or
    <https://business.google.com/add>, search the name, **Request access**. The present owner has a few days to answer.
 5. Without the account, anyone can use **Suggest an edit** → *Change name or other details* / opening status. Google decides.
@@ -94,7 +100,7 @@ The listing has photos "By owner", so somebody manages it. The Google account us
 |---|---|---|
 | Google Search Console | Searches people used, position in Google, clicks | Set up first, see part 5 |
 | Google Analytics 4 | Visitors, country, source, pages, forms sent, taps on phone / WhatsApp / e-mail | Added 22 December 2026: `G-4TK3KCW4TN` |
-| Cloudflare Web Analytics | Page views without cookies, so also people who decline them | Cloudflare → Analytics → Web analytics → choose the domain → Done |
+| Cloudflare Web Analytics | Page views without cookies, so also people who decline them | On since 22 December 2026: Cloudflare → Observability → Analytics → Web analytics |
 | Microsoft Clarity | Heat maps and recordings of how people use a page | Website is ready; needs your ID |
 | Bing Webmaster Tools | Searches in Bing | See part 5 |
 
@@ -109,3 +115,10 @@ Both count only visitors who press **Accept** on the cookie notice.
 
 **Links you share:** add where it was shared, then Analytics can tell them apart, for example
 `https://www.shivayoganiketan.com/?utm_source=instagram&utm_medium=bio`.
+
+## 8. AI assistants and agents (checked 22 December 2026)
+
+- Cloudflare → AI Crawl Control → Security: none of the 36 listed crawlers is blocked. Leave it that way, and leave **Bot fight mode** and **AI Labyrinth** off.
+- Cloudflare → Agent Readiness → Diagnostics: 3 of 5 "Quick wins"; the fourth (Content Signals) is now in `robots.txt`. The fifth, *Markdown for Agents*, needs
+  the paid Pro plan and is not needed: the pages are plain HTML and there is `llms.txt`.
+- The higher levels (logins, tools, payments for agents) are for shops and software. WebMCP is still an experiment in Chrome. Nothing to do.

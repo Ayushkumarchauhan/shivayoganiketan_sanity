@@ -17,20 +17,21 @@ Most settings live in **one object**: `SITE` at the top of `src/app/components/S
 
 - [ ] **Six retreats abroad** (Tuscany, Bali, Costa Rica ×2, Lapland, Sedona): dates set to 2027 on 22 Dec 2026. Confirm they really take place; the two in Costa Rica start on 5 January 2027.
 - [x] "Whispers of Stillness" removed from the homepage (22 Dec 2026).
-- [ ] **SEO texts in Sanity:** in the `studio` folder: `npx sanity exec seed/update-seo.mjs --with-user-token`.
-- [ ] **SEO steps:** Search Console, Bing, Google Business Profile, Sanity webhook. See `SEO_Guide.md`, parts 5 and 6.
+- [x] **SEO texts in Sanity** (done 22 Dec 2026): in the `studio` folder: `npx sanity exec seed/update-seo.mjs --with-user-token`.
+- [x] **Search Console**, info@, support@, form delivery and Cloudflare Web Analytics set up with bhupesh.yoga@gmail.com (22 Dec 2026).
+- [ ] **SEO steps left:** Bing, Google Business Profile, Sanity webhook (the Cloudflare hook `sanity` exists; paste its address in Sanity). See `SEO_Guide.md`, parts 5 and 6.
 - [ ] **Reviews** on Home, About and Contact name people and sample retreats. Keep only reviews from real students.
 - [ ] In the `studio` folder: `npx sanity exec seed/update-content.mjs --with-user-token` (deletes the six sample teachers in Sanity and adds the retreat price lists).
 - [ ] **Homepage numbers** (450+, 98%) and the **package prices** on Prices: confirm they are true.
 - [ ] **"Service times"** on Contact (Saturdays 4 pm, Sundays 9 & 11 am) look like template text: confirm or correct.
 - [x] **Founder's photo** added (22 Dec 2026).
-- [ ] **Google Maps says "Temporarily closed"** for Shiva Yoga Niketan. If the school is open, change it at business.google.com. Also change the e-mail there from support@ to info@ and check the PIN code.
+- [ ] **Google Maps says "Temporarily closed"** for Shiva Yoga Niketan. If the school is open, change it at business.google.com with bhupesh.yoga@gmail.com. Check the PIN code (249137 there, 249192 on the website) and the hours (24 hours there).
 - [ ] **Photo rights:** some old gallery photos have file names from another ashram ("yna-gallery"). Use only photos you own. The lifestyle pictures are not of your own school.
 - [ ] **After pushing, test this:** open `https://www.shivayoganiketan.com/programs` directly and refresh it. It must not say "Page not found".
 - [ ] **Look at a preview before going live:** push to a branch first. If Netlify is linked to GitHub, it can make a private preview link; merge only when it looks right.
 - [ ] **If a new version is bad:** Cloudflare → Workers & Pages → shivayoganiketan → **Deployments** → choose the last good one → **Rollback**.
 - [ ] **Get told when the site is down:** add the website to a free uptime checker.
-- [ ] **Check the inbox** for the test message "WEBSITE TEST - please ignore" (sent 22 Dec 2026).
+- [x] **Form test** arrived (22 Dec 2026).
 
 ---
 
@@ -42,7 +43,7 @@ Most settings live in **one object**: `SITE` at the top of `src/app/components/S
 - [ ] Reviews on Home, About and Contact, and the numbers 450+ / 98%, came with the template. Replace them with real ones or remove them.
 - [x] Six sample teachers: not real, removed from the website (22 Dec 2026).
 - [ ] Confirm the Rishikesh retreat prices (7 days USD 400 / 500, 15 days USD 650 / 850; taken from similar schools) and the opening hours (Mon–Sat 8:00–18:00).
-- [ ] **E-mail:** info@shivayoganiketan.com cannot receive mail yet. Follow `Gmail_Email_Setup.md`.
+- [x] **E-mail:** info@ and support@ receive mail (22 Dec 2026). Open: answering as info@, `Gmail_Email_Setup.md` Part 2.
 - [x] **Cloudflare move** done 22 Dec 2026; every push to `main` goes live by itself. Keep Netlify a few days, then delete that project. Settings are in `wrangler.jsonc` (Netlify: `netlify.toml`). `public/_redirects` may hold 301/302 lines only. Build command `npm run build`, deploy command `npx wrangler deploy`. Domain is registered at GoDaddy, DNS is at Cloudflare.
 - [ ] Photos: keep proof of the licence for each stock photo.
 - [ ] Links of the real Facebook, Instagram, X and YouTube pages (`SITE.social` in `SiteExtras.tsx`).
