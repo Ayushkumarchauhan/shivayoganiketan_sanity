@@ -10,22 +10,103 @@ were touched, and any follow-up notes.
 
 ## Conventions & standing rules (read first)
 
-- **All content, dates, and fees are edited in code** (not hardcoded in a CMS), so they can be
+- **Programs, Retreats, Teachers and Blog are edited in Sanity.** All other content, dates and fees are edited in code, so they can be
   changed easily in VS Code after export. Look for the relevant `const` arrays at the top of each
   page component.
-- **Images** (except the logo) are text placeholders via `placeholder("name")` and are meant to be
-  swapped with `.webp` files — see `Replacing_Images.md`.
+- **Images** are `.webp` files in `src/assets/site/` — see `Replacing_Images.md`. People without a real photo
+  show their initials.
 - **Design tokens are fixed** — no new brand colors or fonts. Palette: cream `#f8f3ed`,
   sage/green `#c3dbc5`, deep teal `#074240` (hover `#0a5552`), ink `#151515`, grey `#434a4a`,
   muted `#8b8a82`, border `#e8e0d8`. Fonts: Marcellus (headings), Lato (body/UI),
   Playfair Display Italic (accent). The only non-brand values are documented semantic form-state
   colors: `ERROR_COLOR = "#b23b2e"` (validation) and `SUCCESS_COLOR = "#074240"` (reuses brand teal).
-- **Build verification:** do **not** run `vite build` (it falsely fails on the missing
-  `index.html` entry). Verify with the esbuild bundle script: `node /tmp/build.mjs` run from
-  `/workspaces/default/code` — a clean result prints `BUNDLE OK, warnings: 0`.
+- **Build verification:** run `npm run build`; it must finish without errors.
 - Shared design-system components live in `src/app/components/ZenShared.tsx`
   (`Navbar`, `Footer`, `SectionBadge`, `StarRating`, `SelectMenu`, buttons, etc.) and
   `src/app/components/SiteExtras.tsx` (SEO/UX chrome — see below).
+
+---
+
+## [2026-12-22] Error pages and protection against breaking
+
+**Request:** "The website keeps breaking when I update Sanity. Make 404 and similar pages and show them when it happens."
+
+**Cause found:** every address except the homepage returned a server 404 when opened directly or refreshed
+(missing `_redirects`). Refreshing a page after a Sanity edit therefore looked like the edit had broken it.
+
+- New `src/app/components/ErrorPage.tsx`: "You are offline", "We've just updated the website" and "A brief pause".
+  One failed page no longer takes down the menu and footer. Wired in `routes.tsx` (`ErrorBoundary`, two levels).
+- After a new version is published, an open tab whose page file is gone reloads itself once.
+- `NotFoundPage.tsx`: own message for a retreat, program, teacher or article that was removed or renamed.
+- `public/404.html` (plain backup page), `public/maintenance.html` (switch it on in `public/_redirects`).
+- `cms/content.ts`: a wrong or damaged value in Sanity is ignored instead of crashing the page; one damaged item is
+  skipped, not the whole list. If Sanity is slow or down, the visitor's saved copy is shown, and newer content is
+  swapped in by itself when it arrives.
+- **Checked:** 771 page loads with missing or wrong Sanity values: 27 crashed before, 0 after.
+
+**Files:** `ErrorPage.tsx` (new), `NotFoundPage.tsx`, `routes.tsx`, `App.tsx`, `cms/content.ts`, `cms/client.ts`,
+`cms/config.ts`, `public/_redirects`, `public/404.html`, `public/maintenance.html`.
+
+---
+
+## [2026-12-22] Real photos (WebP), 2027 dates, faster loading, UX + SEO audit
+
+**Request:** use the owner's photos instead of placeholders (all WebP, favicon included), move dates to
+2027, check Sanity and the forms, make the site light and correct on every device, audit UX and SEO,
+fix "page not found" on direct links. **Do not touch the smooth scrolling** (`SmoothScroll.tsx` is unchanged).
+
+### Pictures
+- Every `placeholder("…")` box is gone. 71 pictures now live in `src/assets/site/`, all `.webp`, resized
+  (largest is about 220 KB; the originals went up to 2.8 MB).
+- New `src/app/components/siteImages.ts`: built-in photos by slug for programs, retreats, teachers and posts.
+  They show only when the item has no photo in Sanity.
+- New `initialsAvatar(name)` in `imagePlaceholder.ts`: a person without a real photo shows their initials.
+  **Rule: never put a stock photo next to a person's name.**
+- Logo is now `src/imports/logo-dark.webp` (the old `logo-dark.png` is unused and can be deleted).
+- `public/`: new `favicon.ico`, `favicon-48.png`, `favicon-192.png`, `apple-touch-icon.png` (from the logo) and
+  `og-cover.jpg` (share picture; kept as JPG because some apps cannot show a WebP preview).
+
+### Dates
+- Built-in dates moved to 2027 in 7 pages, including the homepage countdown (18 Sept 2027).
+- Sanity: the nine course dates of all 4 programs moved from 2022 to 2027.
+- Not changed: legal page dates, blog dates, and the dates of the 6 sample retreats abroad in Sanity.
+
+### Speed
+- `index.html`: early connections to Sanity and Google Fonts; fonts no longer block the first paint
+  (the `@import` in `styles/fonts.css` was removed).
+- `cms/content.ts`: a returning visitor sees the last saved content at once (kept up to 24 hours); the newest
+  content replaces it by itself about a second later.
+
+### Fixes found in the UX audit
+- Retreat booking form and homepage email box were cut off on phones.
+- "Open Profile" button was cut off on tablets; bottom bar was too wide on very small phones.
+- Blog category labels were cut in half.
+- The short enquiry boxes on About, Teachers, Teacher profile and Program pages **lost what the visitor typed**.
+  New `BookingLink` (`SiteExtras.tsx`) carries it into the application form.
+- Site search did nothing; it now finds programs, retreats, teachers, posts and pages.
+- Removed play buttons and social icons that did nothing on the homepage.
+- iPhone no longer zooms in when a field is tapped. Icon buttons and form fields have names for screen readers.
+
+### Leftover template text removed
+- Programs page "Dr. Simmons… Oral Surgeons… 50% discount" → the real early-booking price (USD 1200 instead of 1450).
+- "Tooth decay…" line under every blog title → the post's own short summary.
+- Contact page: sample phone number → the real one; two sample addresses in Minnesota are hidden.
+
+### SEO
+- `public/_redirects`: direct links and refreshes no longer return "Page not found" on Netlify.
+- `index.html`: real title, description and share tags; `noindex` removed from the raw page.
+- Shorter Google titles for programs and posts; gallery photos have descriptions; the two Rishikesh retreats
+  are in `sitemap.xml` and on the Sitemap page.
+
+### Checked
+- `vite build` succeeds. 18 pages at 7 widths (320–1920 px): nothing cut off, no sideways scrolling.
+- All forms tested with a stand-in for Web3Forms: contact, newsletter, application, homepage booking, callback,
+  retreat booking, blog comment.
+
+**Files:** `index.html`, `public/*`, `src/assets/site/*`, `src/imports/logo-dark.webp`, `src/styles/fonts.css`,
+`src/styles/theme.css`, `src/app/cms/content.ts`, `siteImages.ts`, `imagePlaceholder.ts` and most page components.
+
+**Follow-up for the owner:** see `Manual_Launch_Tasks.md` → "Open after 22 December 2026".
 
 ---
 

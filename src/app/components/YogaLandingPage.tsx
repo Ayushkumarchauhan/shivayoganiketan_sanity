@@ -4,7 +4,8 @@ import { submitForm, Honeypot, FormError } from "./SiteExtras";
 import { useCms } from "../cms/useCms";
 import svgPaths from "../../imports/svg-qtx3rc5tzi";
 import { imgQuote2 } from "../../imports/svg-3af3l";
-import { placeholder, LCP } from "./imagePlaceholder";
+import { initialsAvatar, LCP } from "./imagePlaceholder";
+import { PROGRAM_IMAGES, RETREAT_IMAGES } from "./siteImages";
 import {
   SectionBadge,
   StarRating,
@@ -13,43 +14,33 @@ import {
   OutlinedButton,
   SelectMenu,
 } from "./ZenShared";
-const imgFrame1000007866 = placeholder("imgFrame1000007866");
-const imgFrame1000007867 = placeholder("imgFrame1000007867");
-const imgVector = placeholder("imgVector");
-const imgHome2 = placeholder("imgHome2");
-const imgP2044 = placeholder("imgP2044");
-const imgP2045 = placeholder("imgP2045");
-const imgP2046 = placeholder("imgP2046");
-const imgP2047 = placeholder("imgP2047");
-const imgScreenshot20250724At1547072 = placeholder("imgScreenshot20250724At1547072");
-const imgP2048 = placeholder("imgP2048");
-const imgP2049 = placeholder("imgP2049");
-const imgP2050 = placeholder("imgP2050");
-const imgP2051 = placeholder("imgP2051");
-const imgP2052 = placeholder("imgP2052");
-const imgRectangle1 = placeholder("imgRectangle1");
-const imgRectangle3 = placeholder("imgRectangle3");
-const imgRectangle4 = placeholder("imgRectangle4");
-const imgFrame1000007885 = placeholder("imgFrame1000007885");
-const imgQuote3 = placeholder("imgQuote3");
-const imgQuote4 = placeholder("imgQuote4");
-const imgQuote5 = placeholder("imgQuote5");
-const imgQuote6 = placeholder("imgQuote6");
-const imgQuote7 = placeholder("imgQuote7");
-const imgRectangle40277 = placeholder("imgRectangle40277");
-const imgRectangle40278 = placeholder("imgRectangle40278");
-const imgQuote8 = placeholder("imgQuote8");
-const imgQuote9 = placeholder("imgQuote9");
-const imgRectangle40317 = placeholder("imgRectangle40317");
-const imgRectangle40311 = placeholder("imgRectangle40311");
-const imgRectangle40316 = placeholder("imgRectangle40316");
-const imgRectangle40315 = placeholder("imgRectangle40315");
-const imgRectangle40313 = placeholder("imgRectangle40313");
-const imgRectangle40314 = placeholder("imgRectangle40314");
-const imgRectangle40318 = placeholder("imgRectangle40318");
-const imgVector1 = placeholder("imgVector1");
-const imgHome3 = placeholder("imgHome3");
-const imgHome4 = placeholder("imgHome4");
+import imgFrame1000007866 from "../../assets/site/home-hero-tree-pose-mountains.webp";
+import imgFrame1000007867 from "../../assets/site/texture-soft.webp";
+import imgVector from "../../assets/site/icon-flower.webp";
+import imgHome2 from "../../assets/site/home-next-retreat-valley.webp";
+import imgP2044 from "../../assets/site/home-daily-yoga.webp";
+import imgP2045 from "../../assets/site/home-daily-meditation.webp";
+import imgP2046 from "../../assets/site/home-stays.webp";
+import imgP2047 from "../../assets/site/home-meals.webp";
+import imgScreenshot20250724At1547072 from "../../assets/site/home-about-singing-bowl.webp";
+const imgP2048 = PROGRAM_IMAGES["yoga-course-for-beginners"];
+const imgP2049 = PROGRAM_IMAGES["200-hrs-hatha-yoga-teacher-training"];
+const imgP2050 = PROGRAM_IMAGES["200-hrs-vinyasa-yoga-teacher-training"];
+const imgP2051 = PROGRAM_IMAGES["200-hrs-kundalini-yoga-teacher-training"];
+const imgP2052 = RETREAT_IMAGES["15-days-meditation-and-yoga-retreat"];
+import imgFrame1000007885 from "../../assets/site/texture-rainbow.webp";
+import imgRectangle40277 from "../../assets/site/home-video-1.webp";
+import imgRectangle40278 from "../../assets/site/home-video-2.webp";
+import imgRectangle40317 from "../../assets/site/gallery-class-1.webp";
+import imgRectangle40311 from "../../assets/site/gallery-terrace.webp";
+import imgRectangle40316 from "../../assets/site/gallery-class-2.webp";
+import imgRectangle40315 from "../../assets/site/gallery-shiva-statue.webp";
+import imgRectangle40313 from "../../assets/site/gallery-ghat.webp";
+import imgRectangle40314 from "../../assets/site/gallery-studio.webp";
+import imgRectangle40318 from "../../assets/site/gallery-class-3.webp";
+import imgVector1 from "../../assets/site/icon-flower-small.webp";
+import imgHome3 from "../../assets/site/home-wellness.webp";
+import imgHome4 from "../../assets/site/home-booking.webp";
 
 // ─── HERO ──────────────────────────────────────────────────────────────────────
 
@@ -175,31 +166,32 @@ const STATS = [
 // link to the retreats listing. Dates & prices are easy to edit here.
 export const RETREATS = [
   { title: "Yoga Course for Beginners",      href: "/programs/yoga-course-for-beginners",              img: imgP2048, date: "4-Week Course",     location: "Rishikesh, India", type: "Foundation",        price: "On request", desc: "A four-week preparatory series introducing newcomers to all the basic fundamentals of yoga." },
-  { title: "200 Hr Hatha Yoga TTC",          href: "/programs/200-hrs-hatha-yoga-teacher-training",    img: imgP2049, date: "7 Jul – 3 Aug 2022", location: "Rishikesh, India", type: "Yoga Alliance, USA", price: "USD 1450", desc: "A 200-hour Hatha teacher training in compliance with Yoga Alliance (USA) standards." },
-  { title: "200 Hr Vinyasa Yoga TTC",        href: "/programs/200-hrs-vinyasa-yoga-teacher-training",  img: imgP2050, date: "7 Jul – 3 Aug 2022", location: "Rishikesh, India", type: "Yoga Alliance, USA", price: "USD 1450", desc: "Accredited by Yoga Alliance (USA) — open to beginner trainees and practitioners alike." },
-  { title: "200 Hr Kundalini Yoga TTC",      href: "/programs/200-hrs-kundalini-yoga-teacher-training",img: imgP2051, date: "7 Jul – 3 Aug 2022", location: "Rishikesh, India", type: "Yoga Alliance, USA", price: "USD 1450", desc: "Blend academic knowledge with primary yoga practice on this accredited program." },
+  { title: "200 Hr Hatha Yoga TTC",          href: "/programs/200-hrs-hatha-yoga-teacher-training",    img: imgP2049, date: "7 Jul – 3 Aug 2027", location: "Rishikesh, India", type: "Yoga Alliance, USA", price: "USD 1450", desc: "A 200-hour Hatha teacher training in compliance with Yoga Alliance (USA) standards." },
+  { title: "200 Hr Vinyasa Yoga TTC",        href: "/programs/200-hrs-vinyasa-yoga-teacher-training",  img: imgP2050, date: "7 Jul – 3 Aug 2027", location: "Rishikesh, India", type: "Yoga Alliance, USA", price: "USD 1450", desc: "Accredited by Yoga Alliance (USA) — open to beginner trainees and practitioners alike." },
+  { title: "200 Hr Kundalini Yoga TTC",      href: "/programs/200-hrs-kundalini-yoga-teacher-training",img: imgP2051, date: "7 Jul – 3 Aug 2027", location: "Rishikesh, India", type: "Yoga Alliance, USA", price: "USD 1450", desc: "Blend academic knowledge with primary yoga practice on this accredited program." },
   { title: "15 Days Meditation & Yoga Retreat", href: "/retreats",                                    img: imgP2052, date: "Year-round",        location: "Rishikesh, India", type: "Retreat",           price: "On request", desc: "One of the most precise and affordable 15-day rejuvenating yoga experiences, offered all year round." },
   { title: "7 Days Meditation & Yoga Retreat",  href: "/retreats",                                    img: imgP2049, date: "Year-round",        location: "Rishikesh, India", type: "Retreat",           price: "On request", desc: "A wonderful recreating holiday for beginners and instructors — understand your body and its patterns." },
 ];
 
 const INSTRUCTORS = [
-  { name: "Angela Carbone", role: "Yoga Teacher & Therapist",        img: imgRectangle1 },
-  { name: "Marco Sereni",   role: "Meditation Guide & Breathwork",   img: imgRectangle3 },
-  { name: "Lucia Mori",     role: "Holistic Wellness Practitioner",  img: imgRectangle4 },
+  { name: "Angela Carbone", role: "Yoga Teacher & Therapist",        img: initialsAvatar("Angela Carbone") },
+  { name: "Marco Sereni",   role: "Meditation Guide & Breathwork",   img: initialsAvatar("Marco Sereni") },
+  { name: "Lucia Mori",     role: "Holistic Wellness Practitioner",  img: initialsAvatar("Lucia Mori") },
 ];
 
 const REVIEWS = [
-  { quote: "\"I came to this retreat overwhelmed by life. Each practice, each meal, each moment of stillness helped me soften. I found a sense of peace I hadn't felt in years — it truly changed something deep inside.\"", author: "Emily R., Roots of Stillness – Tuscany", img: imgQuote3 },
-  { quote: "\"Something about the silence, the land, and the guided reflections helped me peel back layers I didn't even know I was holding onto. This retreat helped me see myself clearly, and I carry that with me every day.\"", author: "Alina K., The Inner Horizon – Sedona", img: imgQuote4 },
-  { quote: "\"I had been living in my head for too long. The quiet mornings, the slow yoga, the nourishing food — they all helped me soften back into my body. I left feeling radiant and real again.\"", author: "Sofia G., Roots of Stillness – Tuscany", img: imgQuote5 },
-  { quote: "\"From the ocean meditations to the gentle movement sessions, every detail of the retreat felt like it was designed for deep healing. I left feeling lighter, clearer, and more connected to myself.\"", author: "David M., Sacred Flow – Bali", img: imgQuote6 },
-  { quote: "The snow, the stillness, the candlelit evenings — it all created a space where I could finally slow down. This retreat helped me reconnect with the part of myself that knows how to just be.\"", author: "Jonas L., Winter of Presence – Finland", img: imgQuote7 },
-  { quote: "\"This wasn't just a break. It was a return to presence. The jungle, the people, the practices — they brought me back to my breath, to my body, to a feeling of aliveness I had forgotten.\"", author: "Priya S., Awaken in the Wild – Costa Rica", img: imgQuote8 },
-  { quote: "\"There was something sacred about the whole experience. I felt held, seen, and supported — not just by the facilitators, but by the space itself. I returned home with more clarity and more heart.\"", author: "Mateo B., Sacred Flow – Bali", img: imgQuote9 },
+  { quote: "\"I came to this retreat overwhelmed by life. Each practice, each meal, each moment of stillness helped me soften. I found a sense of peace I hadn't felt in years — it truly changed something deep inside.\"", author: "Emily R., Roots of Stillness – Tuscany", img: initialsAvatar("Emily R") },
+  { quote: "\"Something about the silence, the land, and the guided reflections helped me peel back layers I didn't even know I was holding onto. This retreat helped me see myself clearly, and I carry that with me every day.\"", author: "Alina K., The Inner Horizon – Sedona", img: initialsAvatar("Alina K") },
+  { quote: "\"I had been living in my head for too long. The quiet mornings, the slow yoga, the nourishing food — they all helped me soften back into my body. I left feeling radiant and real again.\"", author: "Sofia G., Roots of Stillness – Tuscany", img: initialsAvatar("Sofia G") },
+  { quote: "\"From the ocean meditations to the gentle movement sessions, every detail of the retreat felt like it was designed for deep healing. I left feeling lighter, clearer, and more connected to myself.\"", author: "David M., Sacred Flow – Bali", img: initialsAvatar("David M") },
+  { quote: "The snow, the stillness, the candlelit evenings — it all created a space where I could finally slow down. This retreat helped me reconnect with the part of myself that knows how to just be.\"", author: "Jonas L., Winter of Presence – Finland", img: initialsAvatar("Jonas L") },
+  { quote: "\"This wasn't just a break. It was a return to presence. The jungle, the people, the practices — they brought me back to my breath, to my body, to a feeling of aliveness I had forgotten.\"", author: "Priya S., Awaken in the Wild – Costa Rica", img: initialsAvatar("Priya S") },
+  { quote: "\"There was something sacred about the whole experience. I felt held, seen, and supported — not just by the facilitators, but by the space itself. I returned home with more clarity and more heart.\"", author: "Mateo B., Sacred Flow – Bali", img: initialsAvatar("Mateo B") },
 ];
 
 const VIDEO_THUMBS = [imgRectangle40277, imgRectangle40278];
 const GALLERY_ROW1 = [imgRectangle40317, imgRectangle40311, imgRectangle40316];
+const GALLERY_ALT = ["A large yoga class in white at the hall", "Morning practice on the terrace", "Students in boat pose on red mats", "The Shiva statue in the River Ganges, Rishikesh", "Bathing steps beside the River Ganges", "Boat pose practice in the wooden studio", "Students in prayer position during class"];
 const GALLERY_ROW2 = [imgRectangle40315, imgRectangle40313, imgRectangle40314, imgRectangle40318];
 
 const CONDITIONS = [
@@ -240,7 +232,7 @@ function ReviewCard({ review }: { review: ReviewItem }) {
 
 function VideoCard({ src }: { src: string }) {
   return (
-    <div className="relative h-[220px] sm:h-[300px] lg:h-[540px] rounded-[16px] lg:rounded-[20px] overflow-hidden cursor-pointer group break-inside-avoid mb-5 lg:mb-[40px]">
+    <div className="relative h-[220px] sm:h-[300px] lg:h-[540px] rounded-[16px] lg:rounded-[20px] overflow-hidden group break-inside-avoid mb-5 lg:mb-[40px]">
       <img
         src={src}
         alt=""
@@ -250,13 +242,6 @@ function VideoCard({ src }: { src: string }) {
         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
       />
       <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="w-14 h-14 lg:w-[80px] lg:h-[80px] bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-          <svg width="20" height="20" viewBox="0 0 80 80" fill="none" className="ml-1">
-            <path d={svgPaths.p3537c9a0} fill="#151515" />
-          </svg>
-        </div>
-      </div>
     </div>
   );
 }
@@ -322,7 +307,7 @@ function AboutSection() {
           <div className="aspect-square overflow-hidden" style={{ borderRadius: "40% 40% 50% 50% / 40% 40% 50% 50%" }}>
             <img
               src={imgScreenshot20250724At1547072}
-              alt="Zen Retreat flower"
+              alt="Singing bowls being played during a sound-healing session"
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover object-center"
@@ -469,14 +454,14 @@ function useUpcoming(): Retreat[] {
   const { programs, retreats } = useCms();
   const progCards: Retreat[] = programs
     ? programs.filter((p) => p.featured).map((p, i) => ({
-        title: p.title, href: `/programs/${p.slug}`, img: p.heroImg ?? UPCOMING_IMGS[i % UPCOMING_IMGS.length],
+        title: p.title, href: `/programs/${p.slug}`, img: p.heroImg ?? PROGRAM_IMAGES[p.slug] ?? UPCOMING_IMGS[i % UPCOMING_IMGS.length],
         date: p.dates?.[0]?.period ?? p.duration ?? "", location: "Rishikesh, India",
         type: p.accreditation || p.badge, price: p.dates?.[0]?.price ?? p.fees?.[0]?.price ?? "On request", desc: p.cardSummary,
       }))
     : RETREATS.filter((r) => r.href.startsWith("/programs/"));
   const retreatCards: Retreat[] = retreats
     ? retreats.filter((r) => r.featured).map((r, i) => ({
-        title: r.name, href: `/retreats/${r.slug}`, img: r.heroImg ?? UPCOMING_IMGS[(i + 4) % UPCOMING_IMGS.length],
+        title: r.name, href: `/retreats/${r.slug}`, img: r.heroImg ?? RETREAT_IMAGES[r.slug] ?? UPCOMING_IMGS[(i + 4) % UPCOMING_IMGS.length],
         date: r.date, location: r.location, type: r.badge || "Retreat", price: r.price || "On request", desc: r.tagline,
       }))
     : RETREATS.filter((r) => !r.href.startsWith("/programs/"));
@@ -643,22 +628,8 @@ function InstructorsSection() {
               </div>
               {/* Footer */}
               <div className="flex items-center justify-between">
-                {/* Social */}
-                <div className="flex gap-2">
-                  {["F", "in", "ig"].map((s, idx) => (
-                    <div key={s} className="w-9 h-9 lg:w-[45px] lg:h-[45px] bg-[#FAE1FB] rounded-full flex items-center justify-center cursor-pointer hover:bg-[#e8c5e9] transition-colors">
-                      {idx === 0 && <svg width="8" height="14" viewBox="0 0 45 45" fill="none"><path d={svgPaths.p2da27080} fill="#151515" /></svg>}
-                      {idx === 1 && <svg width="14" height="14" viewBox="0 0 45 45" fill="none"><path d={svgPaths.p3e749d00} fill="#151515" /></svg>}
-                      {idx === 2 && <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d={svgPaths.p1211c900} fill="#151515" />
-                        <path d={svgPaths.pf070500} fill="#151515" />
-                        <path d={svgPaths.p1b2fe080} fill="#151515" />
-                      </svg>}
-                    </div>
-                  ))}
-                </div>
                 {/* Open profile */}
-                <Link to="/teachers" className="border border-[#151515] flex items-center gap-2 px-4 py-2 lg:px-[30px] lg:py-[16px] rounded-full cursor-pointer hover:bg-[#151515] hover:text-white transition-colors group">
+                <Link to="/teachers" className="border border-[#151515] flex items-center gap-2 px-4 py-2 lg:px-6 xl:px-[30px] lg:py-3 xl:py-[16px] whitespace-nowrap rounded-full cursor-pointer hover:bg-[#151515] hover:text-white transition-colors group">
                   <span className="font-['Lato:Medium',sans-serif] text-[12px] lg:text-[16px] text-[#1e1b1b] group-hover:text-white">Open Profile</span>
                   <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
                     <path d={svgPaths.p29f60cc0} fill="currentColor" className="group-hover:text-white text-[#151515]" />
@@ -681,7 +652,7 @@ function InstructorsSection() {
 // ─── COUNTDOWN ────────────────────────────────────────────────────────────────
 
 // Defined outside any component so the reference is stable across renders
-const RETREAT_TARGET_MS = new Date("2026-09-18T09:00:00").getTime();
+const RETREAT_TARGET_MS = new Date("2027-09-18T09:00:00").getTime();
 
 function useCountdown() {
   const [time, setTime] = useState({ d: 0, h: 0, m: 0, s: 0 });
@@ -805,9 +776,9 @@ function GallerySection() {
               key={i}
               className="relative rounded-[12px] lg:rounded-[20px] overflow-hidden aspect-[3/4] sm:aspect-[4/3]"
             >
-              <img src={img} alt="" loading="lazy" decoding="async" style={{ willChange: "transform" }} className="absolute inset-0 w-full h-full object-cover" />
+              <img src={img} alt={GALLERY_ALT[i]} loading="lazy" decoding="async" style={{ willChange: "transform" }} className="absolute inset-0 w-full h-full object-cover" />
               {i === 1 && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/20 backdrop-blur-[2px] p-4 text-center">
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#f8f3ed]/75 p-2 sm:p-4 text-center">
                   <p className="font-['Marcellus:Regular',sans-serif] text-[#074240] text-[10px] sm:text-[12px] lg:text-[18px] tracking-[1px] uppercase mb-2">
                     Photo gallery
                   </p>
@@ -827,7 +798,7 @@ function GallerySection() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 lg:gap-5">
           {GALLERY_ROW2.map((img, i) => (
             <div key={i} className="relative rounded-[12px] lg:rounded-[20px] overflow-hidden aspect-[3/4] sm:aspect-[4/3]">
-              <img src={img} alt="" loading="lazy" decoding="async" style={{ willChange: "transform" }} className="absolute inset-0 w-full h-full object-cover" />
+              <img src={img} alt={GALLERY_ALT[i + 3]} loading="lazy" decoding="async" style={{ willChange: "transform" }} className="absolute inset-0 w-full h-full object-cover" />
             </div>
           ))}
         </div>
@@ -973,14 +944,14 @@ function BookingSection() {
               placeholder="Your Name"
               className="w-full bg-white rounded-[30px] px-5 lg:px-[25px] py-3 lg:py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none focus:ring-2 focus:ring-[#c3dbc5]"
             />
-            <div className="flex gap-3 lg:gap-[15px]">
+            <div className="flex flex-col sm:flex-row gap-3 lg:gap-[15px]">
               <input
                 type="tel"
                 name="phone"
                 autoComplete="tel"
                 aria-label="Your phone"
                 placeholder="Your Phone"
-                className="flex-1 bg-white rounded-[30px] px-5 lg:px-[25px] py-3 lg:py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none focus:ring-2 focus:ring-[#c3dbc5]"
+                className="flex-1 min-w-0 bg-white rounded-[30px] px-5 lg:px-[25px] py-3 lg:py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none focus:ring-2 focus:ring-[#c3dbc5]"
               />
               <input
                 type="email"
@@ -989,7 +960,7 @@ function BookingSection() {
                 required
                 aria-label="Your email"
                 placeholder="Your Email"
-                className="flex-1 bg-white rounded-[30px] px-5 lg:px-[25px] py-3 lg:py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none focus:ring-2 focus:ring-[#c3dbc5]"
+                className="flex-1 min-w-0 bg-white rounded-[30px] px-5 lg:px-[25px] py-3 lg:py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none focus:ring-2 focus:ring-[#c3dbc5]"
               />
             </div>
             <SelectMenu

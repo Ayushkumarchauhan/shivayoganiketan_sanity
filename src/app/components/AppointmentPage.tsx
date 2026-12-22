@@ -1,13 +1,13 @@
 import { submitForm, Honeypot, FormError } from "./SiteExtras";
-import { useState, useEffect } from "react";
+import { useState, useEffect, cloneElement, isValidElement } from "react";
 import { useCms } from "../cms/useCms";
-import { Link, useSearchParams } from "react-router";
+import { Link, useSearchParams, useLocation } from "react-router";
 import { SelectMenu } from "./ZenShared";
-import { placeholder } from "./imagePlaceholder";
+
 
 // ─── Images ───────────────────────────────────────────────────────────────────
-const imgYoga = placeholder("imgYoga");
-const imgTexture = placeholder("imgTexture");
+import imgYoga from "../../assets/site/appointment-hero.webp";
+import imgTexture from "../../assets/site/texture-soft.webp";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Application Form data
@@ -24,15 +24,15 @@ const COURSES = [
 ];
 
 const COURSE_DATES = [
-  "7th January 2022 – 3rd February 2022",
-  "7th February 2022 – 3rd March 2022",
-  "7th March 2022 – 3rd April 2022",
-  "7th April 2022 – 3rd May 2022",
-  "7th May 2022 – 3rd June 2022",
-  "7th June 2022 – 3rd July 2022",
-  "7th July 2022 – 3rd August 2022",
-  "7th August 2022 – 3rd September 2022",
-  "7th September 2022 – 3rd October 2022",
+  "7th January 2027 – 3rd February 2027",
+  "7th February 2027 – 3rd March 2027",
+  "7th March 2027 – 3rd April 2027",
+  "7th April 2027 – 3rd May 2027",
+  "7th May 2027 – 3rd June 2027",
+  "7th June 2027 – 3rd July 2027",
+  "7th July 2027 – 3rd August 2027",
+  "7th August 2027 – 3rd September 2027",
+  "7th September 2027 – 3rd October 2027",
 ];
 
 const REGISTRATION_FEE = "USD 200";
@@ -48,7 +48,7 @@ function AppField({ label, required, children }: { label: string; required?: boo
         {label}
         {required && <span className="text-[#074240]"> *</span>}
       </span>
-      {children}
+      {isValidElement<{ "aria-label"?: string }>(children) ? cloneElement(children, { "aria-label": label }) : children}
     </div>
   );
 }
@@ -71,7 +71,9 @@ export default function AppointmentPage() {
   const cmsDates = programs ? [...new Set(programs.flatMap((p) => (p.dates ?? []).map((d) => d.period)))] : null;
   const courseDates = cmsDates ? (cmsDates.length ? cmsDates : ["Flexible — we'll discuss dates with you"]) : COURSE_DATES;
 
-  const [f, setF] = useState({ ...EMPTY_APP });
+  // Name / phone / email typed in a short enquiry box on another page (see BookingLink).
+  const typed = (useLocation().state as { typed?: { name: string; mobile: string; email: string } } | null)?.typed;
+  const [f, setF] = useState({ ...EMPTY_APP, ...typed });
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {

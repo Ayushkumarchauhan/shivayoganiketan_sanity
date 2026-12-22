@@ -7,21 +7,20 @@ import { SITE, submitForm, Honeypot, FormError, usePageMeta, useJsonLd, absUrl }
 import NotFoundPage from "./NotFoundPage";
 import svgPaths from "../../imports/OpenRetreat/svg-6kr3we1r79";
 import { SelectMenu } from "./ZenShared";
-import { placeholder, LCP } from "./imagePlaceholder";
+import { LCP } from "./imagePlaceholder";
+import { RETREAT_IMAGES } from "./siteImages";
 
 // ─── Images ──────────────────────────────────────────────────────────────────
-const imgTexture = placeholder("imgTexture");
-const imgHeroPortrait = placeholder("imgHeroPortrait");
-const imgMap = placeholder("imgMap");
-const imgBooking = placeholder("imgBooking");
+import imgTexture from "../../assets/site/texture-soft.webp";
+import imgBooking from "../../assets/site/retreat-booking.webp";
 
 // Retreat-specific hero images
-const imgCard1 = placeholder("imgCard1");
-const imgCard2 = placeholder("imgCard2");
-const imgCard3 = placeholder("imgCard3");
-const imgCard4 = placeholder("imgCard4");
-const imgCard5 = placeholder("imgCard5");
-const imgCard6 = placeholder("imgCard6");
+const imgCard1 = RETREAT_IMAGES["roots-of-stillness"];
+const imgCard2 = RETREAT_IMAGES["sacred-flow"];
+const imgCard3 = RETREAT_IMAGES["awaken-in-the-wild"];
+const imgCard4 = RETREAT_IMAGES["paths-of-awakening"];
+const imgCard5 = RETREAT_IMAGES["winter-of-presence"];
+const imgCard6 = RETREAT_IMAGES["the-inner-horizon"];
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 interface RetreatData {
@@ -55,7 +54,7 @@ export const ALL_RETREATS: RetreatData[] = [
     name: "Roots of Stillness",
     badge: "Yoga & Meditation",
     tagline: "Join volunteers to prepare and serve meals to families in need.",
-    date: "September 18–24, 2025",
+    date: "September 18–24, 2027",
     time: "12:00 PM",
     location: "Tuscany, Italy",
     heroImg: imgCard1,
@@ -67,7 +66,7 @@ export const ALL_RETREATS: RetreatData[] = [
     name: "Sacred Flow",
     badge: "Intuitive Movement",
     tagline: "Surrender to the rhythm of intuitive movement and find freedom in your practice.",
-    date: "October 10–17, 2025",
+    date: "October 10–17, 2027",
     time: "9:00 AM",
     location: "Bali, Indonesia",
     heroImg: imgCard2,
@@ -81,7 +80,7 @@ export const ALL_RETREATS: RetreatData[] = [
     name: "Awaken in the Wild",
     badge: "Meditation & Clean Eating",
     tagline: "Reconnect with nature's wisdom through immersive wilderness meditation and nourishing whole foods.",
-    date: "January 5–12, 2026",
+    date: "January 5–12, 2027",
     time: "8:00 AM",
     location: "Costa Rica",
     heroImg: imgCard3,
@@ -95,7 +94,7 @@ export const ALL_RETREATS: RetreatData[] = [
     name: "Paths of Awakening",
     badge: "Mindful Movement",
     tagline: "Walk the ancient paths of mindful movement and discover your own quiet centre.",
-    date: "January 5–12, 2026",
+    date: "January 5–12, 2027",
     time: "8:00 AM",
     location: "Costa Rica",
     heroImg: imgCard4,
@@ -109,7 +108,7 @@ export const ALL_RETREATS: RetreatData[] = [
     name: "Winter of Presence",
     badge: "Yin Yoga & Mindfulness",
     tagline: "Let the stillness of winter guide you inward through gentle yin yoga and mindfulness practice.",
-    date: "December 12–16, 2025",
+    date: "December 12–16, 2027",
     time: "10:00 AM",
     location: "Lapland, Finland",
     heroImg: imgCard5,
@@ -123,7 +122,7 @@ export const ALL_RETREATS: RetreatData[] = [
     name: "The Inner Horizon",
     badge: "Spiritual Exploration",
     tagline: "Journey to the edge of the self through sacred ceremony and spirit-led exploration.",
-    date: "November 2–7, 2025",
+    date: "November 2–7, 2027",
     time: "9:30 AM",
     location: "Sedona, USA",
     heroImg: imgCard6,
@@ -137,7 +136,7 @@ const ARROW_RIGHT = svgPaths.pb429800;
 const ARROW_LEFT  = svgPaths.p37389300;
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
-// "September 18–24, 2025" / "December 12–16, 2025" → ISO start/end dates for schema.org.
+// "September 18–24, 2027" / "December 12–16, 2027" → ISO start/end dates for schema.org.
 const MONTHS = ["january","february","march","april","may","june","july","august","september","october","november","december"];
 function parseDateRange(label: string): { startDate?: string; endDate?: string } {
   const m = label.match(/([A-Za-z]+)\s+(\d{1,2})\s*[–-]\s*(?:([A-Za-z]+)\s+)?(\d{1,2}),\s*(\d{4})/);
@@ -158,7 +157,7 @@ function useRetreatList(): RetreatData[] {
     if (!retreats) return ALL_RETREATS;
     return retreats.map((r, i) => ({
       ...r,
-      heroImg: r.heroImg ?? HERO_FALLBACKS[i % HERO_FALLBACKS.length],
+      heroImg: r.heroImg ?? RETREAT_IMAGES[r.slug] ?? HERO_FALLBACKS[i % HERO_FALLBACKS.length],
       // Previous / next links follow the "Display order" set in Sanity.
       prevTitle: retreats[i - 1]?.name, prevSlug: retreats[i - 1]?.slug,
       nextTitle: retreats[i + 1]?.name, nextSlug: retreats[i + 1]?.slug,
@@ -392,8 +391,8 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
           {/* Map image */}
           <div className="hidden lg:block relative rounded-[16px] lg:rounded-[20px] overflow-hidden w-[280px] xl:w-[320px] shrink-0 min-h-[200px]">
             <img
-              src={imgMap}
-              alt="Venue map"
+              src={retreat.heroImg}
+              alt={`${retreat.name} — ${retreat.location}`}
               loading="lazy"
               decoding="async"
               className="absolute inset-0 w-full h-full object-cover"
@@ -431,7 +430,7 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
           </div>
 
           {/* Right: form */}
-          <div className="flex-1 flex flex-col gap-8 lg:gap-[50px]">
+          <div className="w-full min-w-0 flex-1 flex flex-col gap-8 lg:gap-[50px]">
             {/* Heading */}
             <div className="flex flex-col gap-5 lg:gap-[50px]">
               <h2 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[40px] sm:text-[54px] lg:text-[60px] tracking-[-2px] leading-tight text-center lg:text-left">
@@ -453,7 +452,7 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
                 placeholder="Your Name"
                 className="w-full bg-white rounded-[30px] px-6 py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] outline-none placeholder:text-[#434a4a]"
               />
-              <div className="flex gap-4">
+              <div className="flex flex-col sm:flex-row gap-4">
                 <input
                   type="tel"
                   name="phone"
@@ -479,9 +478,10 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
                 triggerClassName="bg-white rounded-[30px] px-6 py-4 font-['Lato:Regular',sans-serif] text-[16px]"
                 options={retreats.map((r) => ({ label: r.name, value: r.slug }))}
               />
-              <div className="flex gap-4">
+              <div className="flex flex-col sm:flex-row gap-4">
                 <input
                   type="date"
+                  aria-label="Preferred date"
                   name="date"
                   value={form.date}
                   onChange={handleChange}
@@ -489,6 +489,7 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
                 />
                 <input
                   type="time"
+                  aria-label="Preferred time"
                   name="time"
                   value={form.time}
                   onChange={handleChange}

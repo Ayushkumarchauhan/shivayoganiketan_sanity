@@ -9,7 +9,7 @@
    `display=swap` keeps text visible immediately using a
    fallback while the webfont loads (no invisible-text delay).
 ------------------------------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Lato:wght@400;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap');
+/* The fonts are loaded from index.html, so they no longer hold up the first paint. */
 
 /* -------------------------------------------------------
    Map Figma-exported font-family names → real Google Fonts

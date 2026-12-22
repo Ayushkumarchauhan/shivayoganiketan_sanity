@@ -39,7 +39,7 @@ Everything else (homepage text, About story, contact details, prices table, lega
 
 ### Every type
 - **Web address (slug):** click **Generate** after typing the title. ⚠️ Don't change it once published, because old links and Google results would break. If you must change it, tell the developer so a redirect can be added.
-- **Photos:** upload any size; Sanity resizes and compresses them automatically. After uploading, **click the photo → drag the circle (hotspot)** onto the most important part (e.g. a face) so crops look right on phones.
+- **Photos:** upload any size; Sanity resizes them and sends visitors a small WebP version automatically. After uploading, **click the photo → drag the circle (hotspot)** onto the most important part (e.g. a face) so crops look right on phones.
 - **Alternative text:** always describe the photo in a sentence. It helps Google and visually-impaired visitors.
 - **SEO tab (optional):** a custom Google title (50–60 characters) and description (120–160). Leave empty and they're generated for you.
 
@@ -81,11 +81,22 @@ Everything else (homepage text, About story, contact details, prices table, lega
 
 ---
 
+## How to edit without breaking anything
+
+1. **Don't change the web address (slug)** of something already published. Old links and Google results stop working.
+2. **Unpublish, don't delete.** You can bring an unpublished item back.
+3. **Never empty a whole list.** If no retreat (or program, teacher, post) is published, the old sample content comes back. Keep at least one.
+4. **Photos:** wait until the photo is visible before you press Publish.
+5. **Publish one item, look at the website, then do the next.**
+6. **Undo:** open the item → **⋯** menu → **History** → choose the earlier version → **Restore**.
+
+---
+
 ## If something looks wrong
 
 | Problem | Fix |
 |---|---|
-| My change isn't on the website | Did you press **Publish**? Then wait ~1 minute and hard-refresh (Ctrl/Cmd + Shift + R). |
+| My change isn't on the website | Did you press **Publish**? Then wait ~1 minute and refresh the page **once**. The old text may show for a second before your change appears. |
 | A whole section went back to the old sample content | That list is **empty** in Sanity (e.g. everything was unpublished). Publish at least one item again. |
 | The website shows old content everywhere | Sanity may be unreachable, so the site falls back to its built-in content. Check https://www.sanity-status.com. |
 | I need to switch Sanity off temporarily | Developer: set `enabled: false` in `src/app/cms/config.ts`. |
@@ -96,6 +107,6 @@ Everything else (homepage text, About story, contact details, prices table, lega
 ## For developers
 - Studio code: `/studio` (separate app, Sanity v6). Content forms: `studio/schemaTypes/`.
 - Website side: `src/app/cms/`. `content.ts` holds the single GROQ query and the mapping into page shapes, `RichText.tsx` renders Portable Text in the site's styles, and `useCms()` is the hook every page uses.
-- Content loads **once per visit** in the root route `loader` (`routes.tsx`). Each list falls back to the page's built-in array if it's empty in Sanity.
-- `pnpm build` regenerates `public/sitemap.xml` from Sanity first (`scripts/generate-sitemap.mjs`).
+- Content loads **once per visit** in the root route `loader` (`routes.tsx`). The last good copy is kept in the browser for up to 24 hours (`STORE_KEY` in `cms/content.ts`; raise the number if you change the data shapes) and newer content is swapped in by itself. Each list falls back to the page's built-in array if it's empty in Sanity.
+- After adding or removing items, run `npm run sitemap` to rebuild `public/sitemap.xml` from Sanity, then commit it.
 - Adding a field: add it to the schema → add it to the mapping in `cms/content.ts` → use it in the page → redeploy the Studio (`cd studio && npx sanity deploy`).

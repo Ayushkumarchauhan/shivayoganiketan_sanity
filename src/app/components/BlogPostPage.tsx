@@ -5,26 +5,23 @@ import { useCms } from "../cms/useCms";
 import { RichText } from "../cms/RichText";
 import type { PortableTextBlock } from "@portabletext/react";
 import { useParams, Link } from "react-router";
-import { placeholder, LCP } from "./imagePlaceholder";
+import { initialsAvatar, LCP } from "./imagePlaceholder";
+import { POST_IMAGES } from "./siteImages";
 
 // ─── Images — OpenPost1-1 (article body pool) ────────────────────────────────
-const imgTexture = placeholder("imgTexture");
-const imgHero1 = placeholder("imgHero1");
-const imgOverlay1 = placeholder("imgOverlay1");
-const imgBody1 = placeholder("imgBody1");
-const imgBody2 = placeholder("imgBody2");
-const imgBody4 = placeholder("imgBody4");
-const imgRelated1 = placeholder("imgRelated1");
-const imgRelated2 = placeholder("imgRelated2");
-const imgRelated3 = placeholder("imgRelated3");
-const imgAvatar = placeholder("imgAvatar");
-const imgCommentA = placeholder("imgCommentA");
-const imgCommentB = placeholder("imgCommentB");
-const imgSidecard = placeholder("imgSidecard");
+import imgTexture from "../../assets/site/texture-soft.webp";
+import imgHero1 from "../../assets/site/article-2.webp";
+import imgOverlay1 from "../../assets/site/texture-soft.webp";
+import imgBody1 from "../../assets/site/blog-body-1.webp";
+import imgBody2 from "../../assets/site/blog-body-2.webp";
+import imgBody4 from "../../assets/site/blog-body-3.webp";
+const imgRelated1 = POST_IMAGES["wound-care-rehab-recovery-1"];
+const imgRelated2 = POST_IMAGES["three-years-post-injury-1"];
+const imgRelated3 = POST_IMAGES["life-devoted-helping-others-1"];
 
 // ─── Images — OpenPost2 (unique variant-2 hero + extra images) ───────────────
-const imgHero2 = placeholder("imgHero2");
-const imgBody5 = placeholder("imgBody5");
+const imgHero2 = imgHero1;
+import imgBody5 from "../../assets/site/blog-body-4.webp";
 
 // ─── Shared post data (mirrors BlogPage.tsx BLOG_POSTS) ──────────────────────
 // Built-in content — shown when Sanity has no published posts (and used to seed Sanity).
@@ -47,9 +44,9 @@ const RELATED_POSTS = [
 ];
 
 const COMMENTS = [
-  { avatar: imgAvatar,   name: "Anna Rue",       date: "November 22, 2023", text: "Really insightful article — the section on breathwork timing was exactly what I needed. Thank you for sharing." },
-  { avatar: imgCommentA, name: "Jeremy Adelman", date: "October 15, 2023",  text: "I've been practising yoga for 10 years and this gives great scientific backing for what I've experienced personally." },
-  { avatar: imgCommentB, name: "Maria Santos",   date: "September 8, 2023", text: "Could you expand on the nervous-system regulation part? I'd love a deeper dive into that topic." },
+  { avatar: initialsAvatar("Anna Rue"),   name: "Anna Rue",       date: "November 22, 2023", text: "Really insightful article — the section on breathwork timing was exactly what I needed. Thank you for sharing." },
+  { avatar: initialsAvatar("Jeremy Adelman"), name: "Jeremy Adelman", date: "October 15, 2023",  text: "I've been practising yoga for 10 years and this gives great scientific backing for what I've experienced personally." },
+  { avatar: initialsAvatar("Maria Santos"), name: "Maria Santos",   date: "September 8, 2023", text: "Could you expand on the nervous-system regulation part? I'd love a deeper dive into that topic." },
 ];
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -130,7 +127,7 @@ function ArticleBody({ withSideAside = false }: { withSideAside?: boolean }) {
         <img src={imgBody1} alt="Article illustration" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
         <img loading="lazy" decoding="async" src={imgTexture} alt="" className="absolute inset-0 w-full h-full object-cover mix-blend-lighten opacity-10 pointer-events-none" />
       </div>
-      <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] text-center -mt-4">Photo by Conscious Design / Unsplash</p>
+
 
       {/* Split card: image left + CTA text right */}
       <div className="flex flex-col lg:flex-row rounded-[20px] overflow-hidden">
@@ -237,7 +234,7 @@ function AuthorCard({ name, bio }: { name: string; bio: string }) {
   return (
     <div className="bg-white rounded-[20px] overflow-hidden flex flex-col sm:flex-row gap-0">
       <div className="relative sm:w-[200px] lg:w-[240px] h-[180px] sm:h-auto shrink-0">
-        <img src={imgSidecard} alt={name} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
+        <img src={initialsAvatar(name)} alt={name} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
       </div>
       <div className="flex flex-col gap-4 p-6 lg:p-8 justify-center flex-1">
         <div className="flex flex-col gap-1">
@@ -359,13 +356,11 @@ function HeroVariant1({ post }: { post: Post }) {
             <h1 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[36px] sm:text-[52px] lg:text-[72px] xl:text-[84px] tracking-[-3px] lg:tracking-[-4px] leading-none">
               {post.title}
             </h1>
-            <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] lg:text-[20px] leading-[1.6] max-w-[680px]">
-              Tooth decay — or dental caries — is an infectious disease process that causes damage to the structure of teeth. Cavities are the most notable consequences of dental caries.
-            </p>
+            {post.excerpt && <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[16px] lg:text-[20px] leading-[1.6] max-w-[680px]">{post.excerpt}</p>}
             {/* Author + date */}
             <div className="flex items-center gap-6">
               <div className="flex items-center gap-3">
-                <img loading="eager" decoding="async" src={imgAvatar} alt={post.author} className="w-10 h-10 rounded-full object-cover" />
+                <img loading="eager" decoding="async" src={initialsAvatar(post.author)} alt={post.author} className="w-10 h-10 rounded-full object-cover" />
                 <span className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[16px]">{post.author}</span>
               </div>
               <span className="font-['Marcellus:Regular',sans-serif] text-[#434a4a] text-[16px]">{post.date}</span>
@@ -375,7 +370,7 @@ function HeroVariant1({ post }: { post: Post }) {
 
           {/* Hero image — overlaps bottom of the header section */}
           <div className="relative w-full rounded-t-[20px] overflow-hidden h-[280px] sm:h-[400px] lg:h-[560px]">
-            <img {...LCP} loading="eager" decoding="async" src={post.img ?? imgHero1} alt={post.imgAlt || post.title} className="absolute inset-0 w-full h-full object-cover object-center" />
+            <img {...LCP} loading="eager" decoding="async" src={post.img ?? POST_IMAGES[post.slug] ?? imgHero1} alt={post.imgAlt || post.title} className="absolute inset-0 w-full h-full object-cover object-center" />
             <img loading="eager" decoding="async" src={imgOverlay1} alt="" className="absolute inset-0 w-full h-full object-cover mix-blend-lighten opacity-10 pointer-events-none" />
           </div>
         </div>
@@ -390,7 +385,7 @@ function HeroVariant2({ post }: { post: Post }) {
     <section className="px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8 lg:pt-10">
       <div className="relative rounded-[16px] lg:rounded-[20px] overflow-hidden min-h-[400px] sm:min-h-[520px] lg:min-h-[680px] flex items-center">
         {/* Background: large full-bleed image */}
-        <img {...LCP} loading="eager" decoding="async" src={post.img ?? imgHero2} alt={post.imgAlt || post.title} className="absolute inset-0 w-full h-full object-cover object-center" />
+        <img {...LCP} loading="eager" decoding="async" src={post.img ?? POST_IMAGES[post.slug] ?? imgHero2} alt={post.imgAlt || post.title} className="absolute inset-0 w-full h-full object-cover object-center" />
         {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/60" />
         <img loading="eager" decoding="async" src={imgTexture} alt="" className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-lighten pointer-events-none" />
@@ -403,12 +398,10 @@ function HeroVariant2({ post }: { post: Post }) {
           <h1 className="font-['Marcellus:Regular',sans-serif] text-white text-[36px] sm:text-[52px] lg:text-[72px] xl:text-[84px] tracking-[-3px] lg:tracking-[-4px] leading-none max-w-[1000px]">
             {post.title}
           </h1>
-          <p className="font-['Lato:Regular',sans-serif] text-white/80 text-[16px] lg:text-[20px] leading-[1.6] max-w-[680px]">
-            Tooth decay — or dental caries — is an infectious disease process that causes damage to the structure of teeth.
-          </p>
+          {post.excerpt && <p className="font-['Lato:Regular',sans-serif] text-white/80 text-[16px] lg:text-[20px] leading-[1.6] max-w-[680px]">{post.excerpt}</p>}
           <div className="flex items-center gap-6 flex-wrap justify-center">
             <div className="flex items-center gap-3">
-              <img loading="eager" decoding="async" src={imgAvatar} alt={post.author} className="w-10 h-10 rounded-full object-cover" />
+              <img loading="eager" decoding="async" src={initialsAvatar(post.author)} alt={post.author} className="w-10 h-10 rounded-full object-cover" />
               <span className="font-['Marcellus:Regular',sans-serif] text-white text-[16px]">{post.author}</span>
             </div>
             <span className="font-['Marcellus:Regular',sans-serif] text-white/70 text-[16px]">{post.date}</span>
@@ -452,7 +445,7 @@ function BlogPost({ slug, posts }: { slug: string; posts: Post[] }) {
     ? RELATED_POSTS
     : [...posts.filter((p) => p.slug !== slug && p.category === post.category), ...posts.filter((p) => p.slug !== slug && p.category !== post.category)]
         .slice(0, 3)
-        .map((p, i) => ({ title: p.title, category: p.category, slug: p.slug, img: p.img ?? [imgRelated1, imgRelated2, imgRelated3][i] }));
+        .map((p, i) => ({ title: p.title, category: p.category, slug: p.slug, img: p.img ?? POST_IMAGES[p.slug] ?? [imgRelated1, imgRelated2, imgRelated3][i] }));
   const authorBio = post.authorBio || DEFAULT_AUTHOR_BIO;
   // Sanity post → its own article (or just the summary if the article is still empty).
   // The sample layout (<ArticleBody/>) is only used for the built-in fallback posts.
@@ -464,7 +457,7 @@ function BlogPost({ slug, posts }: { slug: string; posts: Post[] }) {
 
   // Real article title in <title>/OG + BlogPosting rich-result schema.
   usePageMeta({
-    title: post.seo?.metaTitle || `${post.title} | ${SITE.name} Journal`,
+    title: post.seo?.metaTitle || (post.title.length > 38 ? post.title : `${post.title} | ${SITE.name}`),
     description: post.seo?.metaDescription || post.excerpt || `${post.title} (${post.readTime}). ${post.category} insights by ${post.author} from the ${SITE.name} yoga journal in Rishikesh, India.`,
     type: "article",
     image: post.img,
@@ -514,7 +507,7 @@ function BlogPost({ slug, posts }: { slug: string; posts: Post[] }) {
                 {/* Author mini-card */}
                 <div className="bg-white rounded-[20px] overflow-hidden flex flex-col">
                   <div className="relative h-[180px]">
-                    <img src={imgSidecard} alt={post.author} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
+                    <img src={initialsAvatar(post.author)} alt={post.author} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
                   </div>
                   <div className="p-5 flex flex-col gap-3">
                     <div>

@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { Navbar, Footer } from "./components/ZenShared";
 import { RouteHead, CookieBanner, StickyMobileCTA, SkipLink } from "./components/SiteExtras";
 import { ScrollManager } from "./components/SmoothScroll";
-import { loadCms } from "./cms/content";
+import { loadCms, takeNewerContent } from "./cms/content";
+import { ErrorPage } from "./components/ErrorPage";
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // PAGE CHUNKS — one importer per page.
@@ -34,7 +35,30 @@ const pages = {
 type PageKey = keyof typeof pages;
 
 /** Converts an importer into React Router's `lazy` shape. */
-const lazy = (key: PageKey) => async () => ({ Component: (await pages[key]()).default });
+const lazy = (key: PageKey) => async () => {
+  try {
+    return { Component: (await pages[key]()).default };
+  } catch (err) {
+    // Usually the site was updated while this tab was open, so the old page file is gone.
+    // Reload once to pick up the new version; if that doesn't help, <ErrorPage /> is shown.
+    if (navigator.onLine && firstReloadInAWhile()) {
+      window.location.reload();
+      return new Promise<never>(() => {}); // keep the current page until the reload happens
+    }
+    throw err;
+  }
+};
+
+function firstReloadInAWhile() {
+  try {
+    const last = Number(sessionStorage.getItem("syn-reload-at") ?? 0);
+    if (Date.now() - last < 60_000) return false;
+    sessionStorage.setItem("syn-reload-at", String(Date.now()));
+    return true;
+  } catch {
+    return false; // storage blocked: don't risk a reload loop
+  }
+}
 
 /** Maps a pathname to the chunk that renders it (used by the prefetcher). */
 function pageFor(pathname: string): PageKey | null {
@@ -185,8 +209,13 @@ export const routes: RouteObject[] = [
     // per visit in a single request, before the first page renders (no content flicker).
     // Falls back to the built-in content if Sanity is slow (> 3.5 s) or unreachable.
     loader: () => loadCms(),
-    shouldRevalidate: () => false,
-    children: [
+    shouldRevalidate: () => takeNewerContent(),
+    // Safety net 1: the menu, footer or loader itself failed → stand-alone error page.
+    ErrorBoundary: ErrorPage,
+    children: [{
+      // Safety net 2: one page failed → the menu and footer stay, only the page is replaced.
+      ErrorBoundary: ErrorPage,
+      children: [
       { index: true,              lazy: lazy("home") },
       { path: "contact",          lazy: lazy("contact") },
       { path: "teachers",         lazy: lazy("teachers") },
@@ -205,6 +234,7 @@ export const routes: RouteObject[] = [
       { path: "terms",            lazy: lazy("terms") },
       { path: "sitemap",          lazy: lazy("sitemap") },
       { path: "*",                lazy: lazy("notFound") }, // custom 404
-    ],
+      ],
+    }],
   },
 ];

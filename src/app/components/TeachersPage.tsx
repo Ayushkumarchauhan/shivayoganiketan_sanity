@@ -1,21 +1,21 @@
+import { BookingLink } from "./SiteExtras";
 import { Link } from "react-router";
 import { useCms } from "../cms/useCms";
 import { Facebook, Twitter, Linkedin } from "lucide-react";
 import svgPaths from "../../imports/svg-fmjhwjhc9q";
 import sharedPaths from "../../imports/svg-qtx3rc5tzi";
 import { imgImage, imgImage2, imgImage4 } from "../../imports/svg-ewnsb";
-import { placeholder, LCP } from "./imagePlaceholder";
+import { initialsAvatar, LCP } from "./imagePlaceholder";
+import { TEACHER_IMAGES } from "./siteImages";
 import { FormSelect } from "./ZenShared";
-const imgHeroBg = placeholder("imgHeroBg");
-const imgHeroPhoto = placeholder("imgHeroPhoto");
-const imgTeacher1 = placeholder("imgTeacher1");
-const imgTeacher2 = placeholder("imgTeacher2");
-const imgTeacher3 = placeholder("imgTeacher3");
-const imgTeacher4 = placeholder("imgTeacher4");
-const imgTeacher5 = placeholder("imgTeacher5");
-const imgTeacher6 = placeholder("imgTeacher6");
-const imgApptPhoto = placeholder("imgApptPhoto");
-const imgFounder = placeholder("imgFounder");
+import imgHeroBg from "../../assets/site/texture-soft.webp";
+import imgHeroPhoto from "../../assets/site/teachers-hero.webp";
+const imgTeacher1 = TEACHER_IMAGES["raj-singh"];
+const imgTeacher2 = TEACHER_IMAGES["gokul-bisht"];
+const imgTeacher3 = TEACHER_IMAGES["shashank-badoni"];
+const imgTeacher4 = TEACHER_IMAGES["gopal"];
+import imgApptPhoto from "../../assets/site/teachers-appointment.webp";
+const imgFounder = initialsAvatar("Yogi Bhupesh"); // TODO: owner to supply the real portrait
 
 // ── Social icon pills ─────────────────────────────────────────────────────────
 function SocialPill({ type }: { type: "fb" | "tw" | "li" }) {
@@ -170,23 +170,23 @@ function AppointmentSection() {
             <div className="flex flex-col sm:flex-row gap-3">
               <div className="relative flex-1">
                 <input
-                  type="date"
+                  type="date" aria-label="Preferred date"
                   placeholder="Select Date"
                   className="w-full bg-[#f0ebe5] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none"
                 />
               </div>
               <div className="relative flex-1">
                 <input
-                  type="time"
+                  type="time" aria-label="Preferred time"
                   placeholder="Select Time"
                   className="w-full bg-[#f0ebe5] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none"
                 />
               </div>
             </div>
             {/* Submit */}
-            <Link to="/appointment" className="inline-flex items-center justify-center w-full bg-[#c3dbc5] rounded-full py-4 font-['Lato:Medium',sans-serif] text-[#151515] text-[14px] lg:text-[16px] hover:opacity-90 transition-opacity mt-1">
+            <BookingLink to="/appointment" className="inline-flex items-center justify-center w-full bg-[#c3dbc5] rounded-full py-4 font-['Lato:Medium',sans-serif] text-[#151515] text-[14px] lg:text-[16px] hover:opacity-90 transition-opacity mt-1">
               Book an Appointment
-            </Link>
+            </BookingLink>
           </div>
         </div>
       </div>
@@ -277,7 +277,6 @@ function FounderSection() {
 }
 
 // ── Teachers data ─────────────────────────────────────────────────────────────
-const PHOTO_FALLBACKS = [imgTeacher1, imgTeacher2, imgTeacher3, imgTeacher4];
 const MASKS = [imgImage, imgImage2, imgImage4, imgImage];
 
 // Built-in list — shown when Sanity has no published teachers.
@@ -293,7 +292,7 @@ export default function TeachersPage() {
   // Cards: Sanity teachers with "Show on the Teachers page" ticked, in Display order.
   const { teachers } = useCms();
   const list = teachers
-    ? teachers.filter((t) => t.listed).map((t, i) => ({ name: t.name, title: t.title, slug: t.slug, photo: t.photo ?? PHOTO_FALLBACKS[i % PHOTO_FALLBACKS.length], mask: MASKS[i % MASKS.length] }))
+    ? teachers.filter((t) => t.listed).map((t, i) => ({ name: t.name, title: t.title, slug: t.slug, photo: t.photo ?? TEACHER_IMAGES[t.slug] ?? initialsAvatar(t.name), mask: MASKS[i % MASKS.length] }))
     : TEACHERS;
   return (
     <main>
@@ -328,7 +327,7 @@ export default function TeachersPage() {
           <div className="hidden md:block flex-1 relative">
             <img {...LCP} loading="eager" decoding="async"
               src={imgHeroPhoto}
-              alt="Yoga teachers"
+              alt="Two women meditating side by side"
               className="absolute inset-0 w-full h-full object-cover object-center"
             />
             {/* Light overlay blend */}

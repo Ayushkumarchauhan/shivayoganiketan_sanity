@@ -1,13 +1,13 @@
 import { useState, useEffect, useRef, memo } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { Facebook, Twitter, Instagram, Youtube } from "lucide-react";
 import { SITE, submitForm } from "./SiteExtras";
 import { getLenis } from "./SmoothScroll";
 import { useCms } from "../cms/useCms";
 import svgPaths from "../../imports/svg-qtx3rc5tzi";
-import { placeholder } from "./imagePlaceholder";
-const imgFooterBg = placeholder("imgFooterBg");
-import logoDark from "../../imports/logo-dark.png";
+
+import imgFooterBg from "../../assets/site/texture-soft.webp";
+import logoDark from "../../imports/logo-dark.webp";
 
 // ─── SHARED UI ──────────────────────────────────────────────────────────────
 
@@ -326,11 +326,22 @@ const DROPDOWN_ITEMS: Record<string, ReadonlyArray<{ label: string; to: string }
 
 export function Navbar() {
   // Programs menu follows Sanity (Display order); falls back to the built-in list.
-  const { programs } = useCms();
+  const { programs, retreats, teachers, posts } = useCms();
+  // Site search: every word typed must appear in the page name or its kind.
+  const searchable = [
+    ...(programs ? programs.map((p) => ({ label: p.title, to: `/programs/${p.slug}`, kind: "Program" })) : PROGRAMS_DROPDOWN.map((p) => ({ ...p, kind: "Program" }))),
+    ...(retreats ? retreats.map((r) => ({ label: r.name, to: `/retreats/${r.slug}`, kind: `Retreat · ${r.location}` })) : SITEMAP_RETREATS.map((r) => ({ ...r, kind: "Retreat" }))),
+    ...(teachers ?? []).filter((t) => t.listed).map((t) => ({ label: t.name, to: `/teachers/${t.slug}`, kind: `Teacher · ${t.title}` })),
+    ...(posts ?? []).map((p) => ({ label: p.title, to: `/blog/${p.slug}`, kind: "Journal" })),
+    { label: "Home", to: "/", kind: "Page" }, { label: "Retreats", to: "/retreats", kind: "Page" }, { label: "Programs", to: "/programs", kind: "Page" },
+    { label: "Contact", to: "/contact", kind: "Page · phone email address" }, { label: "Application Form", to: "/appointment", kind: "Page · book apply" },
+    ...PAGES_DROPDOWN.map((p) => ({ ...p, kind: "Page" })),
+  ];
   const programLinks = programs ? programs.map((p) => ({ label: p.title, to: `/programs/${p.slug}` })) : PROGRAMS_DROPDOWN;
   const dropdownItems: Record<string, ReadonlyArray<{ label: string; to: string }>> = { ...DROPDOWN_ITEMS, Programs: programLinks };
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchText, setSearchText] = useState("");
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileExpandedItem, setMobileExpandedItem] = useState<string | null>(null);
   const { pathname } = useLocation();
@@ -358,6 +369,19 @@ export function Navbar() {
     return () => document.removeEventListener("mousedown", handleClick);
   }, [openDropdown]);
 
+  const searchWords = searchText.toLowerCase().split(/\s+/).filter(Boolean);
+  const searchHits = searchWords.length ? searchable.filter((s) => searchWords.every((q) => `${s.label} ${s.kind}`.toLowerCase().includes(q))).slice(0, 7) : [];
+  const navigate = useNavigate();
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const goTo = (to: string) => { setSearchOpen(false); setSearchText(""); navigate(to); };
+  useEffect(() => {
+    if (!searchOpen) return;
+    searchInputRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setSearchOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [searchOpen]);
+
   const isActive = (to: string) => {
     if (to === "/") return pathname === "/";
     if (to === "/contact") return pathname === "/contact";
@@ -375,7 +399,7 @@ export function Navbar() {
       {/* ── Search Overlay — always in DOM, toggled via CSS for instant open/close ── */}
       <div
         className={`fixed inset-0 z-[100] bg-[#c3dbc5] flex items-center justify-center transition-opacity duration-200 ${
-          searchOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          searchOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none invisible"
         }`}
         aria-hidden={!searchOpen}
       >
@@ -397,18 +421,33 @@ export function Navbar() {
 
         {/* Search input row */}
         <div className="w-full max-w-[800px] px-6 sm:px-8">
-          <div className="flex items-center justify-between border-b border-[#074240] py-6 sm:py-8 gap-4">
+          <form role="search" onSubmit={(e) => { e.preventDefault(); if (searchHits[0]) goTo(searchHits[0].to); }} className="flex items-center justify-between border-b border-[#074240] py-6 sm:py-8 gap-4">
             <input
-              type="text"
+              ref={searchInputRef}
+              type="search"
+              aria-label="Search the website"
+              value={searchText}
+              onChange={(e) => setSearchText(e.target.value)}
               placeholder="Search..."
               className="flex-1 bg-transparent font-['Marcellus:Regular',sans-serif] text-[#074240] text-[32px] sm:text-[48px] lg:text-[60px] tracking-[-2px] outline-none placeholder:text-[#074240]/50 min-w-0"
             />
-            <button className="shrink-0 text-[#074240] hover:opacity-70 transition-opacity">
+            <button type="submit" aria-label="Search" className="shrink-0 text-[#074240] hover:opacity-70 transition-opacity">
               <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
                 <circle cx="15" cy="15" r="13" stroke="currentColor" strokeWidth="2.3" />
                 <line x1="24.8" y1="24.8" x2="34.5" y2="34.5" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" />
               </svg>
             </button>
+          </form>
+          <div aria-live="polite" className="min-h-[260px] pt-4">
+            {searchHits.map((s) => (
+              <button key={s.to + s.label} type="button" onClick={() => goTo(s.to)} className="w-full flex items-baseline justify-between gap-4 text-left py-3 px-2 rounded-[10px] hover:bg-white/50 transition-colors">
+                <span className="font-['Marcellus:Regular',sans-serif] text-[#074240] text-[17px] sm:text-[20px]">{s.label}</span>
+                <span className="font-['Lato:Regular',sans-serif] text-[#074240]/75 text-[12px] sm:text-[13px] text-right shrink-0 max-w-[45%]">{s.kind.split(" · ")[0]}</span>
+              </button>
+            ))}
+            {searchWords.length > 0 && !searchHits.length && (
+              <p className="font-['Lato:Regular',sans-serif] text-[#074240] text-[16px] px-2 py-3">Nothing found. Try “hatha”, “retreat” or a teacher’s name.</p>
+            )}
           </div>
         </div>
       </div>
@@ -727,11 +766,14 @@ export function Navbar() {
             {/* Search field */}
             <div className="relative rounded-[30px] border border-[#8b8a82] flex items-center justify-between px-[25px] py-[13px]">
               <input
+                readOnly
+                aria-label="Search the website"
+                onFocus={(e) => { e.currentTarget.blur(); setOpen(false); setSearchOpen(true); }}
                 type="text"
                 placeholder="Search..."
                 className="flex-1 bg-transparent font-['Lato:Regular',sans-serif] text-[#8b8a82] text-[16px] sm:text-[17px] outline-none min-w-0"
               />
-              <button className="shrink-0 ml-3 text-[#074240] hover:opacity-70 transition-opacity">
+              <button type="button" aria-label="Open search" onClick={() => { setOpen(false); setSearchOpen(true); }} className="shrink-0 ml-3 text-[#074240] hover:opacity-70 transition-opacity">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                   <path clipRule="evenodd" d={svgPaths.p391ec100} fill="currentColor" fillRule="evenodd" />
                   <path clipRule="evenodd" d={svgPaths.p25d9d7c0} fill="currentColor" fillRule="evenodd" />
@@ -914,7 +956,7 @@ export const Footer = memo(function Footer() {
         <div className="px-6 lg:px-[80px] py-5">
           <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[12px] lg:text-[14px] leading-[1.7]">
-              © 2025 Shiva Yoga Niketan · All Rights Reserved
+              © {new Date().getFullYear()} Shiva Yoga Niketan · All Rights Reserved
             </p>
             <div className="flex items-center gap-4">
               <Link to="/privacy" className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[12px] lg:text-[14px] leading-[1.7] hover:text-[#074240] transition-colors">

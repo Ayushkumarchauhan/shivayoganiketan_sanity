@@ -1,17 +1,18 @@
 import { Link } from "react-router";
 import { useCms } from "../cms/useCms";
 import svgPaths from "../../imports/Retreats/svg-jfxskhtkju";
-import { placeholder, LCP } from "./imagePlaceholder";
+import { LCP } from "./imagePlaceholder";
+import { RETREAT_IMAGES } from "./siteImages";
 
 // ─── Images ──────────────────────────────────────────────────────────────────
-const imgTexture = placeholder("imgTexture");
-const imgHeroRight = placeholder("imgHeroRight");
-const imgCard1 = placeholder("imgCard1");
-const imgCard2 = placeholder("imgCard2");
-const imgCard3 = placeholder("imgCard3");
-const imgCard4 = placeholder("imgCard4");
-const imgCard5 = placeholder("imgCard5");
-const imgCard6 = placeholder("imgCard6");
+import imgTexture from "../../assets/site/texture-soft.webp";
+import imgHeroRight from "../../assets/site/retreats-hero.webp";
+const imgCard1 = RETREAT_IMAGES["roots-of-stillness"];
+const imgCard2 = RETREAT_IMAGES["sacred-flow"];
+const imgCard3 = RETREAT_IMAGES["awaken-in-the-wild"];
+const imgCard4 = RETREAT_IMAGES["paths-of-awakening"];
+const imgCard5 = RETREAT_IMAGES["winter-of-presence"];
+const imgCard6 = RETREAT_IMAGES["the-inner-horizon"];
 
 // ─── Retreat data ─────────────────────────────────────────────────────────────
 interface Retreat {
@@ -30,7 +31,7 @@ const RETREATS: Retreat[] = [
   {
     slug: "roots-of-stillness",
     name: "Roots of Stillness",
-    date: "September 18–24, 2025",
+    date: "September 18–24, 2027",
     location: "Tuscany, Italy",
     category: "Yoga & Meditation",
     img: imgCard1,
@@ -38,7 +39,7 @@ const RETREATS: Retreat[] = [
   {
     slug: "sacred-flow",
     name: "Sacred Flow",
-    date: "October 10–17, 2025",
+    date: "October 10–17, 2027",
     location: "Bali, Indonesia",
     category: "Intuitive Movement",
     img: imgCard2,
@@ -46,7 +47,7 @@ const RETREATS: Retreat[] = [
   {
     slug: "awaken-in-the-wild",
     name: "Awaken in the Wild",
-    date: "January 5–12, 2026",
+    date: "January 5–12, 2027",
     location: "Costa Rica",
     category: "Meditation & Clean Eating",
     img: imgCard3,
@@ -54,7 +55,7 @@ const RETREATS: Retreat[] = [
   {
     slug: "paths-of-awakening",
     name: "Paths of Awakening",
-    date: "January 5–12, 2026",
+    date: "January 5–12, 2027",
     location: "Costa Rica",
     category: "Meditation & Clean Eating",
     img: imgCard4,
@@ -62,7 +63,7 @@ const RETREATS: Retreat[] = [
   {
     slug: "winter-of-presence",
     name: "Winter of Presence",
-    date: "December 12–16, 2025",
+    date: "December 12–16, 2027",
     location: "Lapland, Finland",
     category: "Yin Yoga & Mindfulness",
     img: imgCard5,
@@ -70,7 +71,7 @@ const RETREATS: Retreat[] = [
   {
     slug: "the-inner-horizon",
     name: "The Inner Horizon",
-    date: "November 2–7, 2025",
+    date: "November 2–7, 2027",
     location: "Sedona, USA",
     category: "Spiritual Exploration",
     img: imgCard6,
@@ -140,7 +141,7 @@ export default function RetreatsPage() {
   // Retreat cards come from Sanity when published; otherwise the built-in list below.
   const { retreats } = useCms();
   const list: Retreat[] = retreats
-    ? retreats.map((r, i) => ({ slug: r.slug, name: r.name, date: r.date, location: r.location, category: r.badge, img: r.heroImg ?? CARD_FALLBACKS[i % CARD_FALLBACKS.length] }))
+    ? retreats.map((r, i) => ({ slug: r.slug, name: r.name, date: r.date, location: r.location, category: r.badge, img: r.heroImg ?? RETREAT_IMAGES[r.slug] ?? CARD_FALLBACKS[i % CARD_FALLBACKS.length] }))
     : RETREATS;
   return (
     <div className="w-full">

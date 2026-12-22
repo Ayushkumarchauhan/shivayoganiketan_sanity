@@ -1,18 +1,18 @@
 import { memo } from "react";
 import { Link } from "react-router";
 import { useCms } from "../cms/useCms";
-import { placeholder } from "./imagePlaceholder";
+import { POST_IMAGES } from "./siteImages";
 
 // ─── Direct relative imports — physically present in the repo ─────────────────
-const img1 = placeholder("img1");
-const img2 = placeholder("img2");
-const img3 = placeholder("img3");
-const img4 = placeholder("img4");
-const img5 = placeholder("img5");
-const img6 = placeholder("img6");
-const img7 = placeholder("img7");
-const img8 = placeholder("img8");
-const img9 = placeholder("img9");
+const img1 = POST_IMAGES["wound-care-rehab-recovery-1"];
+const img2 = POST_IMAGES["three-years-post-injury-1"];
+const img3 = POST_IMAGES["life-devoted-helping-others-1"];
+import img4 from "../../assets/site/article-2.webp";
+const img5 = POST_IMAGES["three-years-post-injury-2"];
+const img6 = POST_IMAGES["life-devoted-helping-others-2"];
+const img7 = POST_IMAGES["wound-care-rehab-recovery-3"];
+const img8 = POST_IMAGES["life-devoted-helping-others-3"];
+const img9 = POST_IMAGES["three-years-post-injury-3"];
 
 // ─── Diagonal-arrow SVG path (inlined — no extra import needed) ───────────────
 const ARROW_PATH =
@@ -109,8 +109,8 @@ const BlogCard = memo(function BlogCard({ post }: { post: BlogPost }) {
           decoding="async"
           className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
         />
-        {/* Category badge — sits at the image / text boundary */}
-        <span className="absolute bottom-0 translate-y-1/2 left-6 lg:left-[40px] bg-[#c3dbc5] px-[10px] py-[4px] rounded-[30px] font-['Lato:SemiBold',sans-serif] text-[#151515] text-[11px] lg:text-[12px] tracking-[1px] uppercase whitespace-nowrap z-10">
+        {/* Category badge — sits inside the picture so it is never cut off */}
+        <span className="absolute bottom-3 left-5 lg:left-[40px] bg-[#c3dbc5] px-[10px] py-[4px] rounded-[30px] font-['Lato:SemiBold',sans-serif] text-[#151515] text-[11px] lg:text-[12px] tracking-[1px] uppercase whitespace-nowrap z-10">
           {post.category}
         </span>
       </div>
@@ -149,7 +149,7 @@ export default function BlogPage() {
   // Posts from Sanity (newest first) when published; otherwise the built-in list.
   const { posts } = useCms();
   const list: BlogPost[] = posts
-    ? posts.map((p, i) => ({ id: i + 1, img: p.img ?? IMG_FALLBACKS[i % IMG_FALLBACKS.length], category: p.category, title: p.title, slug: p.slug }))
+    ? posts.map((p, i) => ({ id: i + 1, img: p.img ?? POST_IMAGES[p.slug] ?? IMG_FALLBACKS[i % IMG_FALLBACKS.length], category: p.category, title: p.title, slug: p.slug }))
     : BLOG_POSTS;
   return (
     <div className="w-full">
@@ -159,7 +159,7 @@ export default function BlogPage() {
         <div className="bg-[#c3dbc5] rounded-[16px] lg:rounded-[20px] w-full flex items-center justify-center py-12 sm:py-16 lg:py-[80px] px-6">
           <div className="flex flex-col items-center gap-4 lg:gap-5">
             <h1 className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[40px] sm:text-[60px] lg:text-[80px] xl:text-[90px] tracking-[-2px] sm:tracking-[-3px] lg:tracking-[-5px] leading-none text-center">
-              Blog Page
+              Yoga Blog &amp; Journal
             </h1>
             <nav aria-label="Breadcrumb" className="flex items-center gap-[10px] font-['Lato:Regular',sans-serif] text-[14px] lg:text-[16px]">
               <Link to="/" className="text-[#151515] hover:text-[#074240] transition-colors leading-[24px]">

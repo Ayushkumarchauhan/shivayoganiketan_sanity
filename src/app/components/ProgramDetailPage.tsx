@@ -1,26 +1,22 @@
+import { BookingLink } from "./SiteExtras";
 import { submitForm, Honeypot, FormError, usePageMeta, useJsonLd, absUrl, SITE } from "./SiteExtras";
 import NotFoundPage from "./NotFoundPage";
 import { useState, useMemo } from "react";
 import { useCms } from "../cms/useCms";
 import { useParams, Link } from "react-router";
 import svgPaths from "../../imports/svg-zd947lh8yo";
-import { placeholder, LCP } from "./imagePlaceholder";
+import { initialsAvatar, LCP } from "./imagePlaceholder";
+import { PROGRAM_IMAGES, TEACHER_IMAGES } from "./siteImages";
 import { SelectMenu } from "./ZenShared";
 
 // Program hero images
-const imgP2044 = placeholder("imgP2044");
-const imgP2045 = placeholder("imgP2045");
-const imgP2046 = placeholder("imgP2046");
-const imgP2047 = placeholder("imgP2047");
-const imgTexture = placeholder("imgTexture");
+const imgP2044 = PROGRAM_IMAGES["yoga-course-for-beginners"];
+const imgP2045 = PROGRAM_IMAGES["200-hrs-hatha-yoga-teacher-training"];
+const imgP2046 = PROGRAM_IMAGES["200-hrs-vinyasa-yoga-teacher-training"];
+const imgP2047 = PROGRAM_IMAGES["200-hrs-kundalini-yoga-teacher-training"];
+import imgTexture from "../../assets/site/texture-soft.webp";
 
 // Teacher photos
-const imgTeacher1 = placeholder("imgTeacher1");
-const imgTeacher2 = placeholder("imgTeacher2");
-const imgTeacher3 = placeholder("imgTeacher3");
-const imgTeacher4 = placeholder("imgTeacher4");
-const imgTeacher5 = placeholder("imgTeacher5");
-const imgTeacher6 = placeholder("imgTeacher6");
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Program data
@@ -145,15 +141,15 @@ const STANDARD_FEE_NOTES = [
 ];
 
 const STANDARD_DATES: CourseDate[] = [
-  { period: "7th January 2022 – 3rd February 2022",  price: "USD 1450" },
-  { period: "7th February 2022 – 3rd March 2022",    price: "USD 1450" },
-  { period: "7th March 2022 – 3rd April 2022",       price: "USD 1450" },
-  { period: "7th April 2022 – 3rd May 2022",         price: "USD 1450" },
-  { period: "7th May 2022 – 3rd June 2022",          price: "USD 1450" },
-  { period: "7th June 2022 – 3rd July 2022",         price: "USD 1450" },
-  { period: "7th July 2022 – 3rd August 2022",       price: "USD 1450" },
-  { period: "7th August 2022 – 3rd September 2022",  price: "USD 1450" },
-  { period: "7th September 2022 – 3rd October 2022", price: "USD 1450" },
+  { period: "7th January 2027 – 3rd February 2027",  price: "USD 1450" },
+  { period: "7th February 2027 – 3rd March 2027",    price: "USD 1450" },
+  { period: "7th March 2027 – 3rd April 2027",       price: "USD 1450" },
+  { period: "7th April 2027 – 3rd May 2027",         price: "USD 1450" },
+  { period: "7th May 2027 – 3rd June 2027",          price: "USD 1450" },
+  { period: "7th June 2027 – 3rd July 2027",         price: "USD 1450" },
+  { period: "7th July 2027 – 3rd August 2027",       price: "USD 1450" },
+  { period: "7th August 2027 – 3rd September 2027",  price: "USD 1450" },
+  { period: "7th September 2027 – 3rd October 2027", price: "USD 1450" },
 ];
 
 const STANDARD_INCLUDES = [
@@ -224,9 +220,9 @@ export const ALL_PROGRAMS: ProgramData[] = [
     assistanceWhatsapp: "+91-7455855666",
     showCallbackForm:   true,
     teachers: [
-      { name: "Angela Carbone", title: "Yoga Teacher & Therapist", photo: imgTeacher1, slug: "angela-carbone" },
-      { name: "Meghan Conner",  title: "Yoga Teacher & Therapist", photo: imgTeacher2, slug: "meghan-conner"  },
-      { name: "Sofia Renner",   title: "Yoga Teacher & Therapist", photo: imgTeacher3, slug: "sofia-renner"   },
+      { name: "Angela Carbone", title: "Yoga Teacher & Therapist", photo: initialsAvatar("Angela Carbone"), slug: "angela-carbone" },
+      { name: "Meghan Conner",  title: "Yoga Teacher & Therapist", photo: initialsAvatar("Meghan Conner"), slug: "meghan-conner"  },
+      { name: "Sofia Renner",   title: "Yoga Teacher & Therapist", photo: initialsAvatar("Sofia Renner"), slug: "sofia-renner"   },
     ],
   },
   {
@@ -296,9 +292,9 @@ export const ALL_PROGRAMS: ProgramData[] = [
     assistanceWhatsapp: "+91-7455855666",
     showCallbackForm:   true,
     teachers: [
-      { name: "Angela Carbone", title: "Yoga Teacher & Therapist", photo: imgTeacher1, slug: "angela-carbone" },
-      { name: "Lena Hart",      title: "Yoga Teacher & Therapist", photo: imgTeacher4, slug: "lena-hart"      },
-      { name: "Meghan Conner",  title: "Yoga Teacher & Therapist", photo: imgTeacher2, slug: "meghan-conner"  },
+      { name: "Angela Carbone", title: "Yoga Teacher & Therapist", photo: initialsAvatar("Angela Carbone"), slug: "angela-carbone" },
+      { name: "Lena Hart",      title: "Yoga Teacher & Therapist", photo: initialsAvatar("Lena Hart"), slug: "lena-hart"      },
+      { name: "Meghan Conner",  title: "Yoga Teacher & Therapist", photo: initialsAvatar("Meghan Conner"), slug: "meghan-conner"  },
     ],
   },
   {
@@ -369,9 +365,9 @@ export const ALL_PROGRAMS: ProgramData[] = [
     assistanceWhatsapp: "+91-7455855666",
     showCallbackForm:   true,
     teachers: [
-      { name: "Maya Tran",      title: "Yoga Teacher & Therapist", photo: imgTeacher5, slug: "maya-tran"      },
-      { name: "Sofia Renner",   title: "Yoga Teacher & Therapist", photo: imgTeacher3, slug: "sofia-renner"   },
-      { name: "Angela Carbone", title: "Yoga Teacher & Therapist", photo: imgTeacher1, slug: "angela-carbone" },
+      { name: "Maya Tran",      title: "Yoga Teacher & Therapist", photo: initialsAvatar("Maya Tran"), slug: "maya-tran"      },
+      { name: "Sofia Renner",   title: "Yoga Teacher & Therapist", photo: initialsAvatar("Sofia Renner"), slug: "sofia-renner"   },
+      { name: "Angela Carbone", title: "Yoga Teacher & Therapist", photo: initialsAvatar("Angela Carbone"), slug: "angela-carbone" },
     ],
   },
   {
@@ -442,9 +438,9 @@ export const ALL_PROGRAMS: ProgramData[] = [
     assistanceWhatsapp: "+91-7455855666",
     showCallbackForm:   true,
     teachers: [
-      { name: "Priya Sharma",   title: "Yoga Teacher & Therapist", photo: imgTeacher6, slug: "priya-sharma"   },
-      { name: "Maya Tran",      title: "Yoga Teacher & Therapist", photo: imgTeacher5, slug: "maya-tran"      },
-      { name: "Angela Carbone", title: "Yoga Teacher & Therapist", photo: imgTeacher1, slug: "angela-carbone" },
+      { name: "Priya Sharma",   title: "Yoga Teacher & Therapist", photo: initialsAvatar("Priya Sharma"), slug: "priya-sharma"   },
+      { name: "Maya Tran",      title: "Yoga Teacher & Therapist", photo: initialsAvatar("Maya Tran"), slug: "maya-tran"      },
+      { name: "Angela Carbone", title: "Yoga Teacher & Therapist", photo: initialsAvatar("Angela Carbone"), slug: "angela-carbone" },
     ],
   },
 ];
@@ -586,7 +582,6 @@ function TeacherCard({ teacher }: { teacher: ProgramTeacher }) {
 // ─────────────────────────────────────────────────────────────────────────────
 // ── Content source: Sanity when published, otherwise the built-in ALL_PROGRAMS ──
 const HERO_FALLBACKS = [imgP2044, imgP2045, imgP2046, imgP2047];
-const TEACHER_FALLBACKS = [imgTeacher1, imgTeacher2, imgTeacher3, imgTeacher4, imgTeacher5, imgTeacher6];
 
 export function useProgramList(): ProgramData[] {
   const { programs } = useCms();
@@ -595,8 +590,8 @@ export function useProgramList(): ProgramData[] {
       programs
         ? programs.map((p, i) => ({
             ...p,
-            heroImg: p.heroImg ?? HERO_FALLBACKS[i % HERO_FALLBACKS.length],
-            teachers: p.teachers.map((t, j) => ({ ...t, photo: t.photo ?? TEACHER_FALLBACKS[j % TEACHER_FALLBACKS.length] })),
+            heroImg: p.heroImg ?? PROGRAM_IMAGES[p.slug] ?? HERO_FALLBACKS[i % HERO_FALLBACKS.length],
+            teachers: p.teachers.map((t) => ({ ...t, photo: t.photo ?? TEACHER_IMAGES[t.slug] ?? initialsAvatar(t.name) })),
           }))
         : ALL_PROGRAMS,
     [programs],
@@ -622,7 +617,7 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
 
   // Real per-course title/description + Course rich-result schema.
   const desc = prog.tagline.length > 158 ? prog.tagline.slice(0, 155).replace(/\s+\S*$/, "") + "…" : prog.tagline;
-  usePageMeta({ title: prog.seo?.metaTitle || `${prog.title} in Rishikesh | ${SITE.name}`, description: prog.seo?.metaDescription || desc });
+  usePageMeta({ title: prog.seo?.metaTitle || `${prog.title} in Rishikesh, India`, description: prog.seo?.metaDescription || desc });
   const priceMatch = (prog.dates?.[0]?.price ?? "").match(/([A-Z]{3})\s*([\d,]+)/);
   useJsonLd("syn-course-schema", {
     "@context": "https://schema.org",
@@ -712,11 +707,11 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
               <div className="flex flex-col gap-[5px]">
                 <input type="text" placeholder="Your Full Name" className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none placeholder:text-[#8b8a82]" />
                 <input type="tel" placeholder="Your Phone" className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none placeholder:text-[#8b8a82]" />
-                <input type="date" className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none" />
-                <input type="time" className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none" />
-                <Link to="/appointment" className="w-full bg-[#c3dbc5] rounded-full py-4 font-['Lato:Medium',sans-serif] text-[#151515] text-[14px] lg:text-[16px] hover:opacity-90 transition-opacity mt-1 text-center">
+                <input type="date" aria-label="Preferred date" className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none" />
+                <input type="time" aria-label="Preferred time" className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none" />
+                <BookingLink to="/appointment" className="w-full bg-[#c3dbc5] rounded-full py-4 font-['Lato:Medium',sans-serif] text-[#151515] text-[14px] lg:text-[16px] hover:opacity-90 transition-opacity mt-1 text-center">
                   Book Now
-                </Link>
+                </BookingLink>
               </div>
             </div>
           </div>

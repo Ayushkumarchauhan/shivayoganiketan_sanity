@@ -15,7 +15,7 @@ to **[`Manual_Launch_Tasks.md`](./Manual_Launch_Tasks.md)**.
 - `Editing_Content_in_Sanity.md` — **how to edit Programs, Retreats, Teachers & Blog** in the Sanity dashboard (for admin + manager), plus developer notes.
 - `Claude_Handoff.md` — project handoff notes.
 - `FileStructure.md` — file/folder map.
-- `Replacing_Images.md` — how to swap placeholder images with `.webp` files.
+- `Replacing_Images.md` — how to change pictures (all `.webp`, in `src/assets/site/`).
 - `ZenRetreat_VS_Code_Guide.md` — VS Code editing guide.
 
 ## Content management (Sanity)
@@ -23,3 +23,10 @@ Programs, Retreats, Teachers and Blog posts are managed in **Sanity** (project `
 - Website reads content through `src/app/cms/` (`useCms()` hook). **Never hard-code new items for these four types**; add them in Sanity. Each page keeps a built-in fallback array that is shown only when Sanity is empty or unreachable.
 - The Studio (editing dashboard) lives in `/studio` and is a separate app. **Don't install its dependencies inside this project** (~400 MB); build or deploy it from a copy, or on a developer machine.
 - When adding a content field: schema (`studio/schemaTypes`) → mapping (`src/app/cms/content.ts`) → page → redeploy the Studio → update `Editing_Content_in_Sanity.md`.
+
+## House rules (added 2026-12-22)
+- Pictures are `.webp`, at most 200 KB for heroes and about 120 KB for others.
+- Never pair a stock photo, a review or a price with a name or claim that is not real.
+- Check every change at phone (375 px), tablet (768 and 1024 px) and desktop width.
+- Do not change `SmoothScroll.tsx` unless the owner asks.
+- Run `npm run build` before you commit.

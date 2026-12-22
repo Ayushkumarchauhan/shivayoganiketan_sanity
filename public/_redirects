@@ -1,0 +1,11 @@
+# Netlify rules, read from top to bottom. Real files are always served first.
+
+# PLANNED MAINTENANCE: remove the "#" in front of the next line and push. Put it back when done.
+# /*  /maintenance.html  503!
+
+# A page file from an older version that no longer exists: say so honestly,
+# so the website can refresh itself (see "lazy" in src/app/routes.tsx).
+/assets/*  /404.html  404
+
+# Every other address opens the website, so shared links and refreshes work.
+/*  /index.html  200

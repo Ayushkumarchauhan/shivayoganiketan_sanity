@@ -28,6 +28,8 @@ const GROUPS: { title: string; links: { to: string; label: string }[] }[] = [
     title: "Retreats",
     links: [
       { to: "/retreats", label: "All Retreats" },
+      { to: "/retreats/15-days-meditation-and-yoga-retreat", label: "15 Days Meditation & Yoga Retreat" },
+      { to: "/retreats/7-days-meditation-and-yoga-retreat", label: "7 Days Meditation & Yoga Retreat" },
       { to: "/retreats/roots-of-stillness", label: "Roots of Stillness" },
       { to: "/retreats/sacred-flow", label: "Sacred Flow" },
       { to: "/retreats/winter-of-presence", label: "Winter of Presence" },

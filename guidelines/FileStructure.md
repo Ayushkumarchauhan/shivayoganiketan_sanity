@@ -2,6 +2,17 @@
 
 > **Purpose:** A complete map of every file in the project so you can find and update any piece of text, image, or data without guessing. Organised from "most likely to edit" to "rarely touched."
 
+
+> **Updated 2026-12-22 — read this first.** Where older text below differs, this is right:
+> - Pictures are `.webp` files in `src/assets/site/`, not `placeholder("…")` boxes or `figma:asset` files (see `Replacing_Images.md`).
+> - `src/app/components/siteImages.ts` holds the built-in photos by slug. `initialsAvatar()` is used for people without a photo.
+> - The logo is `src/imports/logo-dark.webp`. Favicons, `og-cover.jpg` and `_redirects` are in `public/`.
+> - Programs, Retreats, Teachers and Blog are edited in **Sanity**; the arrays in the page files are only a backup.
+> - `BookingLink` and `StickyMobileCTA` are in `SiteExtras.tsx`; site search is in `ZenShared.tsx` (`Navbar`).
+> - Fonts load from `index.html`, not from `styles/fonts.css`.
+> - Error pages: `ErrorPage.tsx` (page failed), `NotFoundPage.tsx` (404), `public/404.html`, `public/maintenance.html` (switched on in `public/_redirects`).
+> - The owner asked that `SmoothScroll.tsx` is **not** changed.
+
 ---
 
 ## Quick-Navigation Index
@@ -543,7 +554,7 @@ This folder holds **every image and SVG path set** that came from the original F
 ```
 src/imports/
 │
-├── logo-dark.png                 ← Site logo (used in Navbar + Footer)
+├── logo-dark.webp                ← Site logo (used in Navbar + Footer)
 │
 ├── BlogPage-1/                   ← Blog listing thumbnails
 ├── OpenPost1-1/                  ← Blog post detail images
@@ -700,7 +711,7 @@ These components are imported into every page. Changing them changes the look ev
 - [ ] `ContactPage.tsx` inline JSX
 
 ### Change the logo
-- [ ] Replace `src/imports/logo-dark.png` with your new logo file (keep the filename)
+- [ ] Replace `src/imports/logo-dark.webp` with your new logo file (keep the filename)
 - [ ] No code changes needed
 
 

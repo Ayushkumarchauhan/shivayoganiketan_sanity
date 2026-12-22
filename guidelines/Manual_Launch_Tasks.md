@@ -7,9 +7,27 @@
 > **Keep this file updated.** Whenever a change adds a new manual step, add it here. When you finish
 > an item, tick it `[x]` and add the date. Don't delete it — the history helps the next person.
 
-Last reviewed: **2026-10-31** (Sanity CMS tasks S0–S7 added)
+Last reviewed: **2026-12-22** (photos, 2027 dates, speed and audit)
 
 Most settings live in **one object**: `SITE` at the top of `src/app/components/SiteExtras.tsx`.
+
+---
+
+## 🔴 Open after 22 December 2026 (only the owner can decide these)
+
+- [ ] **Six sample retreats abroad** (Tuscany, Bali, Costa Rica ×2, Lapland, Sedona): visitors can book them. Unpublish them in Sanity, or put in real dates.
+- [ ] **"Whispers of Stillness, Amalfi Coast"** on the homepage and its countdown: also sample content. Replace it with a real retreat (`YogaLandingPage.tsx`).
+- [ ] **Reviews** on Home, About and Contact name people and sample retreats. Keep only reviews from real students.
+- [ ] **Six sample teachers** and the **medical blog posts** (wound care, toothbrushes, COVID text): replace or unpublish.
+- [ ] **Homepage numbers** (450+, 12, 98%) and the **package prices** on Prices: confirm they are true.
+- [ ] **"Service times"** on Contact (Saturdays 4 pm, Sundays 9 & 11 am) look like template text: confirm or correct.
+- [ ] **Founder's photo:** Yogi Bhupesh shows initials until you say which photo is his (`imgFounder` in `TeachersPage.tsx`).
+- [ ] **Photo rights:** some old gallery photos have file names from another ashram ("yna-gallery"). Use only photos you own. The lifestyle pictures are not of your own school.
+- [ ] **After pushing, test this:** open `https://www.shivayoganiketan.com/programs` directly and refresh it. It must not say "Page not found".
+- [ ] **Look at a preview before going live:** push to a branch first. If Netlify is linked to GitHub, it can make a private preview link; merge only when it looks right.
+- [ ] **If a new version is bad:** Netlify → *Deploys* → choose the last good one → **Publish deploy**.
+- [ ] **Get told when the site is down:** add the website to a free uptime checker.
+- [ ] **Check the inbox** for the test message "WEBSITE TEST - please ignore" (sent 22 Dec 2026).
 
 ---
 
@@ -34,7 +52,7 @@ Editing guide: `Editing_Content_in_Sanity.md`.
 - [ ] **S5. Clean-up after import, in the dashboard:**
   - [ ] Replace the sample **retreats** (Tuscany, Bali, Costa Rica, Lapland, Sedona), or untick "Show on homepage / About" / unpublish them.
   - [ ] Replace or unpublish the 9 sample **blog posts** (medical/COVID text).
-  - [ ] Update **course dates** (all from 2022) on each Program. The Application form follows automatically.
+  - [x] *(2026-12-22)* Update **course dates** (were all from 2022) on each Program. The Application form follows automatically.
   - [ ] Fix **teacher credentials** marked "to be confirmed"; review the 6 template teachers (untick "Show on the Teachers page", or delete them and remove them from programs).
   - [ ] Upload real **photos** (with alt text and hotspot) for every item. This replaces most of the placeholder work in `Replacing_Images.md`.
 - [ ] **S6. (Optional) Auto-rebuild on publish:** if your host pre-renders the site or you want the sitemap refreshed instantly, add a Sanity **webhook** (API → Webhooks) pointing at your host's "build hook" URL (Netlify/Vercel give you one).
@@ -69,13 +87,13 @@ footer newsletter) goes through `submitForm()` and is delivered by **Web3Forms**
 > page (`SitemapPage.tsx`) and the footer lists (`SITEMAP_RETREATS` in `ZenShared.tsx`).
 
 ### 3. Real images
-- [ ] Swap every `placeholder("…")` for a real `.webp`. Follow `Replacing_Images.md`.
+- [x] *(2026-12-22)* Swap every `placeholder("…")` for a real `.webp`.
 - [ ] Give each **meaningful** image a descriptive `alt` (e.g. `alt="Students practising Hatha yoga on the rooftop shala in Tapovan, Rishikesh"`). Decorative textures can keep `alt=""`.
 - [ ] Keep each image under ~200 KB; hero images 1600–2000 px wide.
 
 ### 4. Social-share image (Open Graph)
-- [ ] Create a **1200 × 630 px** JPG (logo + photo + "Yoga Teacher Training in Rishikesh").
-- [ ] Save it as `public/og-cover.jpg` (path is already set in `SITE.ogImage`).
+- [x] *(2026-12-22)* Create a **1200 × 630 px** JPG (logo + photo + "Yoga Teacher Training in Rishikesh").
+- [x] *(2026-12-22)* Save it as `public/og-cover.jpg` (path is already set in `SITE.ogImage`).
 - [ ] Test it with https://www.opengraph.xyz and the Facebook Sharing Debugger.
 
 ### 5. Confirm NAP (Name / Address / Phone): must match Google exactly
@@ -157,7 +175,7 @@ and link-preview bots that don't run JavaScript (WhatsApp, LinkedIn, Facebook) s
 (`RouteHead` still overrides these per page once the app loads.)
 
 ### 12. SPA fallback + redirects on the host
-- [ ] Make unknown paths serve `index.html` so deep links like `/programs/…` work:
+- [x] *(2026-12-22, `public/_redirects`)* Make unknown paths serve `index.html` so deep links like `/programs/…` work:
   Netlify `_redirects` → `/*  /index.html  200` · Vercel → `rewrites` to `/` · Apache → `.htaccess` rewrite.
 - [ ] Force **HTTPS** and pick **one** host (`www.` or not): 301-redirect the other one. `SITE.url` uses `www`.
 - [ ] Moving from an old site? 301-redirect every old URL to its new page (keeps rankings).
@@ -190,7 +208,7 @@ eager heroes, lazy below-the-fold images, consent-gated analytics. What's left d
 
 - [ ] **Payments / deposits:** add Razorpay (India) or Stripe for the USD 200 registration fee.
 - [ ] **Currency:** decide whether to show INR alongside USD on `/prices`.
-- [ ] **Search:** the navbar search overlay is visual only and doesn't search yet. Either remove it or ask for a site search.
+- [x] *(2026-12-22)* **Search:** the search now works.
 - [ ] **Blog strategy:** publish 2–4 genuine articles a month targeting searches such as "200 hour yoga teacher training Rishikesh", "best time to do YTT in India" or "Hatha vs Vinyasa TTC".
 - [ ] **Legal review:** have the Privacy Policy and Terms checked for GDPR (EU students) and India's DPDP Act 2023.
 - [ ] **Accessibility audit:** run axe DevTools or Lighthouse once real content and images are in.

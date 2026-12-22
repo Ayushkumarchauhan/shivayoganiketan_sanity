@@ -2,15 +2,14 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router";
 import { Clock } from "lucide-react";
 import svgPaths from "../../imports/svg-5su6po4af3";
-import { placeholder } from "./imagePlaceholder";
-const imgHeroBg = placeholder("imgHeroBg");
-const imgHeroOverlay = placeholder("imgHeroOverlay");
-const imgHeroPerson = placeholder("imgHeroPerson");
-const imgMap = placeholder("imgMap");
-const imgAppleValley = placeholder("imgAppleValley");
-const imgWhiteBearLake = placeholder("imgWhiteBearLake");
-const imgMeditationWoman = placeholder("imgMeditationWoman");
-const imgTeam = placeholder("imgTeam");
+
+import imgHeroBg from "../../assets/site/texture-soft.webp";
+import imgHeroPerson from "../../assets/site/contact-hero-yoga-mat.webp";
+import imgMap from "../../assets/site/contact-ganges-rishikesh.webp";
+import imgAppleValley from "../../assets/site/location-1.webp";
+import imgWhiteBearLake from "../../assets/site/location-2.webp";
+import imgMeditationWoman from "../../assets/site/contact-meditation.webp";
+import imgTeam from "../../assets/site/contact-class.webp";
 import { SectionBadge, StarRating } from "./ZenShared";
 import { Breadcrumbs, FaqSection, TextField, PrimaryButton, SITE, submitForm, Honeypot, FormError, type Faq } from "./SiteExtras";
 
@@ -31,13 +30,6 @@ function ContactHero() {
         />
         {/* Light bg wash */}
         <div className="absolute inset-0 bg-white/60" />
-        {/* Decorative overlay */}
-        <img loading="lazy" decoding="async"
-          src={imgHeroOverlay}
-          alt=""
-          className="absolute right-0 top-0 h-full w-auto object-cover object-left hidden sm:block"
-          style={{ maxWidth: "55%" }}
-        />
         {/* Person with yoga mat */}
         <img loading="lazy" decoding="async"
           src={imgHeroPerson}
@@ -76,7 +68,7 @@ function ContactHero() {
                   Give Us a Call:
                 </p>
                 <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[14px] lg:text-[18px] tracking-[1px] uppercase">
-                  + 0800 2336 7811
+                  <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>
                 </p>
               </div>
             </div>
@@ -135,25 +127,11 @@ function ContactInfoSection() {
           <div className="relative w-full h-[260px] sm:h-[360px] lg:h-[580px] rounded-[16px] lg:rounded-br-[15px] lg:rounded-tr-[15px] overflow-hidden">
             <img
               src={imgMap}
-              alt="Map showing our location"
+              alt="The River Ganges and the hills at Rishikesh"
               loading="lazy"
               decoding="async"
               className="absolute inset-0 w-full h-full object-cover"
             />
-            {/* Map pin 1 */}
-            <div className="absolute" style={{ left: "37%", top: "28%" }}>
-              <svg width="24" height="42" viewBox="0 0 23.6166 41.6112" fill="none">
-                <path d={svgPaths.p2881cc00} fill="#074240" />
-                <path d={svgPaths.p12c1f72} fill="#F8F3ED" />
-              </svg>
-            </div>
-            {/* Map pin 2 */}
-            <div className="absolute" style={{ left: "65%", top: "57%" }}>
-              <svg width="24" height="42" viewBox="0 0 23.6166 41.6112" fill="none">
-                <path d={svgPaths.p2881cc00} fill="#074240" />
-                <path d={svgPaths.p3efda900} fill="#F8F3ED" />
-              </svg>
-            </div>
           </div>
         </div>
       </div>
@@ -340,7 +318,7 @@ function TeamSection() {
         <div className="w-full h-[260px] sm:h-[380px] lg:h-[520px] rounded-[20px] overflow-hidden">
           <img
             src={imgTeam}
-            alt="The Shiva Yoga Niketan teaching team gathered outdoors in Rishikesh"
+            alt="Students in white during a yoga class"
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover object-center"
@@ -486,7 +464,7 @@ export default function ContactPage() {
       <ContactHero />
       <ContactInfoSection />
       <ResponsePromise />
-      <AllLocationsSection />
+      {/* <AllLocationsSection /> — hidden: it showed two sample addresses in Minnesota, USA. Restore once real branches are filled in. */}
       <ReviewsSection />
       <TeamSection />
       <AskQuestionSection />

@@ -8,7 +8,7 @@ export async function groq<T>(query: string, params: Record<string, unknown> = {
   const url = `https://${CMS.projectId}.apicdn.sanity.io/v${CMS.apiVersion}/data/query/${CMS.dataset}?${qs}`;
 
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), CMS.timeoutMs);
+  const timer = setTimeout(() => ctrl.abort(), CMS.giveUpMs);
   try {
     const res = await fetch(url, { signal: ctrl.signal });
     if (!res.ok) throw new Error(`Sanity ${res.status}`);

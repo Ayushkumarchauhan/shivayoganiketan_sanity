@@ -4,6 +4,17 @@
 > It contains everything you need to understand the codebase, locate any content,
 > and make changes safely without breaking anything.
 
+
+> **Updated 2026-12-22 — read this first.** Where older text below differs, this is right:
+> - Pictures are `.webp` files in `src/assets/site/`, not `placeholder("…")` boxes or `figma:asset` files (see `Replacing_Images.md`).
+> - `src/app/components/siteImages.ts` holds the built-in photos by slug. `initialsAvatar()` is used for people without a photo.
+> - The logo is `src/imports/logo-dark.webp`. Favicons, `og-cover.jpg` and `_redirects` are in `public/`.
+> - Programs, Retreats, Teachers and Blog are edited in **Sanity**; the arrays in the page files are only a backup.
+> - `BookingLink` and `StickyMobileCTA` are in `SiteExtras.tsx`; site search is in `ZenShared.tsx` (`Navbar`).
+> - Fonts load from `index.html`, not from `styles/fonts.css`.
+> - Error pages: `ErrorPage.tsx` (page failed), `NotFoundPage.tsx` (404), `public/404.html`, `public/maintenance.html` (switched on in `public/_redirects`).
+> - The owner asked that `SmoothScroll.tsx` is **not** changed.
+
 ---
 
 ## 1. WHAT THIS PROJECT IS
@@ -44,7 +55,7 @@ project-root/
 │   │       ├── PricesPage.tsx         ← /prices
 │   │       └── AppointmentPage.tsx    ← /appointment
 │   ├── imports/                       ← Figma-exported raw assets (images + SVG path data)
-│   │   ├── logo-dark.png              ← Site logo used in Navbar and Footer
+│   │   ├── logo-dark.webp             ← Site logo used in Navbar and Footer
 │   │   ├── Retreats/                  ← Images used by RetreatsPage + RetreatDetailPage
 │   │   ├── OpenRetreat/               ← Images used inside retreat detail pages
 │   │   ├── BlogPage-1/                ← Blog listing card thumbnails
@@ -802,7 +813,7 @@ Slugs connect listing pages to detail pages. If you rename anything, update ever
 
 ### Change the logo
 
-Replace `src/imports/logo-dark.png` with your new logo file, keeping the exact filename.
+Replace `src/imports/logo-dark.webp` with your new logo file, keeping the exact filename.
 No code changes needed.
 
 ---

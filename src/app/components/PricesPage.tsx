@@ -2,14 +2,15 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { useCms } from "../cms/useCms";
 import svgPaths from "../../imports/Prices/svg-gw9r9i3rc1";
-import { placeholder, LCP } from "./imagePlaceholder";
+import { LCP } from "./imagePlaceholder";
+import { RETREAT_IMAGES } from "./siteImages";
 
 // ─── Images ──────────────────────────────────────────────────────────────────
-const imgTexture = placeholder("imgTexture");
-const imgHeroRight = placeholder("imgHeroRight");
-const imgProgram1 = placeholder("imgProgram1");
-const imgProgram2 = placeholder("imgProgram2");
-const imgProgram3 = placeholder("imgProgram3");
+import imgTexture from "../../assets/site/texture-soft.webp";
+import imgHeroRight from "../../assets/site/prices-hero.webp";
+const imgProgram1 = RETREAT_IMAGES["roots-of-stillness"];
+const imgProgram2 = RETREAT_IMAGES["sacred-flow"];
+const imgProgram3 = RETREAT_IMAGES["awaken-in-the-wild"];
 
 // ─── Pricing data ─────────────────────────────────────────────────────────────
 interface PricingRow {
@@ -198,7 +199,7 @@ const PROGRAM_FALLBACKS = [imgProgram1, imgProgram2, imgProgram3];
 const PROGRAMS: ProgramCardData[] = [
   {
     name: "Roots of Stillness",
-    date: "September 18–24, 2025",
+    date: "September 18–24, 2027",
     location: "Tuscany, Italy",
     category: "Yoga & Meditation",
     img: imgProgram1,
@@ -206,7 +207,7 @@ const PROGRAMS: ProgramCardData[] = [
   },
   {
     name: "Sacred Flow",
-    date: "October 10–17, 2025",
+    date: "October 10–17, 2027",
     location: "Bali, Indonesia",
     category: "Intuitive Movement",
     img: imgProgram2,
@@ -214,7 +215,7 @@ const PROGRAMS: ProgramCardData[] = [
   },
   {
     name: "Awaken in the Wild",
-    date: "January 5–12, 2026",
+    date: "January 5–12, 2027",
     location: "Costa Rica",
     category: "Meditation & Clean Eating",
     img: imgProgram3,
@@ -292,7 +293,7 @@ export default function PricesPage() {
   // Retreat carousel: Sanity retreats when published, else the built-in three.
   const { retreats } = useCms();
   const programs: ProgramCardData[] = retreats
-    ? retreats.map((r, i) => ({ name: r.name, date: r.date, location: r.location, category: r.badge, img: r.heroImg ?? PROGRAM_FALLBACKS[i % PROGRAM_FALLBACKS.length], slug: r.slug }))
+    ? retreats.map((r, i) => ({ name: r.name, date: r.date, location: r.location, category: r.badge, img: r.heroImg ?? RETREAT_IMAGES[r.slug] ?? PROGRAM_FALLBACKS[i % PROGRAM_FALLBACKS.length], slug: r.slug }))
     : PROGRAMS;
   const [carouselIdx, setCarouselIdx] = useState(0);
   const visiblePrograms = programs.slice(carouselIdx, carouselIdx + 3);

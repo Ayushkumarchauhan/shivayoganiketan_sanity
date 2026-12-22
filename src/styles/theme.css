@@ -213,3 +213,9 @@
   .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
   .lenis.lenis-smooth iframe { pointer-events: none; }
 }
+
+/* ── Phones ────────────────────────────────────────────────────────────────────
+   iPhones zoom the whole page when a field's text is smaller than 16px. */
+@media (max-width: 767px) {
+  input:not([type="search"]), select, textarea { font-size: 16px !important; }
+}

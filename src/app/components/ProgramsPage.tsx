@@ -1,13 +1,14 @@
 import { Link } from "react-router";
 import { useCms } from "../cms/useCms";
 import svgPaths from "../../imports/svg-cgj6lsvvva";
-import { placeholder, LCP } from "./imagePlaceholder";
-const imgHeroBg = placeholder("imgHeroBg");
-const imgHeroPhoto = placeholder("imgHeroPhoto");
-const imgP2044 = placeholder("imgP2044");
-const imgP2045 = placeholder("imgP2045");
-const imgP2046 = placeholder("imgP2046");
-const imgDiscountPhoto = placeholder("imgDiscountPhoto");
+import { LCP } from "./imagePlaceholder";
+import { PROGRAM_IMAGES } from "./siteImages";
+import imgHeroBg from "../../assets/site/texture-soft.webp";
+import imgHeroPhoto from "../../assets/site/programs-hero.webp";
+const imgP2044 = PROGRAM_IMAGES["yoga-course-for-beginners"];
+const imgP2045 = PROGRAM_IMAGES["200-hrs-hatha-yoga-teacher-training"];
+const imgP2046 = PROGRAM_IMAGES["200-hrs-vinyasa-yoga-teacher-training"];
+import imgDiscountPhoto from "../../assets/site/programs-discount.webp";
 
 // ── Program icon types drawn from Figma SVG paths ───────────────────────────
 
@@ -194,7 +195,7 @@ function DiscountSection() {
         >
           <img
             src={imgDiscountPhoto}
-            alt="Discount offer"
+            alt="Smiling student holding a rolled yoga mat"
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover"
@@ -207,14 +208,14 @@ function DiscountSection() {
         {/* Text + CTA */}
         <div className="w-full lg:flex-1 flex flex-col gap-8 lg:gap-10">
           <div className="flex flex-col gap-4 lg:gap-[30px]">
-            <p className="font-['Lato:SemiBold',sans-serif] text-[#fae1fb] text-[11px] sm:text-[12px] tracking-[1px] uppercase">
-              Free Consultation
+            <p className="font-['Lato:SemiBold',sans-serif] text-[#074240] text-[11px] sm:text-[12px] tracking-[1px] uppercase">
+              Early Booking
             </p>
             <p className="font-['Marcellus:Regular',sans-serif] text-[#151515] text-[32px] sm:text-[42px] lg:text-[60px] tracking-[-1px] lg:tracking-[-2px] leading-[1.1]">
-              Get a special 50% discount and unleash your health.
+              Book early and save on your teacher training.
             </p>
             <p className="font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[18px] leading-[1.7]">
-              Dr. Simmons and her team of Oral Surgeons and Periodontists are committed to providing you with the highest quality of implants and crowns.
+              Reserve your 200-hour course at least one month ahead and pay USD 1200 instead of USD 1450. Vegetarian meals, accommodation and course materials are included.
             </p>
           </div>
           <Link to="/prices" className="inline-flex items-center justify-center self-start bg-[#c3dbc5] rounded-full px-6 lg:px-8 py-3 lg:py-[18px] font-['Lato:Medium',sans-serif] text-[#151515] text-[14px] lg:text-[16px] hover:opacity-90 transition-opacity">
@@ -245,7 +246,7 @@ const chunk = <T,>(a: T[], n: number) => Array.from({ length: Math.ceil(a.length
 export default function ProgramsPage() {
   const { programs } = useCms();
   const cards = programs
-    ? programs.map((p, i) => ({ slug: p.slug, title: p.title, description: p.cardSummary, image: p.heroImg ?? CARD_IMAGES[i % CARD_IMAGES.length] }))
+    ? programs.map((p, i) => ({ slug: p.slug, title: p.title, description: p.cardSummary, image: p.heroImg ?? PROGRAM_IMAGES[p.slug] ?? CARD_IMAGES[i % CARD_IMAGES.length] }))
     : PROGRAM_CARDS;
   return (
     <main>

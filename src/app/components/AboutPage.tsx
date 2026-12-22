@@ -1,28 +1,27 @@
+import { BookingLink } from "./SiteExtras";
 import { useRef, useEffect, useCallback } from "react";
 import { Link } from "react-router";
 import { useCms } from "../cms/useCms";
 import { StarRating, LeafIcon, FormSelect } from "./ZenShared";
 import svgPaths from "../../imports/svg-1w945ax3ss";
 import { imgImage, imgImage2, imgImage4 } from "../../imports/svg-1xkxq";
-import { placeholder, LCP } from "./imagePlaceholder";
+import { initialsAvatar, LCP } from "./imagePlaceholder";
+import { RETREAT_IMAGES, TEACHER_IMAGES } from "./siteImages";
 // Images
-const imgFrame = placeholder("imgFrame");
-const imgHeroLeft = placeholder("imgHeroLeft");
-const imgAbout = placeholder("imgAbout");
-const imgStory1 = placeholder("imgStory1");
-const imgStory2 = placeholder("imgStory2");
-const imgStory3 = placeholder("imgStory3");
-const imgTeacher1 = placeholder("imgTeacher1");
-const imgTeacher2 = placeholder("imgTeacher2");
-const imgTeacher3 = placeholder("imgTeacher3");
-const imgRetreat1 = placeholder("imgRetreat1");
-const imgRetreat2 = placeholder("imgRetreat2");
-const imgRetreat3 = placeholder("imgRetreat3");
-const imgRetreat4 = placeholder("imgRetreat4");
-const imgRetreat5 = placeholder("imgRetreat5");
-const imgQuote1 = placeholder("imgQuote1");
-const imgQuote2 = placeholder("imgQuote2");
-const imgQuote3 = placeholder("imgQuote3");
+import imgFrame from "../../assets/site/texture-soft.webp";
+import imgHeroLeft from "../../assets/site/about-hero.webp";
+import imgAbout from "../../assets/site/about-us.webp";
+import imgStory1 from "../../assets/site/about-story-1.webp";
+import imgStory2 from "../../assets/site/about-story-2.webp";
+import imgStory3 from "../../assets/site/about-story-3.webp";
+const imgTeacher1 = TEACHER_IMAGES["raj-singh"];
+const imgTeacher2 = TEACHER_IMAGES["gokul-bisht"];
+const imgTeacher3 = TEACHER_IMAGES["gopal"];
+const imgRetreat1 = RETREAT_IMAGES["roots-of-stillness"];
+const imgRetreat2 = RETREAT_IMAGES["sacred-flow"];
+const imgRetreat3 = RETREAT_IMAGES["awaken-in-the-wild"];
+const imgRetreat4 = RETREAT_IMAGES["winter-of-presence"];
+const imgRetreat5 = RETREAT_IMAGES["the-inner-horizon"];
 
 // ── Shared icon helpers ───────────────────────────────────────────────────────
 function ZenIcon({ color = "#C3DBC5" }: { color?: string }) {
@@ -101,15 +100,14 @@ function TeamCard({ name, title, photo, mask, slug }: { name: string; title: str
 // ── Retreat card for the specialties section ─────────────────────────────────
 
 const RETREAT_FALLBACKS = [imgRetreat1, imgRetreat2, imgRetreat3, imgRetreat4, imgRetreat5];
-const TEAM_PHOTOS = [imgTeacher1, imgTeacher2, imgTeacher3];
 const TEAM_MASKS = [imgImage, imgImage2, imgImage4];
 
 const SPECIALTIES = [
-  { image: imgRetreat1, title: "Roots of Stillness", slug: "roots-of-stillness", date: "September 18–24, 2025", location: "Tuscany, Italy",   type: "Yoga & Meditation"         },
-  { image: imgRetreat2, title: "Sacred Flow",         slug: "sacred-flow",        date: "October 10–17, 2025",  location: "Bali, Indonesia",  type: "Intuitive Movement"        },
-  { image: imgRetreat3, title: "Awaken in the Wild",  slug: "awaken-in-the-wild", date: "January 5–12, 2026",   location: "Costa Rica",       type: "Meditation & Clean Eating" },
-  { image: imgRetreat4, title: "Winter of Presence",  slug: "winter-of-presence", date: "December 12–16, 2025", location: "Lapland, Finland", type: "Yin Yoga & Mindfulness"    },
-  { image: imgRetreat5, title: "The Inner Horizon",   slug: "the-inner-horizon",  date: "November 2–7, 2025",   location: "Sedona, USA",      type: "Spiritual Exploration"     },
+  { image: imgRetreat1, title: "Roots of Stillness", slug: "roots-of-stillness", date: "September 18–24, 2027", location: "Tuscany, Italy",   type: "Yoga & Meditation"         },
+  { image: imgRetreat2, title: "Sacred Flow",         slug: "sacred-flow",        date: "October 10–17, 2027",  location: "Bali, Indonesia",  type: "Intuitive Movement"        },
+  { image: imgRetreat3, title: "Awaken in the Wild",  slug: "awaken-in-the-wild", date: "January 5–12, 2027",   location: "Costa Rica",       type: "Meditation & Clean Eating" },
+  { image: imgRetreat4, title: "Winter of Presence",  slug: "winter-of-presence", date: "December 12–16, 2027", location: "Lapland, Finland", type: "Yin Yoga & Mindfulness"    },
+  { image: imgRetreat5, title: "The Inner Horizon",   slug: "the-inner-horizon",  date: "November 2–7, 2027",   location: "Sedona, USA",      type: "Spiritual Exploration"     },
 ];
 
 function RetreatCard({
@@ -216,11 +214,11 @@ export default function AboutPage() {
   // Retreat cards: Sanity retreats marked "Show on homepage / About", else the built-in list.
   const { retreats, teachers } = useCms();
   const specialties = retreats
-    ? retreats.filter((r) => r.featured).map((r, i) => ({ image: r.heroImg ?? RETREAT_FALLBACKS[i % RETREAT_FALLBACKS.length], title: r.name, slug: r.slug, date: r.date, location: r.location, type: r.badge }))
+    ? retreats.filter((r) => r.featured).map((r, i) => ({ image: r.heroImg ?? RETREAT_IMAGES[r.slug] ?? RETREAT_FALLBACKS[i % RETREAT_FALLBACKS.length], title: r.name, slug: r.slug, date: r.date, location: r.location, type: r.badge }))
     : SPECIALTIES;
   // Team cards: first 3 listed teachers from Sanity, else the built-in three.
   const team = teachers
-    ? teachers.filter((t) => t.listed).slice(0, 3).map((t, i) => ({ name: t.name, title: t.title, slug: t.slug, photo: t.photo ?? TEAM_PHOTOS[i % 3], mask: TEAM_MASKS[i % 3] }))
+    ? teachers.filter((t) => t.listed).slice(0, 3).map((t, i) => ({ name: t.name, title: t.title, slug: t.slug, photo: t.photo ?? TEACHER_IMAGES[t.slug] ?? initialsAvatar(t.name), mask: TEAM_MASKS[i % 3] }))
     : null;
   const carouselRef = useRef<HTMLDivElement>(null);
   const isPaused    = useRef(false);
@@ -441,17 +439,17 @@ export default function AboutPage() {
             <TestimonialCard
               quote={`"I came to this retreat overwhelmed by life. Each practice, each meal, each moment of stillness helped me soften. I found a sense of peace I hadn't felt in years — it truly changed something deep inside."`}
               author="Emily R., Roots of Stillness – Tuscany"
-              avatar={imgQuote1}
+              avatar={initialsAvatar("Emily R")}
             />
             <TestimonialCard
               quote={`"Something about the silence, the land, and the guided reflections helped me peel back layers I didn't even know I was holding onto. This retreat helped me see myself clearly, and I carry that with me every day."`}
               author="Alina K., The Inner Horizon – Sedona"
-              avatar={imgQuote2}
+              avatar={initialsAvatar("Alina K")}
             />
             <TestimonialCard
               quote={`"I had been living in my head for too long. The quiet mornings, the slow yoga, the nourishing food — they all helped me soften back into my body. I left feeling radiant and real again."`}
               author="Sofia G., Roots of Stillness – Tuscany"
-              avatar={imgQuote3}
+              avatar={initialsAvatar("Sofia G")}
             />
           </div>
         </div>
@@ -493,12 +491,12 @@ export default function AboutPage() {
                 ]}
               />
               <div className="flex flex-col sm:flex-row gap-3">
-                <input type="date" className="flex-1 bg-white rounded-full px-6 py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[15px] outline-none" />
-                <input type="time" className="flex-1 bg-white rounded-full px-6 py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[15px] outline-none" />
+                <input type="date" aria-label="Preferred date" className="flex-1 bg-white rounded-full px-6 py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[15px] outline-none" />
+                <input type="time" aria-label="Preferred time" className="flex-1 bg-white rounded-full px-6 py-4 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[15px] outline-none" />
               </div>
-              <Link to="/appointment" className="inline-flex items-center justify-center w-full bg-[#074240] rounded-full py-4 lg:py-[18px] font-['Lato:Medium',sans-serif] text-white text-[15px] lg:text-[16px] hover:opacity-90 transition-opacity mt-1">
+              <BookingLink to="/appointment" className="inline-flex items-center justify-center w-full bg-[#074240] rounded-full py-4 lg:py-[18px] font-['Lato:Medium',sans-serif] text-white text-[15px] lg:text-[16px] hover:opacity-90 transition-opacity mt-1">
                 Book an Appointment
-              </Link>
+              </BookingLink>
             </div>
           </div>
         </div>

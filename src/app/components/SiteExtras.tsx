@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useSyncExternalStore } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { Check, AlertCircle, ChevronDown, ArrowRight, MessageCircle } from "lucide-react";
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -346,13 +346,36 @@ export function FaqSection({ title = "Frequently Asked Questions", items }: { ti
 // ═══════════════════════════════════════════════════════════════════════════════
 // 5 · STICKY MOBILE CTA — bottom bar, mobile breakpoint only
 // ═══════════════════════════════════════════════════════════════════════════════
+/** "Book" button for the short enquiry boxes: whatever the visitor typed (name, phone,
+ *  email) is carried into the application form instead of being lost. It travels in
+ *  memory, never in the web address. */
+export function BookingLink({ to, className, children }: { to: string; className?: string; children: React.ReactNode }) {
+  const navigate = useNavigate();
+  return (
+    <Link
+      to={to}
+      className={className}
+      onClick={(e) => {
+        const box = e.currentTarget.parentElement;
+        const val = (type: string) => box?.querySelector<HTMLInputElement>(`input[type="${type}"]`)?.value.trim() ?? "";
+        const typed = { name: val("text"), mobile: val("tel"), email: val("email") };
+        if (!typed.name && !typed.mobile && !typed.email) return;
+        e.preventDefault();
+        navigate(to, { state: { typed } });
+      }}
+    >
+      {children}
+    </Link>
+  );
+}
+
 export function StickyMobileCTA() {
   const { pathname } = useLocation();
   // Hide on the booking page itself (already the destination).
   if (pathname.startsWith("/appointment")) return null;
   return (
-    <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-[#e8e0d8] px-4 py-3 flex items-center gap-3 shadow-[0_-6px_20px_rgba(7,66,64,0.08)]">
-      <a href={`tel:${SITE.phone}`} className="shrink-0 rounded-full border border-[#151515] px-5 py-3 font-['Lato:Medium',sans-serif] text-[#151515] text-[14px]">
+    <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-[#e8e0d8] px-3 sm:px-4 py-3 flex items-center gap-2 sm:gap-3 shadow-[0_-6px_20px_rgba(7,66,64,0.08)]">
+      <a href={`tel:${SITE.phone}`} className="shrink-0 rounded-full border border-[#151515] px-3 min-[375px]:px-5 py-3 font-['Lato:Medium',sans-serif] text-[#151515] text-[14px]">
         Call
       </a>
       <a
@@ -360,9 +383,9 @@ export function StickyMobileCTA() {
         target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"
         className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-[#151515] px-4 py-3 font-['Lato:Medium',sans-serif] text-[#151515] text-[14px]"
       >
-        <MessageCircle size={16} /> WhatsApp
+        <MessageCircle size={16} /> <span className="hidden min-[375px]:inline">WhatsApp</span>
       </a>
-      <Link to="/appointment" className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#074240] px-5 py-3 font-['Lato:Medium',sans-serif] text-white text-[14px]">
+      <Link to="/appointment" className="flex-1 min-w-0 whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full bg-[#074240] px-3 py-3 font-['Lato:Medium',sans-serif] text-white text-[14px]">
         Book Your Place <ArrowRight size={16} />
       </Link>
     </div>
@@ -530,12 +553,8 @@ function upsertLink(rel: string, href: string) {
   el.href = href;
 }
 
-// SVG favicon — a leaf mark in the brand teal, no external file required.
-const FAVICON =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#074240'/><path d='M16 6c-6 3-8 8-8 12 0 4 3 8 8 8 0-6 2-10 6-13-4 0-7 1-9 4 0-4 1-8 3-11z' fill='#c3dbc5'/></svg>`
-  );
+// Favicon — the seated figure from the Shiva Yoga Niketan logo. Files are in /public.
+const FAVICON = "/favicon-48.png";
 
 // ─── Page-level overrides ──────────────────────────────────────────────────────
 // Detail pages call usePageMeta() with their REAL title/description (instead of the
@@ -602,7 +621,7 @@ export function RouteHead() {
   useEffect(() => {
     document.documentElement.lang = "en";
     upsertLink("icon", FAVICON);
-    upsertLink("apple-touch-icon", FAVICON);
+    upsertLink("apple-touch-icon", "/apple-touch-icon.png");
     upsertMeta('meta[name="theme-color"]', { name: "theme-color", content: "#074240" });
     upsertMeta('meta[name="viewport"]', { name: "viewport", content: "width=device-width, initial-scale=1" });
     upsertMeta('meta[property="og:locale"]', { property: "og:locale", content: "en_IN" });

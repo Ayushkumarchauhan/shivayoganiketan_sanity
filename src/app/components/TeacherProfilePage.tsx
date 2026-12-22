@@ -1,20 +1,16 @@
+import { BookingLink } from "./SiteExtras";
 import NotFoundPage from "./NotFoundPage";
 import { usePageMeta, useJsonLd, absUrl, SITE } from "./SiteExtras";
 import { useParams, Link } from "react-router";
 import { useMemo } from "react";
 import { useCms } from "../cms/useCms";
 import svgPaths from "../../imports/svg-wqhud5k8ta";
-import { placeholder, LCP } from "./imagePlaceholder";
+import { initialsAvatar, LCP } from "./imagePlaceholder";
+import { TEACHER_IMAGES } from "./siteImages";
 
-const imgTexture = placeholder("imgTexture");
-const imgArticle1 = placeholder("imgArticle1");
-const imgArticle2 = placeholder("imgArticle2");
-const imgTeacher1 = placeholder("imgTeacher1");
-const imgTeacher2 = placeholder("imgTeacher2");
-const imgTeacher3 = placeholder("imgTeacher3");
-const imgTeacher4 = placeholder("imgTeacher4");
-const imgTeacher5 = placeholder("imgTeacher5");
-const imgTeacher6 = placeholder("imgTeacher6");
+import imgTexture from "../../assets/site/texture-soft.webp";
+import imgArticle1 from "../../assets/site/article-1.webp";
+import imgArticle2 from "../../assets/site/article-2.webp";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Teacher data
@@ -28,7 +24,7 @@ export const TEACHERS = [
     name:        "Raj Singh",
     firstName:   "Raj",
     title:       "Hatha & Ashtanga Teacher",
-    photo:       imgTeacher1,
+    photo:       TEACHER_IMAGES["raj-singh"],
     phone:       "+91 74558 55666",
     office:      "+91 74558 55666",
     email:       "info@shivayoganiketan.com",
@@ -58,7 +54,7 @@ export const TEACHERS = [
     name:        "Gokul Bisht",
     firstName:   "Gokul",
     title:       "Anatomy & Physiology Teacher",
-    photo:       imgTeacher2,
+    photo:       TEACHER_IMAGES["gokul-bisht"],
     phone:       "+91 74558 55666",
     office:      "+91 74558 55666",
     email:       "info@shivayoganiketan.com",
@@ -88,7 +84,7 @@ export const TEACHERS = [
     name:        "Shashank Badoni",
     firstName:   "Shashank",
     title:       "Eclectic Philosopher · Guest Faculty",
-    photo:       imgTeacher3,
+    photo:       TEACHER_IMAGES["shashank-badoni"],
     phone:       "+91 74558 55666",
     office:      "+91 74558 55666",
     email:       "info@shivayoganiketan.com",
@@ -118,7 +114,7 @@ export const TEACHERS = [
     name:        "Gopal",
     firstName:   "Gopal",
     title:       "Hatha Yoga Master",
-    photo:       imgTeacher4,
+    photo:       TEACHER_IMAGES["gopal"],
     phone:       "+91 74558 55666",
     office:      "+91 74558 55666",
     email:       "info@shivayoganiketan.com",
@@ -149,7 +145,7 @@ export const TEACHERS = [
     name:        "Angela Carbone",
     firstName:   "Angela",
     title:       "Yoga Teacher & Therapist",
-    photo:       imgTeacher1,
+    photo:       initialsAvatar("Angela Carbone"),
     phone:       "+91 74558 55666",
     office:      "+91 74558 55666",
     email:       "angela@shivayoganiketan.com",
@@ -179,7 +175,7 @@ export const TEACHERS = [
     name:        "Meghan Conner",
     firstName:   "Meghan",
     title:       "Yoga Teacher & Therapist",
-    photo:       imgTeacher2,
+    photo:       initialsAvatar("Meghan Conner"),
     phone:       "+(012) 4567-890",
     office:      "+(012) 4567-891",
     email:       "meghan@shivayoganiketan.com",
@@ -209,7 +205,7 @@ export const TEACHERS = [
     name:        "Sofia Renner",
     firstName:   "Sofia",
     title:       "Yoga Teacher & Therapist",
-    photo:       imgTeacher3,
+    photo:       initialsAvatar("Sofia Renner"),
     phone:       "+(012) 5678-901",
     office:      "+(012) 5678-902",
     email:       "sofia@shivayoganiketan.com",
@@ -239,7 +235,7 @@ export const TEACHERS = [
     name:        "Lena Hart",
     firstName:   "Lena",
     title:       "Yoga Teacher & Therapist",
-    photo:       imgTeacher4,
+    photo:       initialsAvatar("Lena Hart"),
     phone:       "+(012) 6789-012",
     office:      "+(012) 6789-013",
     email:       "lena@shivayoganiketan.com",
@@ -269,7 +265,7 @@ export const TEACHERS = [
     name:        "Maya Tran",
     firstName:   "Maya",
     title:       "Yoga Teacher & Therapist",
-    photo:       imgTeacher5,
+    photo:       initialsAvatar("Maya Tran"),
     phone:       "+(012) 7890-123",
     office:      "+(012) 7890-124",
     email:       "maya@shivayoganiketan.com",
@@ -299,7 +295,7 @@ export const TEACHERS = [
     name:        "Priya Sharma",
     firstName:   "Priya",
     title:       "Yoga Teacher & Therapist",
-    photo:       imgTeacher6,
+    photo:       initialsAvatar("Priya Sharma"),
     phone:       "+(012) 8901-234",
     office:      "+(012) 8901-235",
     email:       "priya@shivayoganiketan.com",
@@ -372,7 +368,6 @@ type Teacher = (typeof TEACHERS)[number] & {
   bioParas?: string[]; art1Slug?: string; art2Slug?: string;
   seo?: { metaTitle?: string; metaDescription?: string };
 };
-const PHOTO_FALLBACKS = [imgTeacher1, imgTeacher2, imgTeacher3, imgTeacher4, imgTeacher5, imgTeacher6];
 
 function useTeacherList(): Teacher[] {
   const { teachers, posts } = useCms();
@@ -381,10 +376,10 @@ function useTeacherList(): Teacher[] {
     const tpl = TEACHERS[0];
     // "From the journal" cards: the two newest blog posts (or the built-in samples).
     const a1 = posts?.[0], a2 = posts?.[1];
-    return teachers.map((t, i): Teacher => ({
+    return teachers.map((t): Teacher => ({
       ...tpl,
       slug: t.slug, name: t.name, firstName: t.firstName, title: t.title,
-      photo: t.photo ?? PHOTO_FALLBACKS[i % PHOTO_FALLBACKS.length],
+      photo: t.photo ?? TEACHER_IMAGES[t.slug] ?? initialsAvatar(t.name),
       phone: t.phone || SITE.phoneDisplay, office: t.phone || SITE.phoneDisplay, email: t.email || SITE.email,
       bio1: t.bio[0] ?? "", bio2: t.bio[1] ?? "", bioParas: t.bio,
       education: t.education, cert: t.cert, expertise: t.expertise, experience: t.experience,
@@ -483,16 +478,16 @@ function TeacherProfile({ slugParam, teachers }: { slugParam: string; teachers: 
                 className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none placeholder:text-[#8b8a82]"
               />
               <input
-                type="date"
+                type="date" aria-label="Preferred date"
                 className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none"
               />
               <input
-                type="time"
+                type="time" aria-label="Preferred time"
                 className="w-full bg-[#f8f3ed] rounded-full px-5 py-3.5 font-['Lato:Regular',sans-serif] text-[#434a4a] text-[14px] lg:text-[16px] outline-none"
               />
-              <Link to="/appointment" className="inline-flex items-center justify-center w-full bg-[#c3dbc5] rounded-full py-4 font-['Lato:Medium',sans-serif] text-[#151515] text-[14px] lg:text-[16px] hover:opacity-90 transition-opacity">
+              <BookingLink to="/appointment" className="inline-flex items-center justify-center w-full bg-[#c3dbc5] rounded-full py-4 font-['Lato:Medium',sans-serif] text-[#151515] text-[14px] lg:text-[16px] hover:opacity-90 transition-opacity">
                 Book Now
-              </Link>
+              </BookingLink>
             </div>
           </div>
 
