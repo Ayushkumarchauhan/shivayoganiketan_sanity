@@ -9,6 +9,7 @@ import { RichText } from "../cms/RichText";
 import type { PortableTextBlock } from "@portabletext/react";
 import { useParams, Link } from "react-router";
 import { initialsAvatar, LCP } from "./imagePlaceholder";
+import { fit } from "./picture";
 import imgPortrait from "../../assets/site/yogi-bhupesh.webp";
 import imgFace from "../../assets/site/yogi-bhupesh-face.webp";
 import { POST_IMAGES } from "./siteImages";
@@ -169,7 +170,7 @@ function HeroVariant1({ post }: { post: Post }) {
 
           {/* Hero image — overlaps bottom of the header section */}
           <div className="relative w-full rounded-t-[20px] overflow-hidden h-[280px] sm:h-[400px] lg:h-[500px]">
-            <img {...LCP} loading="eager" decoding="async" src={post.img ?? POST_IMAGES[post.slug] ?? imgHero1} alt={post.imgAlt || post.title} className="absolute inset-0 w-full h-full object-cover object-center" />
+            <img {...LCP} loading="eager" decoding="async" {...fit(post.img ?? POST_IMAGES[post.slug] ?? imgHero1, ["(min-width: 1024px)", "min(96vw, 1360px)", "500px"], ["(min-width: 640px)", "94vw", "400px"], ["", "90vw", "280px"])} alt={post.imgAlt || post.title} className="absolute inset-0 w-full h-full object-cover object-center" />
             <img loading="eager" decoding="async" src={imgOverlay1} alt="" className="absolute inset-0 w-full h-full object-cover mix-blend-lighten opacity-10 pointer-events-none" />
           </div>
         </div>
@@ -184,7 +185,7 @@ function HeroVariant2({ post }: { post: Post }) {
     <section className="sec">
       <div className="relative rounded-[20px] overflow-hidden min-h-[420px] sm:min-h-[500px] lg:min-h-[600px] flex items-center">
         {/* Background: large full-bleed image */}
-        <img {...LCP} loading="eager" decoding="async" src={post.img ?? POST_IMAGES[post.slug] ?? imgHero1} alt={post.imgAlt || post.title} className="absolute inset-0 w-full h-full object-cover object-center" />
+        <img {...LCP} loading="eager" decoding="async" {...fit(post.img ?? POST_IMAGES[post.slug] ?? imgHero1, ["(min-width: 1024px)", "min(97vw, 1440px)", "640px"], ["(min-width: 640px)", "96vw", "540px"], ["", "94vw", "460px"])} alt={post.imgAlt || post.title} className="absolute inset-0 w-full h-full object-cover object-center" />
         {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/65" />
         <img loading="eager" decoding="async" src={imgTexture} alt="" className="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-lighten pointer-events-none" />

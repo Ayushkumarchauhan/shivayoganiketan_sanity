@@ -1,3 +1,4 @@
+import { fit } from "./picture";
 import { useState, useMemo } from "react";
 import { useCms } from "../cms/useCms";
 import { RichText } from "../cms/RichText";
@@ -321,7 +322,7 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
           {/* Map image */}
           <div className="hidden xl:block relative rounded-[20px] overflow-hidden min-h-[220px]">
             <img
-              src={retreat.heroImg}
+              {...fit(retreat.heroImg, ["", "460px", "360px"])}
               alt={`${retreat.name} — ${retreat.location}`}
               loading="lazy"
               decoding="async"
@@ -345,7 +346,7 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
               style={{ borderRadius: "300px 300px 20px 20px" }}
             >
               <img
-                src={imgBooking}
+                {...fit(imgBooking, ["", "min(36vw, 520px)", "560px"])}
                 alt="Book your spot"
                 loading="lazy"
                 decoding="async"

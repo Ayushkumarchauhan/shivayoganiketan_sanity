@@ -9,6 +9,7 @@ vite.config.ts         build settings
 wrangler.jsonc         Cloudflare: serve "dist"; unknown addresses answer 404
 netlify.toml           only for the old Netlify copy; delete together with it
 public/                copied as they are: _headers, _redirects, robots.txt, favicons, fonts, og-cover.jpg, maintenance.html
+scripts/pictures.ts    makes the smaller copies of all photos during the build
 scripts/prerender.mjs  writes every page as HTML, sitemap.xml, llms.txt and 404.html during "npm run build"
 studio/                the Sanity dashboard, a separate app
 src/                   the website
@@ -62,6 +63,7 @@ them to change the website.
 | `SmoothScroll.tsx` | Smooth scrolling. **Do not change**, owner's wish. |
 | `ErrorPage.tsx` | Shown if a page breaks |
 | `siteImages.ts` | Built-in photos by address name |
+| `picture.ts` | Lets the browser choose the picture size that fits the screen |
 | `iconPaths.ts` | Shapes of the review stars and the flower |
 | `imagePlaceholder.ts` | Initials for people without a photo |
 

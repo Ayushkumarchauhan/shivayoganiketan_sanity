@@ -1,3 +1,4 @@
+import { fit } from "./picture";
 import { submitForm, Honeypot, FormError, CheckedField, FieldNote, isFirstInvalid } from "./SiteExtras";
 import { DatePicker } from "./Kit";
 import { CalendarCheck, Leaf, Sparkles } from "lucide-react";
@@ -264,7 +265,7 @@ export default function AppointmentPage() {
               className="absolute inset-0 w-full h-full object-cover opacity-5 mix-blend-hard-light pointer-events-none z-10"
             />
             <img loading="lazy" decoding="async"
-              src={imgYoga}
+              {...fit(imgYoga, ["(min-width: 1024px)", "min(50vw, 720px)", "1000px"], ["(min-width: 640px)", "96vw", "360px"], ["", "94vw", "260px"])}
               alt="Woman sitting in a yoga pose at home"
               className="absolute inset-0 w-full h-full object-cover object-center"
             />

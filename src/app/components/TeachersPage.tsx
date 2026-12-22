@@ -2,6 +2,7 @@ import { BookingBox, PageHero, TeacherCard } from "./Kit";
 import { SectionBadge } from "./Shared";
 import { useCms } from "../cms/useCms";
 import { initialsAvatar } from "./imagePlaceholder";
+import { fit } from "./picture";
 import { TEACHER_IMAGES } from "./siteImages";
 import imgHeroPhoto from "../../assets/site/teachers-hero.webp";
 const imgTeacher1 = TEACHER_IMAGES["raj-singh"];
@@ -25,7 +26,7 @@ function AppointmentSection() {
           className="w-full lg:w-[44%] h-[300px] sm:h-[400px] lg:h-[500px] rounded-[20px_clamp(90px,14vw,200px)_clamp(90px,14vw,200px)_20px] overflow-hidden shrink-0"
         >
           <img
-            src={imgApptPhoto}
+            {...fit(imgApptPhoto, ["(min-width: 1024px)", "min(44vw, 634px)", "500px"], ["(min-width: 640px)", "96vw", "400px"], ["", "94vw", "300px"])}
             alt="Two students practising warrior pose"
             loading="lazy"
             decoding="async"

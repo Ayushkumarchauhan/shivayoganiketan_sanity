@@ -17,7 +17,8 @@ export function imageUrl(img: SanityImage | null | undefined, opts: { w?: number
   if (!m) return undefined;
   const [, id, dims, ext] = m;
   const p = new URLSearchParams({ auto: "format", fit: "crop", q: String(opts.q ?? 78) });
-  if (opts.w) p.set("w", String(opts.w));
+  // Never ask for more pixels than the photo has: that makes it heavier, not sharper.
+  if (opts.w) p.set("w", String(opts.h ? opts.w : Math.min(opts.w, Number(dims.split("x")[0]))));
   if (opts.h) p.set("h", String(opts.h));
   if (img?.hotspot) { p.set("crop", "focalpoint"); p.set("fp-x", String(img.hotspot.x)); p.set("fp-y", String(img.hotspot.y)); }
   return `https://cdn.sanity.io/images/${CMS.projectId}/${CMS.dataset}/${id}-${dims}.${ext}?${p}`;

@@ -1,3 +1,4 @@
+import { fit } from "../components/picture";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Link } from "react-router";
@@ -95,7 +96,7 @@ const components: PortableTextComponents = {
       return (
         <figure className="flex flex-col gap-4">
           <div className={`relative rounded-[20px] overflow-hidden ${portrait ? "w-full max-w-[420px] mx-auto aspect-[3/4]" : "h-[260px] sm:h-[360px] lg:h-[420px]"}`}>
-            <img src={src} alt={value.alt ?? ""} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+            <img {...(portrait ? fit(src, ["", "min(94vw, 420px)", "min(125vw, 560px)"]) : fit(src, ["(min-width: 1024px)", "min(96vw, 1000px)", "420px"], ["(min-width: 640px)", "96vw", "360px"], ["", "94vw", "260px"]))} alt={value.alt ?? ""} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
           </div>
           {value.caption && <figcaption className="t-small text-[#434a4a] text-center">{value.caption}</figcaption>}
         </figure>
@@ -119,7 +120,7 @@ const components: PortableTextComponents = {
         <div className="flex flex-col lg:flex-row rounded-[20px] overflow-hidden">
           {src && (
             <div className="relative flex-1 min-h-[260px] lg:min-h-[280px]">
-              <img src={src} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+              <img {...fit(src, ["(min-width: 1024px)", "560px", "460px"], ["", "94vw", "280px"])} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
             </div>
           )}
           <div className={`bg-white flex-shrink-0 flex flex-col gap-5 lg:gap-6 p-8 lg:p-[50px] justify-center ${src ? "lg:w-[44%]" : "w-full"}`}>

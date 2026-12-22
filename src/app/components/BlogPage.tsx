@@ -38,7 +38,7 @@ export default function BlogPage() {
       <section className="sec">
         <div className="wrap">
           <div className="grid-cards sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((p) => <ArticleCard key={p.id} level={2} to={`/blog/${p.slug}`} title={p.title} category={p.category} image={p.img} />)}
+            {list.map((p, i) => <ArticleCard key={p.id} level={2} first={i === 0} to={`/blog/${p.slug}`} title={p.title} category={p.category} image={p.img} />)}
           </div>
         </div>
       </section>

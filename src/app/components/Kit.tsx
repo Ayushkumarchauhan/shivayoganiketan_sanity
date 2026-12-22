@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { useCms } from "../cms/useCms";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock } from "lucide-react";
 import { LCP } from "./imagePlaceholder";
+import { fit, fitCrop, type Box } from "./picture";
 import { ScrollList, SelectMenu } from "./Shared";
 import { CheckedField } from "./SiteExtras";
 import { FLOWER_PATH } from "./iconPaths";
@@ -41,7 +42,7 @@ export function PageHero({
           {children}
         </div>
         <div className="relative h-[260px] sm:h-[340px] md:h-auto">
-          <img {...LCP} loading="eager" decoding="async" src={image} alt={imageAlt} className={`absolute inset-0 w-full h-full object-cover ${imagePosition}`} />
+          <img {...LCP} loading="eager" decoding="async" {...fit(image, ["(min-width: 768px)", "min(50vw, 720px)", "clamp(580px, 42vw, 640px)"], ["(min-width: 640px)", "96vw", "340px"], ["", "94vw", "260px"])} alt={imageAlt} className={`absolute inset-0 w-full h-full object-cover ${imagePosition}`} />
         </div>
       </div>
     </section>
@@ -63,6 +64,9 @@ export interface PhotoCardProps {
   duplicate?: boolean;
 }
 const FLOWER = FLOWER_PATH;
+// Size of the card: in a moving row (fixed width) and in a grid.
+const ROW: Box[] = [["(min-width: 1024px)", "380px", "520px"], ["(min-width: 640px)", "340px", "440px"], ["", "min(78vw, 320px)", "380px"]];
+const GRID: Box[] = [["(min-width: 1024px)", "min(50vw, 710px)", "520px"], ["(min-width: 640px)", "50vw", "440px"], ["", "94vw", "380px"]];
 
 export function PhotoCard({ to, title, image, tags = [], info = [], description, cta = "View Details", className = "", duplicate }: PhotoCardProps) {
   return (
@@ -71,7 +75,7 @@ export function PhotoCard({ to, title, image, tags = [], info = [], description,
       {...(duplicate ? { tabIndex: -1, "aria-hidden": true } : {})}
       className={`group relative block overflow-hidden rounded-[20px] h-[380px] sm:h-[440px] lg:h-[520px] ${className}`}
     >
-      <img src={image} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+      <img {...(className ? fitCrop(image, 0.86, ...ROW) : fitCrop(image, 1.6, ...GRID))} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
       <div className="photo-shade absolute inset-0" />
 
       <div className="relative z-10 flex h-full flex-col justify-between gap-4 p-5 lg:p-7">
@@ -421,7 +425,7 @@ export function TeacherCard({ name, title, photo, slug, compact = false }: { nam
   if (compact) return (
     <Link to={`/teachers/${slug}`} className="card group flex h-full items-center gap-4 !p-4 sm:flex-col sm:items-stretch sm:!p-5">
       <div className="aspect-square w-24 shrink-0 overflow-hidden rounded-[20px] sm:w-full">
-        <img src={photo} alt={name} loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+        <img {...fitCrop(photo, 1, ["(min-width: 640px)", "min(30vw, 300px)", "min(30vw, 300px)"], ["", "96px", "96px"])} alt={name} loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
       </div>
       <div className="flex flex-1 flex-col gap-1">
         <h3 className="t-h4 text-[#151515]">{name}</h3>
@@ -437,7 +441,7 @@ export function TeacherCard({ name, title, photo, slug, compact = false }: { nam
         <p className="t-small text-[#074240]">{title}</p>
       </div>
       <div className="mt-auto aspect-square w-full overflow-hidden rounded-[20px_clamp(60px,9vw,120px)_20px_20px]">
-        <img src={photo} alt={name} loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+        <img {...fitCrop(photo, 1, ["(min-width: 1024px)", "min(33vw, 460px)", "min(33vw, 460px)"], ["(min-width: 640px)", "50vw", "50vw"], ["", "94vw", "94vw"])} alt={name} loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
       </div>
       <span className="btn btn-outline self-start !px-4 lg:!px-6 group-hover:bg-[#151515] group-hover:text-white">Open Profile <ArrowUpRight size={18} aria-hidden="true" /></span>
     </Link>
@@ -450,12 +454,13 @@ export function ArrowText({ children }: { children: React.ReactNode }) {
 }
 
 // ─── ARTICLE CARD — blog page, related posts, teacher profiles ─────────────────
-export function ArticleCard({ to, title, category, image, level = 3 }: { to: string; title: string; category: string; image: string; level?: 2 | 3 }) {
+/** `first`: the card at the top of the page; its photo loads before everything else. */
+export function ArticleCard({ to, title, category, image, level = 3, first }: { to: string; title: string; category: string; image: string; level?: 2 | 3; first?: boolean }) {
   const Title = level === 2 ? "h2" : "h3";
   return (
     <Link to={to} className="group flex h-full flex-col overflow-hidden rounded-[20px] bg-white">
       <div className="relative aspect-[16/10] overflow-hidden">
-        <img src={image} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        <img {...fitCrop(image, 1.6, ["(min-width: 1024px)", "min(36vw, 510px)", "min(23vw, 320px)"], ["(min-width: 640px)", "50vw", "31vw"], ["", "94vw", "59vw"])} alt="" {...(first ? LCP : {})} loading={first ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <span className="tag absolute bottom-3 left-5 lg:left-6">{category}</span>
       </div>
       <div className="flex flex-1 flex-col gap-4 p-5 lg:p-6">

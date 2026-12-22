@@ -15,7 +15,15 @@ if (process.env.PRERENDER_CONTENT) { // only for tests without internet: read th
 const { page, paths, llms } = await import(pathToFileURL(join(process.cwd(), SSR, "entry-server.js")).href);
 const shell = readFileSync(join(DIST, "index.html"), "utf8");
 
-const fill = ({ head, html }) => shell
+// Home page only (measured: faster there because of its large photo, slower on the lighter pages):
+// the styles go into the page itself, and the photo loads before the scripts.
+const homeShell = shell
+  .replace(/<link rel="stylesheet"[^>]*href="\/(assets\/[^"]+\.css)"[^>]*>/, (_, css) =>
+    `<style>${readFileSync(join(DIST, css), "utf8").replace(/<\/style/gi, "<\\/style")}</style>`)
+  .replace(/<script type="module"/g, '$& fetchpriority="low"')
+  .replace(/<link rel="modulepreload"/g, '$& fetchpriority="low"');
+
+const fill = ({ head, html }, base = shell) => base
   .replace(/<title>[\s\S]*?<\/title>/, "")
   .replace(/[ \t]*<meta (?:name|property)="(?:description|robots|og:[^"]*|twitter:[^"]*)"[^>]*>\n?/g, "")
   .replace("</head>", () => `  ${head}\n  </head>`)
@@ -33,7 +41,7 @@ for (const path of list) {
   const result = await page(path);
   const file = join(DIST, path === "/" ? "index.html" : `${path.slice(1)}.html`);
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, fill(result));
+  writeFileSync(file, fill(result, path === "/" ? homeShell : shell));
   if (!result.noindex) indexed.push(path);
 }
 

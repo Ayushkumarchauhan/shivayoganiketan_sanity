@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { fit } from "./picture";
 import { PageHero, PhotoCard } from "./Kit";
 import { useCms } from "../cms/useCms";
 import { PROGRAM_IMAGES } from "./siteImages";
@@ -31,7 +32,7 @@ function DiscountSection() {
           className="w-full lg:w-[46%] h-[300px] sm:h-[400px] lg:h-[460px] rounded-[clamp(90px,14vw,200px)_20px_clamp(90px,14vw,200px)_20px] overflow-hidden shrink-0 relative"
         >
           <img
-            src={imgDiscountPhoto}
+            {...fit(imgDiscountPhoto, ["(min-width: 1024px)", "min(46vw, 662px)", "460px"], ["(min-width: 640px)", "96vw", "400px"], ["", "94vw", "300px"])}
             alt="Smiling student holding a rolled yoga mat"
             loading="lazy"
             decoding="async"

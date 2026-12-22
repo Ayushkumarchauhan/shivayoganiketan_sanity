@@ -2,9 +2,10 @@ import { defineConfig } from 'vite'
 import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { pictures } from './scripts/pictures'
 
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), pictures()],
   resolve: {
     // "@" means the src folder
     alias: { '@': path.resolve(__dirname, './src') },

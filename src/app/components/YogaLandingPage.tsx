@@ -6,6 +6,7 @@ import { CardRow, DatePicker, PhotoCard, TeacherCard } from "./Kit";
 import { ChevronDown } from "lucide-react";
 import { useCms } from "../cms/useCms";
 import { initialsAvatar, LCP } from "./imagePlaceholder";
+import { fit, phoneCrop } from "./picture";
 import { PROGRAM_IMAGES, RETREAT_IMAGES, TEACHER_IMAGES } from "./siteImages";
 import {
   SectionBadge,
@@ -50,7 +51,10 @@ function HeroSection() {
     <section className="sec">
       <div className="hero-card h-[clamp(500px,calc(100svh-110px),860px)]">
         {/* Background — above fold: eager + high priority */}
-        <img {...LCP} loading="eager" decoding="async" src={imgFrame1000007866} alt="" className="absolute inset-0 w-full h-full object-cover object-center" />
+        <picture>
+          <source media="(max-width: 500px) and (max-aspect-ratio: 3/5)" {...phoneCrop(imgFrame1000007866, ["", "94vw", "clamp(500px, 100svh - 110px, 860px)"])} />
+          <img {...LCP} loading="eager" decoding="async" {...fit(imgFrame1000007866, ["", "min(97vw, 1440px)", "clamp(500px, 100svh - 110px, 860px)"])} alt="" className="absolute inset-0 w-full h-full object-cover object-center" />
+        </picture>
         <img loading="eager" decoding="async" src={imgFrame1000007867} alt="" className="absolute inset-0 w-full h-full object-cover mix-blend-lighten opacity-70" />
 
         {/* Content overlay */}
@@ -111,7 +115,7 @@ function NextRetreatSection() {
         {/* Image */}
         <div className="w-full lg:w-[46%] lg:shrink-0">
           <div className="w-full h-[300px] sm:h-[420px] lg:h-[560px] overflow-hidden rounded-t-[16px] lg:rounded-tl-[20px] lg:rounded-tr-[20px] rounded-b-[120px] sm:rounded-b-[200px] lg:rounded-b-[300px]">
-            <img src={imgHome2} alt="Retreat landscape" loading="lazy" decoding="async" className="w-full h-full object-cover object-center" />
+            <img {...fit(imgHome2, ["(min-width: 1024px)", "min(46vw, 662px)", "560px"], ["(min-width: 640px)", "96vw", "420px"], ["", "94vw", "300px"])} alt="Retreat landscape" loading="lazy" decoding="async" className="w-full h-full object-cover object-center" />
           </div>
         </div>
 
@@ -219,7 +223,7 @@ function VideoCard({ src }: { src: string }) {
   return (
     <div className="relative h-[220px] sm:h-[300px] lg:h-[440px] rounded-[20px] overflow-hidden group break-inside-avoid mb-5 lg:mb-[30px]">
       <img
-        src={src}
+        {...fit(src, ["(min-width: 1024px)", "min(33vw, 470px)", "440px"], ["(min-width: 640px)", "50vw", "300px"], ["", "94vw", "220px"])}
         alt=""
         loading="lazy"
         decoding="async"
@@ -242,7 +246,7 @@ function WhatsIncludedSection() {
           {WHATS_INCLUDED_ITEMS.map((item) => (
             <div key={item.title} className="flex flex-col gap-3">
               <div className={`aspect-[4/5] lg:aspect-[3/4] w-full overflow-hidden ${item.borderRadius}`}>
-                <img src={item.img} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                <img {...fit(item.img, ["(min-width: 1024px)", "min(24vw, 345px)", "min(32vw, 460px)"], ["", "48vw", "60vw"])} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </div>
               <h3 className="t-h3 text-[#151515]">{item.title}</h3>
               <p className="t-small text-[#434a4a]">{item.desc}</p>
@@ -282,7 +286,7 @@ function AboutSection() {
         <div className="order-1 lg:order-2 shrink-0 w-full max-w-[380px] sm:max-w-[480px] lg:max-w-none lg:w-[46%]">
           <div className="aspect-square overflow-hidden" style={{ borderRadius: "40% 40% 50% 50% / 40% 40% 50% 50%" }}>
             <img
-              src={imgScreenshot20250724At1547072}
+              {...fit(imgScreenshot20250724At1547072, ["(min-width: 1024px)", "min(46vw, 662px)", "min(46vw, 662px)"], ["(min-width: 640px)", "480px", "480px"], ["", "380px", "380px"])}
               alt="Singing bowls being played during a sound-healing session"
               loading="lazy"
               decoding="async"
@@ -500,7 +504,7 @@ function GallerySection() {
       <div className="wrap grid grid-cols-2 sm:grid-cols-12 gap-3 lg:gap-5">
         {photos.map((img, i) => (
           <div key={i} className={`relative rounded-[20px] overflow-hidden aspect-square sm:aspect-[4/3] ${i === 1 ? "order-first col-span-2 !aspect-[2/1] sm:!aspect-[4/3] sm:order-none" : ""} ${i < 3 ? "sm:col-span-4" : "sm:col-span-3"}`}>
-            <img src={img} alt={i === 1 ? "" : GALLERY_ALT[i]} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+            <img {...fit(img, ["(min-width: 640px)", i < 3 ? "min(33vw, 470px)" : "min(25vw, 350px)", i < 3 ? "min(25vw, 353px)" : "min(19vw, 263px)"], ["", i === 1 ? "94vw" : "48vw", "48vw"])} alt={i === 1 ? "" : GALLERY_ALT[i]} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
             {i === 1 && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#f8f3ed]/80 p-3 text-center">
                 <p className="t-eyebrow text-[#074240]">Photo gallery</p>
@@ -560,7 +564,7 @@ function WellnessSection() {
           {/* Image */}
           <div className="w-full lg:flex-1">
             <div className="w-full h-[300px] sm:h-[420px] lg:h-[520px] overflow-hidden rounded-t-[16px] lg:rounded-t-[20px] rounded-b-[120px] sm:rounded-b-[200px] lg:rounded-b-[300px]">
-              <img src={imgHome3} alt="Wellness" loading="lazy" decoding="async" className="w-full h-full object-cover object-center" />
+              <img {...fit(imgHome3, ["(min-width: 1024px)", "min(48vw, 690px)", "520px"], ["(min-width: 640px)", "96vw", "420px"], ["", "94vw", "300px"])} alt="Wellness" loading="lazy" decoding="async" className="w-full h-full object-cover object-center" />
             </div>
           </div>
         </div>
@@ -603,7 +607,7 @@ function BookingSection() {
         {/* Image — hidden on mobile, shown on tablet+ */}
         <div className="hidden md:block w-full lg:w-[44%] lg:shrink-0">
           <div className="w-full h-[360px] lg:h-[600px] overflow-hidden rounded-b-[16px] lg:rounded-b-[20px] rounded-t-[120px] sm:rounded-t-[200px] lg:rounded-t-[300px]">
-            <img src={imgHome4} alt="Booking" loading="lazy" decoding="async" className="w-full h-full object-cover object-center scale-x-[-1]" />
+            <img {...fit(imgHome4, ["(min-width: 1024px)", "min(44vw, 634px)", "600px"], ["", "96vw", "360px"])} alt="Booking" loading="lazy" decoding="async" className="w-full h-full object-cover object-center scale-x-[-1]" />
           </div>
         </div>
 

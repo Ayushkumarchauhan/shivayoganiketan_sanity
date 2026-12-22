@@ -1,3 +1,4 @@
+import { fit } from "./picture";
 import { Link } from "react-router";
 import { ArrowUpRight, CalendarDays, Check, MapPin } from "lucide-react";
 import { PageHero } from "./Kit";
@@ -126,7 +127,7 @@ export default function PricesPage() {
                 const ask = rows.length === 1 && /request/i.test(rows[0].price);
                 return (
                   <article key={r.slug} className="card grid h-full gap-5 sm:grid-cols-[40%_1fr] sm:gap-7">
-                    <img src={r.heroImg} alt="" loading="lazy" decoding="async" className="h-[200px] w-full rounded-[20px] object-cover sm:h-full sm:min-h-[260px]" />
+                    <img {...fit(r.heroImg, ["(min-width: 768px)", "min(20vw, 300px)", "430px"], ["(min-width: 640px)", "40vw", "340px"], ["", "88vw", "200px"])} alt="" loading="lazy" decoding="async" className="h-[200px] w-full rounded-[20px] object-cover sm:h-full sm:min-h-[260px]" />
                     <div className="flex min-w-0 flex-col gap-4">
                       <h3 className="t-h3 text-[#151515]">{r.name}</h3>
                       <div className="t-small flex flex-col gap-1.5 text-[#434a4a]">

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { useCms } from "../cms/useCms";
 import { StarRating, SectionBadge } from "./Shared";
 import { initialsAvatar } from "./imagePlaceholder";
+import { fit } from "./picture";
 import { RETREAT_IMAGES, TEACHER_IMAGES } from "./siteImages";
 // Images
 import imgFrame from "../../assets/site/texture-soft.webp";
@@ -80,7 +81,7 @@ export default function AboutPage() {
         <div className="wrap flex flex-col lg:flex-row gap-10 lg:gap-20 items-center">
           {/* Photo */}
           <div className="w-full lg:flex-none lg:w-[520px] xl:w-[600px] h-[360px] sm:h-[460px] lg:h-[500px] relative overflow-hidden rounded-tl-[clamp(120px,22vw,300px)] rounded-tr-[20px] rounded-bl-[20px] rounded-br-[20px] shrink-0">
-            <img src={imgAbout} alt="About Us" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+            <img {...fit(imgAbout, ["(min-width: 1024px)", "600px", "500px"], ["(min-width: 640px)", "96vw", "460px"], ["", "94vw", "360px"])} alt="About Us" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
             <img src={imgFrame} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover mix-blend-hard-light opacity-15 pointer-events-none" />
           </div>
           {/* Text */}
@@ -106,11 +107,11 @@ export default function AboutPage() {
             </div>
             <div className="flex gap-4 lg:gap-[20px] h-[180px] sm:h-[240px] lg:h-[300px]">
               <div className="flex-1 relative rounded-[20px] overflow-hidden">
-                <img src={imgStory2} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+                <img {...fit(imgStory2, ["(min-width: 1024px)", "310px", "300px"], ["(min-width: 640px)", "50vw", "240px"], ["", "48vw", "180px"])} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
                 <img src={imgFrame} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover mix-blend-hard-light opacity-15 pointer-events-none" />
               </div>
               <div className="flex-1 relative rounded-[20px] overflow-hidden">
-                <img src={imgStory1} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+                <img {...fit(imgStory1, ["(min-width: 1024px)", "310px", "300px"], ["(min-width: 640px)", "50vw", "240px"], ["", "48vw", "180px"])} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
                 <img src={imgFrame} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover mix-blend-hard-light opacity-15 pointer-events-none" />
               </div>
             </div>
@@ -118,7 +119,7 @@ export default function AboutPage() {
 
           {/* Right: tall asymmetric photo */}
           <div className="flex-1 min-w-0 h-[360px] sm:h-[460px] lg:h-auto relative rounded-tl-[20px] rounded-tr-[20px] rounded-bl-[20px] rounded-br-[clamp(120px,22vw,300px)] overflow-hidden">
-            <img src={imgStory3} alt="Our story" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
+            <img {...fit(imgStory3, ["(min-width: 1024px)", "min(60vw, 800px)", "640px"], ["(min-width: 640px)", "96vw", "460px"], ["", "94vw", "360px"])} alt="Our story" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
             <img src={imgFrame} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover mix-blend-hard-light opacity-15 pointer-events-none" />
           </div>
         </div>

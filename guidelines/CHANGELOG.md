@@ -5,6 +5,9 @@ Git history of this file (commit "Uptime alert", `ce1f6e3`).
 
 ## 23 December 2026
 
+- **v1.6.2, lighter pictures:** every screen gets a picture of the right size (`scripts/pictures.ts`, `picture.ts`); Sanity photos are no longer blown up beyond their real size.
+  Checked: 1,119 pictures on eight kinds of screens, none smaller than the screen can show. Home page: styles inside the page and the photo before the scripts.
+  Last template text (backup articles on teacher pages) replaced.
 - **v1.6.1, template leftovers removed:** `ZenShared.tsx` is now `Shared.tsx`; old Figma files, unused parts, seven unused pictures and about half of the installed
   packages are gone. Vite updated to 6.4.6 (security). The pages look the same: all compared on phone and desktop.
 - **Guides cleaned up:** finished steps, old Netlify and Figma notes and repeated rules removed. The guides for Sanity and VS Code were rewritten in simple steps;

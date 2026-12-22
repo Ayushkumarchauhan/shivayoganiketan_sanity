@@ -7,6 +7,7 @@ import imgMap from "../../assets/site/contact-ganges-rishikesh.webp";
 import imgMeditationWoman from "../../assets/site/contact-meditation.webp";
 import imgTeam from "../../assets/site/contact-class.webp";
 import { ArrowCircleButton, SectionBadge, StarRating } from "./Shared";
+import { fit } from "./picture";
 import { PageHero } from "./Kit";
 import { FaqSection, TextField, PrimaryButton, SITE, submitForm, Honeypot, FormError, type Faq } from "./SiteExtras";
 
@@ -80,7 +81,7 @@ function ContactInfoSection() {
         <div className="w-full lg:w-[52%] lg:shrink-0">
           <div className="relative w-full h-[260px] sm:h-[360px] lg:h-[460px] rounded-[20px] overflow-hidden">
             <img
-              src={imgMap}
+              {...fit(imgMap, ["(min-width: 1024px)", "min(52vw, 750px)", "460px"], ["(min-width: 640px)", "96vw", "360px"], ["", "94vw", "260px"])}
               alt="The River Ganges and the hills at Rishikesh"
               loading="lazy"
               decoding="async"
@@ -163,7 +164,7 @@ function TeamSection() {
       <div className="wrap flex flex-col gap-5 lg:gap-7">
         <div className="w-full h-[260px] sm:h-[380px] lg:h-[460px] rounded-[20px] overflow-hidden">
           <img
-            src={imgTeam}
+            {...fit(imgTeam, ["(min-width: 1024px)", "min(97vw, 1440px)", "460px"], ["(min-width: 640px)", "96vw", "380px"], ["", "94vw", "260px"])}
             alt="Students in white during a yoga class"
             loading="lazy"
             decoding="async"
@@ -220,7 +221,7 @@ function AskQuestionSection() {
             }}
           >
             <img
-              src={imgMeditationWoman}
+              {...fit(imgMeditationWoman, ["(min-width: 1024px)", "min(50vw, 720px)", "560px"], ["", "95vw", "430px"])}
               alt="Woman meditating outdoors"
               loading="lazy"
               decoding="async"
