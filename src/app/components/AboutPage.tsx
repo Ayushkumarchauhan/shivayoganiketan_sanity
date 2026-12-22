@@ -1,7 +1,7 @@
 import { BookingBox, CardRow, PageHero, PhotoCard, TeacherCard } from "./Kit";
 import { Link } from "react-router";
 import { useCms } from "../cms/useCms";
-import { StarRating, SectionBadge } from "./ZenShared";
+import { StarRating, SectionBadge } from "./Shared";
 import { initialsAvatar } from "./imagePlaceholder";
 import { RETREAT_IMAGES, TEACHER_IMAGES } from "./siteImages";
 // Images

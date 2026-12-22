@@ -3,9 +3,9 @@ import { Link, useNavigate } from "react-router";
 import { useCms } from "../cms/useCms";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock } from "lucide-react";
 import { LCP } from "./imagePlaceholder";
-import { ScrollList, SelectMenu } from "./ZenShared";
+import { ScrollList, SelectMenu } from "./Shared";
 import { CheckedField } from "./SiteExtras";
-import svgPaths from "../../imports/svg-qtx3rc5tzi";
+import { FLOWER_PATH } from "./iconPaths";
 import imgTexture from "../../assets/site/texture-soft.webp";
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -62,7 +62,7 @@ export interface PhotoCardProps {
   /** Second copy inside a looping row: hidden from keyboards and screen readers. */
   duplicate?: boolean;
 }
-const FLOWER = svgPaths.p5631b00;
+const FLOWER = FLOWER_PATH;
 
 export function PhotoCard({ to, title, image, tags = [], info = [], description, cta = "View Details", className = "", duplicate }: PhotoCardProps) {
   return (

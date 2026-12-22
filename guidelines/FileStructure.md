@@ -1,8 +1,7 @@
 # File map
 
-Rewritten 23 December 2026 from the real files. Older versions are in the Git history.
-
 ```
+.github/workflows/     uptime.yml: checks every 30 minutes that the website opens
 guidelines/            these documents
 index.html             the frame of every page; loads the fonts
 package.json           commands: dev, build
@@ -27,8 +26,7 @@ src/                   the website
 | `app/seo.ts` | Questions, dates and prices for search engines, taken from Sanity |
 | `app/cms/` | Reads Sanity: `config.ts` (project), `client.ts`, `content.ts` (fields), `image.ts`, `RichText.tsx`, `useCms.ts`, `articles.json` (built-in articles) |
 | `app/components/` | Pages and shared parts, see below |
-| `assets/site/` | All pictures (`.webp`) |
-| `imports/` | Logo (`logo-dark.webp`) and old Figma exports. Do not edit `svg-*` files. |
+| `assets/site/` | All pictures (`.webp`) and the logo (`logo-wide.svg`, `logo-mark.svg`) |
 | `styles/` | `theme.css` (sizes, colours, classes), `tailwind.css`, `index.css` |
 
 ## Pages
@@ -59,11 +57,13 @@ them to change the website.
 | File | Contains |
 |---|---|
 | `SiteExtras.tsx` | `SITE` (all contact data and keys), form delivery and field checks, cookie banner, visitor counting, titles for Google |
-| `ZenShared.tsx` | Menu, search, footer, newsletter, buttons, stars, dropdown lists |
+| `Shared.tsx` | Menu, search, footer, newsletter, buttons, stars, dropdown lists |
 | `Kit.tsx` | Page header, cards, date and time pickers, booking box |
 | `SmoothScroll.tsx` | Smooth scrolling. **Do not change**, owner's wish. |
 | `ErrorPage.tsx` | Shown if a page breaks |
 | `siteImages.ts` | Built-in photos by address name |
+| `iconPaths.ts` | Shapes of the review stars and the flower |
+| `imagePlaceholder.ts` | Initials for people without a photo |
 
 ## Sanity dashboard (`studio/`)
 

@@ -8,7 +8,7 @@ import { useCms } from "../cms/useCms";
 import { useParams, Link } from "react-router";
 import { initialsAvatar } from "./imagePlaceholder";
 import { PROGRAM_IMAGES, TEACHER_IMAGES } from "./siteImages";
-import { SelectMenu } from "./ZenShared";
+import { SelectMenu } from "./Shared";
 import { TEACHERS } from "./TeachersPage";
 
 // Program hero images

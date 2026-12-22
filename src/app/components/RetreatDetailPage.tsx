@@ -7,7 +7,7 @@ import { CalendarDays, MapPin } from "lucide-react";
 import { DatePicker, PageHero, PrevNext, TimePicker } from "./Kit";
 import { SITE, submitForm, Honeypot, FormError, CheckedField, usePageMeta, useJsonLd, absUrl } from "./SiteExtras";
 import NotFoundPage from "./NotFoundPage";
-import { SelectMenu } from "./ZenShared";
+import { SelectMenu } from "./Shared";
 import { RETREAT_IMAGES } from "./siteImages";
 
 // ─── Images ──────────────────────────────────────────────────────────────────

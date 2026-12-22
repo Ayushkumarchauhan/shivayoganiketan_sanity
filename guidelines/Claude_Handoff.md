@@ -1,6 +1,6 @@
 # Handoff for an AI assistant or a new developer
 
-Rewritten 23 December 2026. Read this first, then `FileStructure.md` and `Design_Rules.md`.
+Updated 23 December 2026. Read this first, then `FileStructure.md` and `Design_Rules.md`.
 
 ## The project
 
@@ -19,6 +19,7 @@ VS Code → git push → GitHub (main) ─┐
 Sanity → Publish → webhook ─────────┘
 Forms → Web3Forms → bhupesh.yoga@gmail.com, label "Website Forms"
 info@ and support@ → Cloudflare Email Routing → bhupesh.yoga@gmail.com
+GitHub Actions → opens the website every 30 minutes → e-mail to bhupesh.yoga@gmail.com if it is down
 ```
 
 ## Accounts (no passwords in this folder, ever)
@@ -36,9 +37,9 @@ info@ and support@ → Cloudflare Email Routing → bhupesh.yoga@gmail.com
 - No visible breadcrumbs. No play or pause button under moving rows.
 - Logo colours stay as in the original logo.
 - Buttons are never lilac; small tags are lilac and square, so nobody takes a tag for a button.
-- Only honest SEO: no invented reviews, numbers, certificates or claims.
+- Only honest SEO: no invented reviews, numbers, certificates or claims. No stock photo for a named person.
 - Blog articles are original texts signed by Yogi Bhupesh.
-- Prices only in Sanity.
+- Programs, retreats, teachers, articles and prices only in Sanity, never typed in code. The lists in the page files are a backup.
 - The founder's photo is the standing one with folded hands.
 
 ## Technical rules
@@ -46,6 +47,8 @@ info@ and support@ → Cloudflare Email Routing → bhupesh.yoga@gmail.com
 - `public/_redirects`: only 301 and 302 lines, otherwise Cloudflare refuses to publish.
 - Links inside the site use `<Link to="…">` from `react-router`.
 - Do not wrap the menu in an element with `overflow-hidden`; it stops sticking to the top.
+- A new box with its own scroll bar needs the attribute `data-lenis-prevent`, or the page scrolls instead.
+- Do not install the packages of `studio/` in the main folder; it is a separate app.
 - No `tailwind.config.js`. Sizes, colours and spacing come from the classes in `Design_Rules.md`.
 - A new page needs: the component, a line in `routes.tsx`, a title in `SEO_MAP` (`SiteExtras.tsx`), and a place in the menu or footer.
 - A new Sanity field needs: `studio/schemaTypes` → `src/app/cms/content.ts` → the page → publish the dashboard → `Editing_Content_in_Sanity.md`.

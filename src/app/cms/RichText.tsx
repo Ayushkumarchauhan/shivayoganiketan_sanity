@@ -81,7 +81,7 @@ const components: PortableTextComponents = {
     number: ({ children }) => <li>{children}</li>,
   },
   marks: {
-    strong: ({ children }) => <strong className="font-['Lato:SemiBold',sans-serif] text-[#151515]">{children}</strong>,
+    strong: ({ children }) => <strong className="font-['Lato',sans-serif] font-bold text-[#151515]">{children}</strong>,
     em: ({ children }) => <em className="italic">{children}</em>,
     link: ({ value, children }) => (
       <SmartLink href={String(value?.href ?? "#")} className="text-[#074240] underline underline-offset-2 hover:text-[#0a5552]">{children}</SmartLink>

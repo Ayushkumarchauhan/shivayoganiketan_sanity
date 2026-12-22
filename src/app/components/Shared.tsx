@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Check, ChevronDown, Facebook, Twitter, Instag
 import { SITE, submitForm, fieldProblem, FieldNote, isFirstInvalid, isRealProfile } from "./SiteExtras";
 import { getLenis } from "./SmoothScroll";
 import { useCms } from "../cms/useCms";
-import svgPaths from "../../imports/svg-qtx3rc5tzi";
+import { STAR_PATHS } from "./iconPaths";
 
 import imgFooterBg from "../../assets/site/texture-soft.webp";
 import logo from "../../assets/site/logo-wide.svg";
@@ -34,11 +34,7 @@ export function SectionBadge({ text }: { text: string }) {
 export function StarRating() {
   return (
     <svg width="132" height="24" viewBox="0 0 132 24" fill="none" className="shrink-0">
-      <path d={svgPaths.p187b1f00} fill="#C3DBC5" />
-      <path d={svgPaths.pcd25600} fill="#C3DBC5" />
-      <path d={svgPaths.p27900270} fill="#C3DBC5" />
-      <path d={svgPaths.p35da9200} fill="#C3DBC5" />
-      <path d={svgPaths.p1dde8b00} fill="#C3DBC5" />
+      {STAR_PATHS.map((d) => <path key={d} d={d} fill="#C3DBC5" />)}
     </svg>
   );
 }
@@ -61,16 +57,6 @@ export function GreenButton({ label, to }: { label: string; to: string }) {
 /** Outline button with a small diagonal arrow. */
 export function OutlinedButton({ label, to }: { label: string; to: string }) {
   return <Link to={to} className="btn btn-outline">{label} <ArrowUpRight size={18} aria-hidden="true" /></Link>;
-}
-
-export function LogoSymbol({ size = 35, color = "white" }: { size?: number; color?: string }) {
-  return (
-    <div style={{ width: size, height: size }} className="relative overflow-hidden shrink-0">
-      <svg className="absolute inset-0 w-full h-full" fill="none" viewBox="0 0 35 35">
-        <path clipRule="evenodd" d={svgPaths.p1adc3500} fill={color} fillRule="evenodd" />
-      </svg>
-    </div>
-  );
 }
 
 // ─── SELECT MENU ──────────────────────────────────────────────────────────────
@@ -420,7 +406,7 @@ export function Navbar() {
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
               placeholder="Search..."
-              className="flex-1 bg-transparent font-['Marcellus:Regular',sans-serif] text-[#074240] text-[28px] sm:text-[40px] lg:text-[52px] tracking-[-2px] outline-none placeholder:text-[#074240]/80 min-w-0"
+              className="flex-1 bg-transparent font-['Marcellus',serif] text-[#074240] text-[28px] sm:text-[40px] lg:text-[52px] tracking-[-2px] outline-none placeholder:text-[#074240]/80 min-w-0"
             />
             <button type="submit" aria-label="Search" className="shrink-0 text-[#074240] hover:opacity-70 transition-opacity">
               <Search size={34} strokeWidth={1.6} aria-hidden="true" />
@@ -429,12 +415,12 @@ export function Navbar() {
           <div aria-live="polite" className="min-h-[260px] pt-4">
             {searchHits.map((s) => (
               <button key={s.to + s.label} type="button" onClick={() => goTo(s.to)} className="w-full flex items-baseline justify-between gap-4 text-left py-3 px-2 rounded-[10px] hover:bg-white/50 transition-colors">
-                <span className="font-['Marcellus:Regular',sans-serif] text-[#074240] text-[17px] sm:text-[20px]">{s.label}</span>
-                <span className="font-['Lato:Regular',sans-serif] text-[#074240]/75 text-[12px] sm:text-[13px] text-right shrink-0 max-w-[45%]">{s.kind.split(" · ")[0]}</span>
+                <span className="font-['Marcellus',serif] text-[#074240] text-[17px] sm:text-[20px]">{s.label}</span>
+                <span className="font-['Lato',sans-serif] text-[#074240]/75 text-[12px] sm:text-[13px] text-right shrink-0 max-w-[45%]">{s.kind.split(" · ")[0]}</span>
               </button>
             ))}
             {searchWords.length > 0 && !searchHits.length && (
-              <p className="font-['Lato:Regular',sans-serif] text-[#074240] text-[16px] px-2 py-3">Nothing found. Try “hatha”, “retreat” or a teacher’s name.</p>
+              <p className="font-['Lato',sans-serif] text-[#074240] text-[16px] px-2 py-3">Nothing found. Try “hatha”, “retreat” or a teacher’s name.</p>
             )}
           </div>
         </div>

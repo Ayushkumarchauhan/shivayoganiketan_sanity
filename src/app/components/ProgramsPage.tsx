@@ -9,7 +9,7 @@ const imgP2045 = PROGRAM_IMAGES["200-hrs-hatha-yoga-teacher-training"];
 const imgP2046 = PROGRAM_IMAGES["200-hrs-vinyasa-yoga-teacher-training"];
 import imgDiscountPhoto from "../../assets/site/programs-discount.webp";
 
-// ── Program icon types drawn from Figma SVG paths ───────────────────────────
+// ── Program icons ───────────────────────────
 
 
 

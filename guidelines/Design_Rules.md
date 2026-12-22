@@ -1,6 +1,6 @@
 # Design Rules — sizes, spacing and parts used on every page
 
-Added 22 December 2026. The rules live in one file, `src/styles/theme.css` ("DESIGN RULES"). Change a value there and
+The rules live in one file, `src/styles/theme.css` ("DESIGN RULES"). Change a value there and
 the whole website follows. **Do not write sizes by hand on a page** (`text-[17px]`, `py-[93px]` …). Use a class below.
 
 ## Text
@@ -30,7 +30,7 @@ One `<h1>` per page, then h2, then h3, without skipping. Nothing is smaller than
 | Part | Where |
 |---|---|
 | `PageHero`, `PhotoCard`, `TeacherCard`, `ArticleCard`, `CardRow`, `PrevNext`, `BookingBox`, `DatePicker`, `TimePicker` | `Kit.tsx` |
-| `SelectMenu`, `SectionBadge`, `GreenButton`, `OutlinedButton`, `ArrowCircleButton`, menu, footer | `ZenShared.tsx` |
+| `SelectMenu`, `SectionBadge`, `GreenButton`, `OutlinedButton`, `ArrowCircleButton`, menu, footer | `Shared.tsx` |
 | `TextField`, `CheckedField`, `FaqSection`, `PrimaryButton`, form sending | `SiteExtras.tsx` |
 
 - Buttons: `btn` plus `btn-teal` (send a form), `btn-sage` (normal), `btn-outline` (second choice) or `btn-white` (with the arrow circle).
@@ -42,7 +42,7 @@ One `<h1>` per page, then h2, then h3, without skipping. Nothing is smaller than
 
 ## Logo colours
 
-Mark: `#ff1a05` (centre) → `#e0170c` → `#6b1f1d` (outer leaves). Words: `#5a1a19`. These are the original colours; saffron was tried on 22 December 2026 and taken back.
+Mark: `#ff1a05` (centre) → `#e0170c` → `#6b1f1d` (outer leaves). Words: `#5a1a19`. These are the original colours and stay.
 If the logo changes, also redo `favicon.ico`, `favicon-48.png`, `favicon-192.png`, `apple-touch-icon.png` and `og-cover.jpg`, and raise the `?v=` number in `index.html` and `SiteExtras.tsx`.
 
 ## Movement
@@ -55,4 +55,4 @@ If the logo changes, also redo `favicon.ico`, `favicon-48.png`, `favicon-192.png
 - Text on cream or white: `#151515`, `#434a4a` or `#074240`. The muted `#8b8a82` is for lines only, never for text.
 - Every field has a name (`aria-label` or a visible label); every picture has `alt` (empty when it is only decoration).
 - Everything works with Tab, Enter, Esc and the arrow keys. Touch targets are about 44 px.
-- Moving rows stop under the mouse, a finger or the keyboard (the pause button was removed on request).
+- Moving rows stop under the mouse, a finger or the keyboard.

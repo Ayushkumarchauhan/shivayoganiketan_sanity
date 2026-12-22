@@ -14,7 +14,7 @@ import {
   GreenButton,
   OutlinedButton,
   SelectMenu,
-} from "./ZenShared";
+} from "./Shared";
 import imgFrame1000007866 from "../../assets/site/home-hero-tree-pose-mountains.webp";
 import imgFrame1000007867 from "../../assets/site/texture-soft.webp";
 import logoMark from "../../assets/site/logo-mark.svg";

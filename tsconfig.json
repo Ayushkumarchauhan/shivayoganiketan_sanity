@@ -18,6 +18,5 @@
     "baseUrl": ".",
     "paths": { "@/*": ["src/*"] }
   },
-  "include": ["src"],
-  "exclude": ["src/imports", "src/app/components/ui"]
+  "include": ["src"]
 }

@@ -1,37 +1,21 @@
-# Changing Pictures
+# Changing pictures
 
-*Updated 2026-12-22: all placeholder boxes have been replaced with real pictures.*
+**Programs, retreats, teachers, articles:** upload the photo in Sanity and press **Publish**. JPG or PNG is fine.
 
-## Programs, retreats, teachers and blog posts → Sanity
-Upload the photo in Sanity (see `Editing_Content_in_Sanity.md`) and press **Publish**. No code needed.
-You can upload JPG or PNG: Sanity sends visitors a small WebP version by itself.
-
-## All other pictures → `src/assets/site/`
-Every file is `.webp` and is named after the place where it is used:
+**All other pictures** are in `src/assets/site/`, as `.webp`, named after the place where they are used:
 
 | Files | Where |
 |---|---|
-| `home-…` | Homepage sections |
-| `gallery-…` | Homepage photo gallery (your own photos) |
+| `home-…`, `gallery-…` | Homepage, photo gallery |
 | `about-…`, `contact-…`, `prices-hero`, `programs-…`, `teachers-…`, `appointment-hero`, `retreats-hero`, `retreat-booking` | The page in the name |
-| `program-…`, `retreat-…`, `teacher-…`, `post-…` | Used only when the item has no photo in Sanity (`siteImages.ts`) |
-| `texture-…`, `icon-…` | Soft backgrounds and flower icons |
+| `program-…`, `retreat-…`, `teacher-…`, `post-…` | Only when the item has no photo in Sanity (`siteImages.ts`) |
+| `texture-…`, `icon-…` | Soft backgrounds and icons |
 
-**To change one:** save your new picture as `.webp` with the **same file name**, replace the old file, commit and push.
-Free tool to convert: https://squoosh.app
+To change one: save the new picture as `.webp` with the **same file name** (free tool: <https://squoosh.app>), replace the old file, commit and push.
 
-## People
-Never use a stock photo for a named person. Without a real photo the site shows the person's initials
-(`initialsAvatar()` in `imagePlaceholder.ts`).
+- Picture at the top of a page: at most 1920 px wide and 200 KB. Others: at most 1200 px and 120 KB.
+- **People:** never a stock photo for a named person. Without a photo the website shows the initials.
+- Use only photos you own or have a licence for.
+- **Icons and share picture** are in `public/`: `favicon.ico`, `favicon-48.png`, `favicon-192.png`, `apple-touch-icon.png`, `og-cover.jpg` (1200 × 630, stays JPG).
 
-## Icons and share picture → `public/`
-`favicon.ico`, `favicon-48.png`, `favicon-192.png`, `apple-touch-icon.png`, `og-cover.jpg` (1200 × 630, keep as JPG).
-
----
-
-## Performance rules when swapping images (added 2026-10-31)
-- **Hero images** (top of each page) have `loading="eager"` and `{...LCP}` (`fetchpriority="high"`).
-  **Keep both** when you replace the `src`. Every other image stays `loading="lazy"`.
-- Add the real pixel `width` and `height` to each `<img>` to avoid layout shift.
-- Hero ≤ 1920 px wide and < 200 KB; other images ≤ 1200 px and < 120 KB (WebP, quality ~75–80).
-- See `Manual_Launch_Tasks.md` → task #14 for the full checklist.
+For developers: the top picture of a page keeps `loading="eager"` and `{...LCP}`; all others `loading="lazy"`. Give every `<img>` its real `width` and `height`.

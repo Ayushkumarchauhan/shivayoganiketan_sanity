@@ -1,5 +1,5 @@
 import { BookingBox, PageHero, TeacherCard } from "./Kit";
-import { SectionBadge } from "./ZenShared";
+import { SectionBadge } from "./Shared";
 import { useCms } from "../cms/useCms";
 import { initialsAvatar } from "./imagePlaceholder";
 import { TEACHER_IMAGES } from "./siteImages";

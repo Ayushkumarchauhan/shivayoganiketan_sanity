@@ -1,6 +1,6 @@
 import { Outlet, redirect, useNavigation, type RouteObject } from "react-router";
 import { useEffect, useState } from "react";
-import { Navbar, Footer } from "./components/ZenShared";
+import { Navbar, Footer } from "./components/Shared";
 import { RouteHead, CookieBanner, StickyMobileCTA, SkipLink } from "./components/SiteExtras";
 import { ScrollManager } from "./components/SmoothScroll";
 import { loadCms, takeNewerContent } from "./cms/content";
@@ -131,7 +131,7 @@ function PageLoader() {
           <circle cx="22" cy="22" r="18" stroke="#c3dbc5" strokeWidth="3" />
           <path d="M22 4 A18 18 0 0 1 40 22" stroke="#074240" strokeWidth="3" strokeLinecap="round" />
         </svg>
-        <p className="font-['Marcellus:Regular',sans-serif] text-[#074240] text-[11px] tracking-[3px] uppercase">Loading</p>
+        <p className="font-['Marcellus',serif] text-[#074240] text-[11px] tracking-[3px] uppercase">Loading</p>
       </div>
     </div>
   );
@@ -151,8 +151,8 @@ function NavProgress({ active }: { active: boolean }) {
   if (!visible) return null;
   return (
     <div className="fixed top-0 inset-x-0 z-[90] h-[3px] overflow-hidden bg-[#c3dbc5]/50" role="progressbar" aria-label="Loading page">
-      <div className="h-full w-1/3 bg-[#074240] rounded-full animate-[zen-progress_1.1s_ease-in-out_infinite]" />
-      <style>{`@keyframes zen-progress { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }`}</style>
+      <div className="h-full w-1/3 bg-[#074240] rounded-full animate-[page-progress_1.1s_ease-in-out_infinite]" />
+      <style>{`@keyframes page-progress { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }`}</style>
     </div>
   );
 }

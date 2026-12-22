@@ -1,3 +1,5 @@
-This Figma Make file includes components from [shadcn/ui](https://ui.shadcn.com/) used under [MIT license](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md).
+# Sources
 
-This Figma Make file includes photos from [Unsplash](https://unsplash.com) used under [license](https://unsplash.com/license).
+- Fonts: Marcellus, Lato, Playfair Display, under the SIL Open Font License.
+- Icons: [Lucide](https://lucide.dev), ISC License.
+- Some photos come from [Unsplash](https://unsplash.com), under the [Unsplash License](https://unsplash.com/license).

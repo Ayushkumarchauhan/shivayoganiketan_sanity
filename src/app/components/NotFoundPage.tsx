@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router";
 import { PrimaryButton, usePageMeta } from "./SiteExtras";
-import { LotusIcon } from "./ZenShared";
+import { LotusIcon } from "./Shared";
 
 // An item that was removed or renamed in Sanity gets its own message and a link to the full list.
 const MISSING: Record<string, { title: string; body: string; to: string; label: string }> = {

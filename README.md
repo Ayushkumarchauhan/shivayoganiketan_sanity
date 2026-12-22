@@ -1,11 +1,11 @@
+# Shiva Yoga Niketan — website
 
-  # Yoga Website Landing Page
+<https://www.shivayoganiketan.com>
 
-  This is a code bundle for Yoga Website Landing Page. The original project is available at https://www.figma.com/design/L5M6tEbKFitzUdfBQxaSnC/Yoga-Website-Landing-Page.
+```bash
+npm install      # once, and after package.json changed
+npm run dev      # see it at http://localhost:5173
+npm run build    # test before publishing
+```
 
-  ## Running the code
-
-  Run `npm i` to install the dependencies.
-
-  Run `npm run dev` to start the development server.
-  
+A push to `main` goes live by itself (Cloudflare). All guides are in `guidelines/`; start with `guidelines/Guidelines.md`.

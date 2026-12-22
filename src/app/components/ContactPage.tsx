@@ -6,7 +6,7 @@ import imgHeroPerson from "../../assets/site/contact-hero-yoga-mat.webp";
 import imgMap from "../../assets/site/contact-ganges-rishikesh.webp";
 import imgMeditationWoman from "../../assets/site/contact-meditation.webp";
 import imgTeam from "../../assets/site/contact-class.webp";
-import { ArrowCircleButton, SectionBadge, StarRating } from "./ZenShared";
+import { ArrowCircleButton, SectionBadge, StarRating } from "./Shared";
 import { PageHero } from "./Kit";
 import { FaqSection, TextField, PrimaryButton, SITE, submitForm, Honeypot, FormError, type Faq } from "./SiteExtras";
 

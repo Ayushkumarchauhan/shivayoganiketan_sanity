@@ -4,7 +4,7 @@ import { CalendarCheck, Leaf, Sparkles } from "lucide-react";
 import { useState, useEffect, cloneElement, isValidElement } from "react";
 import { useCms } from "../cms/useCms";
 import { Link, useSearchParams, useLocation } from "react-router";
-import { SelectMenu } from "./ZenShared";
+import { SelectMenu } from "./Shared";
 
 
 // ─── Images ───────────────────────────────────────────────────────────────────
