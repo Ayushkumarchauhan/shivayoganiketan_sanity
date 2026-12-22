@@ -1,4 +1,5 @@
 # Shiva Yoga Niketan — robots.txt
+# Everything may be read, by search engines and by AI assistants (Google, Bing, ChatGPT, Claude, Perplexity …).
 User-agent: *
 Allow: /
 # Utility pages (/thank-you, 404) are kept out of search with <meta name="robots" content="noindex">.

@@ -1,6 +1,7 @@
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { ArrowText, BookingBox, PageHero, PrevNext, TeacherCard } from "./Kit";
-import { submitForm, Honeypot, FormError, CheckedField, usePageMeta, useJsonLd, absUrl, SITE } from "./SiteExtras";
+import { FaqSection, submitForm, Honeypot, FormError, CheckedField, usePageMeta, useJsonLd, absUrl, SITE } from "./SiteExtras";
+import { isoDay, programFaqs, searchName, upcoming } from "../seo";
 import NotFoundPage from "./NotFoundPage";
 import { useState, useMemo } from "react";
 import { useCms } from "../cms/useCms";
@@ -453,7 +454,7 @@ function AccordionRow({ item, isOpen, onToggle }: { item: AccordionItem; isOpen:
         <span className={`t-h4 ${isOpen ? "text-[#074240]" : "text-[#151515]"}`}>{item.title}</span>
         <ChevronDown size={20} aria-hidden="true" />
       </button>
-      {isOpen && <p className="t-body text-[#434a4a] pb-3">{item.body}</p>}
+      <p hidden={!isOpen} className="t-body text-[#434a4a] pb-3">{item.body}</p>
     </div>
   );
 }
@@ -557,18 +558,26 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
 
   // Real per-course title/description + Course rich-result schema.
   const desc = prog.tagline.length > 158 ? prog.tagline.slice(0, 155).replace(/\s+\S*$/, "") + "…" : prog.tagline;
-  usePageMeta({ title: prog.seo?.metaTitle || `${prog.title} in Rishikesh, India`, description: prog.seo?.metaDescription || desc });
-  const priceMatch = (prog.dates?.[0]?.price ?? "").match(/([A-Z]{3})\s*([\d,]+)/);
+  usePageMeta({ title: prog.seo?.metaTitle || `${searchName(prog.title)} in Rishikesh, India`, description: prog.seo?.metaDescription || desc });
+  const money = (text = "") => text.match(/([A-Z]{3})\s*([\d,]+)/);
+  const offer = (text?: string) => {
+    const m = money(text);
+    return m ? { offers: { "@type": "Offer", category: "Paid", priceCurrency: m[1], price: m[2].replace(/,/g, ""), url: absUrl("/application-form") } } : {};
+  };
+  const place = { "@type": "Place", name: SITE.name, address: `${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.postal}, India` };
   useJsonLd("syn-course-schema", {
     "@context": "https://schema.org",
     "@type": "Course",
-    name: prog.title,
+    name: `${searchName(prog.title)} in Rishikesh`,
     description: prog.tagline,
     url: absUrl(`/programs/${prog.slug}`),
-    provider: { "@type": "Organization", name: SITE.name, sameAs: SITE.url },
+    provider: { "@id": SITE.url + "/#business" },
     inLanguage: "en",
-    ...(priceMatch ? { offers: { "@type": "Offer", category: "Paid", priceCurrency: priceMatch[1], price: priceMatch[2].replace(/,/g, ""), url: absUrl("/application-form") } } : {}),
-    hasCourseInstance: { "@type": "CourseInstance", courseMode: "Onsite", location: { "@type": "Place", name: SITE.name, address: `${SITE.street}, ${SITE.city}, ${SITE.region}, India` } },
+    ...offer(prog.fees?.[0]?.price ?? prog.dates?.[0]?.price),
+    hasCourseInstance: upcoming(prog.dates).map((d) => ({
+      "@type": "CourseInstance", courseMode: "Onsite", location: place,
+      startDate: isoDay(d.start), ...(d.end ? { endDate: isoDay(d.end) } : {}), ...offer(d.price),
+    })),
   });
 
   const courseNames = programs.map((p) => p.title);
@@ -816,6 +825,8 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
           </div>
         </div>
       </section>
+
+      <FaqSection title={`Questions about the ${searchName(prog.title)}`} items={programFaqs(prog)} />
 
       <PrevNext
         prev={prev && { to: `/programs/${prev.slug}`, title: prev.title }}

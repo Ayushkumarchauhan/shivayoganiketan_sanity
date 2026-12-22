@@ -255,6 +255,6 @@ export function loadCms(): Promise<CmsData> {
       console.warn("[cms] Sanity unavailable — using the saved or built-in content.", err);
       return fallback();
     }),
-    new Promise<CmsData>((resolve) => setTimeout(() => resolve(fallback()), CMS.timeoutMs)),
+    new Promise<CmsData>((resolve) => setTimeout(() => resolve(fallback()), import.meta.env.SSR ? 30_000 : CMS.timeoutMs)),
   ]));
 }

@@ -16,7 +16,9 @@ Most settings live in **one object**: `SITE` at the top of `src/app/components/S
 ## 🔴 Open after 22 December 2026 (only the owner can decide these)
 
 - [ ] **Six retreats abroad** (Tuscany, Bali, Costa Rica ×2, Lapland, Sedona): dates set to 2027 on 22 Dec 2026. Confirm they really take place; the two in Costa Rica start on 5 January 2027.
-- [ ] **"Whispers of Stillness, Amalfi Coast"** on the homepage and its countdown: also sample content. Replace it with a real retreat (`YogaLandingPage.tsx`).
+- [x] "Whispers of Stillness" removed from the homepage (22 Dec 2026).
+- [ ] **SEO texts in Sanity:** in the `studio` folder: `npx sanity exec seed/update-seo.mjs --with-user-token`.
+- [ ] **SEO steps:** Search Console, Bing, Google Business Profile, Sanity webhook. See `SEO_Guide.md`, parts 5 and 6.
 - [ ] **Reviews** on Home, About and Contact name people and sample retreats. Keep only reviews from real students.
 - [ ] In the `studio` folder: `npx sanity exec seed/update-content.mjs --with-user-token` (deletes the six sample teachers in Sanity and adds the retreat price lists).
 - [ ] **Homepage numbers** (450+, 98%) and the **package prices** on Prices: confirm they are true.

@@ -85,7 +85,7 @@ export default function ProgramsPage() {
     : PROGRAM_CARDS.map((c) => ({ ...c, tag: undefined }));
   return (
     <div>
-      <PageHero title={<>Our <span className="accent">Programs</span></>} image={imgHeroPhoto} imageAlt="Three students in tree pose">
+      <PageHero long title={<>Yoga Teacher Training <span className="accent">Programs</span></>} image={imgHeroPhoto} imageAlt="Three students in tree pose">
         <p className="t-lead text-[#434a4a] max-w-[480px]">
           Yoga Alliance–accredited 200-hour Hatha, Vinyasa and Kundalini teacher training, plus a gentle beginner course, taught in Rishikesh, India.
         </p>

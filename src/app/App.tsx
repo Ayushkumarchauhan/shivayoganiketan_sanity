@@ -2,7 +2,7 @@ import { RouterProvider, createBrowserRouter } from "react-router";
 import { routes } from "./routes";
 import { onNewerContent } from "./cms/content";
 
-const router = createBrowserRouter(routes);
+export const router = createBrowserRouter(routes);
 
 // Newer Sanity content arrived after the page was shown → update the page in place.
 onNewerContent(() => { void router.revalidate(); });

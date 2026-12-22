@@ -29,6 +29,21 @@ were touched, and any follow-up notes.
 
 ---
 
+## [2026-12-22] SEO and AI search — v1.6.0
+
+**Request:** SEO and AI SEO, keywords from comparable schools, white-hat only. Everything is explained in `SEO_Guide.md`.
+
+- **Pages as HTML:** `npm run build` now also runs `src/entry-server.tsx` and `scripts/prerender.mjs`. Sitemap and `llms.txt` come from Sanity.
+- **True 404** (`wrangler.jsonc`: `404-page`), old WordPress addresses forward (`public/_redirects`), spam addresses do not.
+- **New `src/app/seo.ts`:** questions, dates and prices from Sanity for Home and the course pages. Closed answers stay in the page.
+- Titles and descriptions rewritten; visible keyword line on Home (it was hidden text before); "Yoga Teacher Training Programs", "Yoga & Meditation Retreats".
+- New `studio/seed/update-seo.mjs`: writes Google titles and descriptions into Sanity and replaces the copied blog texts there.
+- **Analytics prepared:** Google Analytics 4 and Microsoft Clarity start after cookie consent once their IDs are in `SITE`; taps on phone, WhatsApp and
+  e-mail are counted. The old WordPress codes no longer work (`SEO_Guide.md`, part 7).
+- Sample retreat "Whispers of Stillness" removed; the countdown shows the next real course. Social icons appear only for real pages (Facebook added).
+
+---
+
 ## [2026-12-22] Form checks, real address, founder photo, tags — v1.5.0
 
 **Request:** tell visitors when an e-mail or number is wrong; info@ everywhere; Gmail guide; take the location from the web; replace "12 Sacred

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, memo } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Facebook, Twitter, Instagram, Menu, Search, X, Youtube } from "lucide-react";
-import { SITE, submitForm, fieldProblem, FieldNote, isFirstInvalid } from "./SiteExtras";
+import { SITE, submitForm, fieldProblem, FieldNote, isFirstInvalid, isRealProfile } from "./SiteExtras";
 import { getLenis } from "./SmoothScroll";
 import { useCms } from "../cms/useCms";
 import svgPaths from "../../imports/svg-qtx3rc5tzi";
@@ -723,22 +723,13 @@ export const Footer = memo(function Footer() {
               </div>
               {/* Social icons */}
               <div className="flex gap-2 mt-1">
-                <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer me" aria-label="Shiva Yoga Niketan on Facebook"
-                  className="icon-btn !w-11 !h-11">
-                  <Facebook size={18} strokeWidth={2} className="text-[#151515]" />
-                </a>
-                <a href={SITE.social.twitter} target="_blank" rel="noopener noreferrer me" aria-label="Shiva Yoga Niketan on X (Twitter)"
-                  className="icon-btn !w-11 !h-11">
-                  <Twitter size={18} strokeWidth={2} className="text-[#151515]" />
-                </a>
-                <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer me" aria-label="Shiva Yoga Niketan on Instagram"
-                  className="icon-btn !w-11 !h-11">
-                  <Instagram size={18} strokeWidth={2} className="text-[#151515]" />
-                </a>
-                <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer me" aria-label="Shiva Yoga Niketan on YouTube"
-                  className="icon-btn !w-11 !h-11">
-                  <Youtube size={18} strokeWidth={2} className="text-[#151515]" />
-                </a>
+                {([["Facebook", SITE.social.facebook, Facebook], ["Instagram", SITE.social.instagram, Instagram], ["YouTube", SITE.social.youtube, Youtube], ["X (Twitter)", SITE.social.twitter, Twitter]] as const)
+                  .filter(([, url]) => isRealProfile(url)) // an icon appears once SITE.social holds the real page
+                  .map(([name, url, Icon]) => (
+                    <a key={name} href={url} target="_blank" rel="noopener noreferrer me" aria-label={`Shiva Yoga Niketan on ${name}`} className="icon-btn !w-11 !h-11">
+                      <Icon size={18} strokeWidth={2} className="text-[#151515]" />
+                    </a>
+                  ))}
               </div>
             </div>
 

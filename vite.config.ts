@@ -55,7 +55,7 @@ function figmaAssetPlugin(): Plugin {
   }
 }
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
     // ── figma:asset/ must come FIRST so it runs before the React transform ──
     figmaAssetPlugin(),
@@ -75,6 +75,7 @@ export default defineConfig({
   assetsInclude: ['**/*.svg', '**/*.csv'],
 
   build: {
+    copyPublicDir: !isSsrBuild,
     // Slightly increase the chunk-size warning threshold (assets like
     // Figma PNG bundles can be large)
     chunkSizeWarningLimit: 1000,
@@ -82,11 +83,11 @@ export default defineConfig({
       output: {
         // Split vendor libraries into their own cacheable chunk so that
         // app code changes don't invalidate the React/router bundle.
-        manualChunks: {
+        manualChunks: isSsrBuild ? undefined : {
           'vendor-react': ['react', 'react-dom'],
           'vendor-router': ['react-router'],
         },
       },
     },
   },
-})
+}))

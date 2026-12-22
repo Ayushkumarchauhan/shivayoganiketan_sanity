@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import { submitForm, Honeypot, FormError, CheckedField } from "./SiteExtras";
+import { FaqSection, submitForm, Honeypot, FormError, CheckedField } from "./SiteExtras";
+import { schoolFaqs, upcoming } from "../seo";
 import { CardRow, DatePicker, PhotoCard, TeacherCard } from "./Kit";
 import { ChevronDown } from "lucide-react";
 import { useCms } from "../cms/useCms";
@@ -55,10 +56,9 @@ function HeroSection() {
         {/* Content overlay */}
         <div className="absolute inset-0 flex flex-col items-center justify-center px-4 sm:px-10">
           <div className="relative bg-white/70 backdrop-blur-sm rounded-[20px] px-5 sm:px-10 lg:px-14 py-8 sm:py-12 flex flex-col items-center gap-5 lg:gap-7 max-w-[640px] w-full mx-auto text-center">
-            {/* SEO: the single page <h1>; a visually-hidden suffix adds the primary keyword. */}
-            <h1 className="t-h1 text-[#151515]">
-              Awaken Your <br />Inner <span className="accent">Stillness</span>
-              <span className="sr-only"> — Yoga Teacher Training &amp; Retreats in Rishikesh, India</span>
+            <h1 className="flex flex-col items-center gap-3 lg:gap-4 text-[#151515]">
+              <span className="t-eyebrow">Yoga Teacher Training &amp; Retreats in Rishikesh, India</span>
+              <span className="t-h1">Awaken Your <br />Inner <span className="accent">Stillness</span></span>
             </h1>
 
             {/* Sub-text */}
@@ -100,7 +100,11 @@ function WelcomeSection() {
 
 // ─── NEXT RETREAT ─────────────────────────────────────────────────────────────
 
+// The first retreat in Rishikesh from Sanity.
 function NextRetreatSection() {
+  const { retreats } = useCms();
+  const r = retreats?.filter((x) => x.location.startsWith("Rishikesh")).at(-1)
+    ?? { name: "7 Days Meditation & Yoga Retreat", slug: "7-days-meditation-and-yoga-retreat", date: "Year-round", price: "From USD 400", tagline: "A week of yoga and meditation in Rishikesh, at the foot of the Himalayas." };
   return (
     <section className="sec">
       <div className="wrap flex flex-col lg:flex-row items-center gap-10 lg:gap-[100px]">
@@ -114,15 +118,15 @@ function NextRetreatSection() {
         {/* Content */}
         <div className="flex flex-col items-center lg:items-start gap-8 lg:gap-10 flex-1 text-center lg:text-left">
           <SectionBadge text="Next Retreat" />
-          <h2 className="t-h2 text-[#151515]">Whispers of Stillness <br /><span className="accent">Amalfi Coast</span></h2>
+          <h2 className="t-h2 text-[#151515]">{r.name} <br /><span className="accent">in Rishikesh</span></h2>
           <p className="t-label text-[#434a4a] opacity-80">
-            Sept 18–24 / Limited spots available
+            {[r.date, r.price].filter(Boolean).join(" / ")}
           </p>
           <p className="t-lead text-[#434a4a] max-w-[520px]">
-            Awaken to the gentle embrace of the Amalfi Coast, where sea breezes, golden light, and serene landscapes invite deep rest and renewal. Each day blends sunrise yoga, nourishing cuisine, and time to explore or simply be.
+            {r.tagline}
           </p>
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-            <ArrowCircleButton label="View Retreats" to="/retreats" />
+            <ArrowCircleButton label="View Retreat" to={`/retreats/${r.slug}`} />
             <GreenButton label="Book Your Spot" to="/application-form" />
           </div>
         </div>
@@ -393,13 +397,12 @@ function InstructorsSection() {
 // ─── COUNTDOWN ────────────────────────────────────────────────────────────────
 
 // Defined outside any component so the reference is stable across renders
-const RETREAT_TARGET_MS = new Date("2027-09-18T09:00:00").getTime();
 
-function useCountdown() {
+function useCountdown(target: number) {
   const [time, setTime] = useState({ d: 0, h: 0, m: 0, s: 0 });
   useEffect(() => {
     const calc = () => {
-      const diff = Math.max(0, RETREAT_TARGET_MS - Date.now());
+      const diff = Math.max(0, target - Date.now());
       setTime({
         d: Math.floor(diff / 86400000),
         h: Math.floor((diff % 86400000) / 3600000),
@@ -410,12 +413,16 @@ function useCountdown() {
     calc();
     const id = setInterval(calc, 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [target]);
   return time;
 }
 
+// Counts down to the next 200-hour course that has a date in Sanity; hidden when there is none.
 function CountdownSection() {
-  const { d, h, m, s } = useCountdown();
+  const { programs } = useCms();
+  const next = (programs ?? []).filter((p) => /^200/.test(p.title)).flatMap((p) => upcoming(p.dates)).sort((a, b) => a.start.getTime() - b.start.getTime())[0];
+  const { d, h, m, s } = useCountdown(next?.start.getTime() ?? 0);
+  if (!next) return null;
 
   const units = [
     { value: d, label: "Days" },
@@ -431,7 +438,8 @@ function CountdownSection() {
         <img src={imgFrame1000007867} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover mix-blend-lighten opacity-85" />
 
         <div className="relative z-10 flex flex-col items-center gap-7 lg:gap-9 px-4 text-center">
-          <h2 className="t-h2 text-[#151515]">Join Us at <br /><span className="accent">Whispers of Stillness</span> <br />Retreat</h2>
+          <h2 className="t-h2 text-[#151515]">Next 200 Hour <br /><span className="accent">Yoga Teacher Training</span></h2>
+          <p className="t-lead text-[#151515]">{next.period}</p>
 
           {/* Timer */}
           <div className="grid grid-cols-4 gap-3 sm:gap-8 lg:gap-12" role="timer">
@@ -543,7 +551,7 @@ function WellnessSection() {
                   ) : (
                     <p className="t-h4 text-[#151515] flex min-h-[48px] items-center">{c.label}</p>
                   )}
-                  {isOpen && c.desc && <p className="t-body text-[#151515] pb-3">{c.desc}</p>}
+                  {c.desc && <p hidden={!isOpen} className="t-body text-[#151515] pb-3">{c.desc}</p>}
                 </div>
               );
             })}
@@ -657,6 +665,12 @@ function BookingSection() {
 }
 
 
+// ─── QUESTIONS ────────────────────────────────────────────────────────────────
+function HomeFaqs() {
+  const { programs, retreats } = useCms();
+  return <FaqSection title="Yoga in Rishikesh: Common Questions" items={schoolFaqs(programs, retreats)} />;
+}
+
 // ─── MAIN EXPORT ──────────────────────────────────────────────────────────────
 
 export default function YogaLandingPage() {
@@ -675,6 +689,7 @@ export default function YogaLandingPage() {
       <GallerySection />
       <WellnessSection />
       <BookingSection />
+      <HomeFaqs />
     </div>
   );
 }

@@ -41,7 +41,11 @@ Everything else (homepage text, About story, contact details, prices table, lega
 - **Web address (slug):** click **Generate** after typing the title. ⚠️ Don't change it once published, because old links and Google results would break. If you must change it, tell the developer so a redirect can be added.
 - **Photos:** upload any size; Sanity resizes them and sends visitors a small WebP version automatically. After uploading, **click the photo → drag the circle (hotspot)** onto the most important part (e.g. a face) so crops look right on phones.
 - **Alternative text:** always describe the photo in a sentence. It helps Google and visually-impaired visitors.
-- **SEO tab (optional):** a custom Google title (50–60 characters) and description (120–160). Leave empty and they're generated for you.
+- **SEO box:** the Google title (50–60 characters) and Google description (120–160). Both are filled in for courses, Rishikesh retreats, teachers and
+  articles. For a new item:
+  - **Title:** what it is + where, in the words people type: "200 Hour Hatha Yoga Teacher Training in Rishikesh, India". One item, one topic. No "best" or "No. 1".
+  - **Description:** one or two true sentences saying what the visitor finds. No prices or dates, they change.
+  - Do not repeat a keyword again and again, and do not use the same title twice. Empty is fine too: the website then writes one itself.
 
 ### Programs
 - **Card & basics:** name, short card description, main photo, "Show on homepage".
@@ -71,7 +75,7 @@ There is nothing to edit for this page itself. It is put together from:
   - **Quote** (white card with attribution)
   - **Highlight box** (green)
   - **Accordion** (expandable questions/sections)
-  - **Photo + text card** (with a button, e.g. "Book now" → `/appointment`)
+  - **Photo + text card** (with a button, e.g. "Book now" → `/application-form`)
 - **Reading time** is calculated automatically.
 - Posts are sorted **newest first** by **Publish date**.
 

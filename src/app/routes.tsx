@@ -68,7 +68,7 @@ function pageFor(pathname: string): PageKey | null {
   const table: Record<string, [PageKey, PageKey?]> = {
     contact: ["contact"], teachers: ["teachers", "teacher"], programs: ["programs", "program"],
     about: ["about"], blog: ["blog", "blogPost"], retreats: ["retreats", "retreat"],
-    prices: ["prices"], appointment: ["appointment"], "thank-you": ["thankYou"],
+    "fees-and-registration": ["prices"], "application-form": ["appointment"], "thank-you": ["thankYou"],
     privacy: ["privacy"], terms: ["terms"], sitemap: ["sitemap"],
   };
   const hit = table[first];

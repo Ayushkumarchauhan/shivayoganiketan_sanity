@@ -86,7 +86,7 @@ export default function RetreatsPage() {
   return (
     <div className="w-full">
 
-      <PageHero title={<>Our <span className="accent">Retreats</span></>} image={imgHeroRight} imageAlt="Woman sitting quietly in tall grass" imagePosition="object-top">
+      <PageHero long title={<>Yoga &amp; Meditation <span className="accent">Retreats</span></>} image={imgHeroRight} imageAlt="Woman sitting quietly in tall grass" imagePosition="object-top">
         <p className="t-lead text-[#434a4a] max-w-[480px]">
           Restorative yoga and meditation retreats designed to slow you down — daily practice, breathwork, nourishing food and time in nature.
         </p>

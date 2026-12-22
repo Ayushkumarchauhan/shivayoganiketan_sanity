@@ -1,6 +1,6 @@
 {
-  // Cloudflare settings: serve the built website from "dist". Any address without a
-  // file of its own opens the website (Netlify has the same rule in netlify.toml).
+  // Cloudflare settings: serve the built website from "dist". Every page has its own HTML
+  // file; an address without one gets 404.html with a true "404" answer (needed for Google).
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shivayoganiketan",
   "compatibility_date": "2026-12-01",
@@ -9,6 +9,6 @@
   "preview_urls": false,
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "404-page"
   }
 }

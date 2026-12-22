@@ -29,8 +29,11 @@ export const SITE = {
   mapQuery: "Shiva+Yoga+Niketan+Muni+Ki+Reti+Rishikesh",
   // 1200×630 social-share image. Upload the file to /public/og-cover.jpg (see Manual_Launch_Tasks.md).
   ogImage: "https://www.shivayoganiketan.com/og-cover.jpg",
-  // Replace with your real GA4 Measurement ID before launch (e.g. "G-AB12CD34EF").
-  gaMeasurementId: "G-XXXXXXXXXX",
+  // Visitor counting. Both start only after a visitor accepts cookies. "" or the XXXX text = off.
+  // Google Analytics 4: Admin → Data streams → your website → Measurement ID (starts with "G-").
+  gaMeasurementId: "G-4TK3KCW4TN",
+  // Microsoft Clarity (free heat maps and recordings): Settings → Overview → Project ID.
+  clarityId: "",
   // Google Search Console HTML-tag verification code (content="…" value only). Leave "" until you have it.
   googleSiteVerification: "",
   // WhatsApp number in international format, digits only (used for wa.me links).
@@ -44,7 +47,7 @@ export const SITE = {
   // Social profiles. Generic homepages ("https://facebook.com") are treated as placeholders and
   // are NOT emitted into structured data. Replace with your real profile URLs.
   social: {
-    facebook: "https://facebook.com",
+    facebook: "https://www.facebook.com/ShivaYogaNiketan/",
     instagram: "https://instagram.com",
     twitter: "https://twitter.com",
     youtube: "https://youtube.com",
@@ -379,11 +382,10 @@ export function FaqSection({ title = "Frequently Asked Questions", items }: { ti
                   </span>
                   <ChevronDown size={20} aria-hidden="true" />
                 </button>
-                {isOpen && (
-                  <p className="t-body px-5 lg:px-7 pb-5 text-[#434a4a]">
-                    {item.a}
-                  </p>
-                )}
+                {/* Always in the page, so search engines can read closed answers too. */}
+                <p hidden={!isOpen} className="t-body px-5 lg:px-7 pb-5 text-[#434a4a]">
+                  {item.a}
+                </p>
               </div>
             );
           })}
@@ -468,23 +470,42 @@ export function CookieBanner() {
 // 7 · ANALYTICS (GA4) — loaded only after cookie consent
 // ═══════════════════════════════════════════════════════════════════════════════
 declare global {
-  interface Window { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; }
+  interface Window { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; clarity?: (...args: unknown[]) => void; }
+}
+
+function addScript(src: string) {
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = src;
+  document.head.appendChild(s);
 }
 
 let analyticsLoaded = false;
 function loadAnalytics() {
   if (analyticsLoaded) return;
-  const id = SITE.gaMeasurementId;
-  if (!id || id.includes("XXXX")) return; // placeholder id — skip until real one is set
   analyticsLoaded = true;
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
-  document.head.appendChild(s);
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() { window.dataLayer!.push(arguments); };
-  window.gtag("js", new Date());
-  window.gtag("config", id);
+  const ga = SITE.gaMeasurementId as string, clarity = SITE.clarityId as string;
+
+  if (/^G-/.test(ga) && !ga.includes("XXXX")) {
+    addScript(`https://www.googletagmanager.com/gtag/js?id=${ga}`);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer!.push(arguments); };
+    window.gtag("js", new Date());
+    // Page changes inside the website are counted by Google's own "enhanced measurement".
+    window.gtag("config", ga);
+    // Which people get in touch: taps on phone, WhatsApp and e-mail. (Forms send "generate_lead".)
+    document.addEventListener("click", (e) => {
+      const href = (e.target as Element | null)?.closest?.("a[href]")?.getAttribute("href") ?? "";
+      const method = href.startsWith("tel:") ? "phone" : href.startsWith("mailto:") ? "email" : href.includes("wa.me/") ? "whatsapp" : "";
+      if (method) window.gtag?.("event", "contact", { method, page_path: window.location.pathname });
+    });
+  }
+  if (/^[a-z0-9]{6,}$/.test(clarity)) {
+    const queue: unknown[] = [];
+    window.clarity = Object.assign(function () { queue.push(arguments); }, { q: queue });
+    window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+    addScript(`https://www.clarity.ms/tag/${clarity}`);
+  }
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -496,24 +517,24 @@ interface Meta { title: string; description: string; }
 // Titles ≈ 50–60 chars · Descriptions ≈ 120–160 chars, unique per page.
 const SEO_MAP: Record<string, Meta> = {
   "/": {
-    title: "Shiva Yoga Niketan — Yoga Teacher Training in Rishikesh",
-    description: "Yoga Alliance–accredited 200-hour teacher training, beginner courses and retreats in Rishikesh, India. Learn Hatha, Vinyasa and Kundalini yoga.",
+    title: "Yoga Teacher Training in Rishikesh, India | Shiva Yoga Niketan",
+    description: "200-hour Hatha, Vinyasa and Kundalini yoga teacher training, a beginner course and yoga retreats in Muni Ki Reti, Rishikesh. See dates and fees.",
   },
   "/about": {
-    title: "About Us — Shiva Yoga Niketan, Rishikesh",
-    description: "Discover Shiva Yoga Niketan: our teachers, traditional Gurukul method and mission to share authentic Hatha and Raja yoga from Rishikesh, India.",
+    title: "About Us | Shiva Yoga Niketan, Yoga School in Rishikesh",
+    description: "Shiva Yoga Niketan is a small yoga school in Muni Ki Reti, Rishikesh, founded by Yogi Bhupesh. Read about our teaching, our teachers and daily life.",
   },
   "/teachers": {
-    title: "Our Teachers — Shiva Yoga Niketan, Rishikesh",
-    description: "Meet our master yoga teachers, each with 20–50 years of experience in Hatha, Ashtanga, philosophy, anatomy and meditation in Rishikesh, India.",
+    title: "Our Teachers | Shiva Yoga Niketan, Rishikesh",
+    description: "Meet founder Yogi Bhupesh and the teachers of Hatha, Ashtanga, philosophy, anatomy and meditation at Shiva Yoga Niketan in Rishikesh, India.",
   },
   "/programs": {
-    title: "Yoga Teacher Training Programs — Shiva Yoga Niketan",
-    description: "Explore Yoga Alliance–accredited 200-hour Hatha, Vinyasa and Kundalini teacher training and beginner yoga courses in Rishikesh, India.",
+    title: "Yoga Teacher Training Programs in Rishikesh | 200 Hour",
+    description: "Compare our 200-hour Hatha, Vinyasa and Kundalini yoga teacher training courses and the four-week yoga course for beginners in Rishikesh, India.",
   },
   "/retreats": {
-    title: "Yoga & Meditation Retreats in Rishikesh, India",
-    description: "Restorative 7 and 15-day yoga and meditation retreats in the foothills of the Himalayas. Reconnect with body, mind and soul at Shiva Yoga Niketan.",
+    title: "Yoga and Meditation Retreats in Rishikesh, India",
+    description: "7-day and 15-day yoga and meditation retreats in Rishikesh, at the foot of the Himalayas, open all year. See what is included, prices and dates.",
   },
   "/blog": {
     title: "Blog & Journal — Shiva Yoga Niketan, Rishikesh",
@@ -524,8 +545,8 @@ const SEO_MAP: Record<string, Meta> = {
     description: "Get in touch with Shiva Yoga Niketan in Rishikesh. Find our address, map and directions, phone, email and answers to common questions.",
   },
   "/fees-and-registration": {
-    title: "Fees & Registration — Shiva Yoga Niketan, Rishikesh",
-    description: "Transparent pricing for our yoga teacher training courses and retreats in Rishikesh, including what each fee covers and early-booking discounts.",
+    title: "Fees & Registration | Yoga Teacher Training Cost, Rishikesh",
+    description: "What our 200-hour yoga teacher training, beginner course and yoga retreats in Rishikesh cost, what the fee includes, course dates and how to register.",
   },
   "/application-form": {
     title: "Application Form — Shiva Yoga Niketan, Rishikesh",
@@ -596,7 +617,12 @@ const metaStore = {
   subscribe(l: () => void) { listeners.add(l); return () => { listeners.delete(l); }; },
 };
 
+/** While the pages are written to HTML files (scripts/prerender.mjs) there is no browser,
+ *  so the head of the page is collected here instead. */
+export const builtHead: { base: Meta | null; meta: PageMeta | null; known: boolean; jsonLd: Record<string, object> } = { base: null, meta: null, known: true, jsonLd: {} };
+
 export function usePageMeta(meta: PageMeta | null) {
+  if (import.meta.env.SSR && meta) builtHead.meta = meta;
   const key = meta ? JSON.stringify(meta) : "";
   useEffect(() => {
     if (!meta) return;
@@ -608,6 +634,7 @@ export function usePageMeta(meta: PageMeta | null) {
 
 /** Injects a JSON-LD <script> for the lifetime of the calling component. */
 export function useJsonLd(id: string, data: object | null) {
+  if (import.meta.env.SSR && data) builtHead.jsonLd[id] = data;
   const json = data ? JSON.stringify(data) : "";
   useEffect(() => {
     if (!json) return;
@@ -629,8 +656,37 @@ export const absUrl = (path: string) => SITE.url + (path === "/" ? "" : path);
 // Routes that must never be indexed by search engines.
 const NOINDEX_ROUTES = ["/thank-you"];
 
+// Who the school is, in the form search engines and AI assistants read. Facts only: no
+// ratings are marked up, because the reviews on this site are not from a review platform.
+const SITE_GRAPH = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["EducationalOrganization", "LocalBusiness"],
+      "@id": SITE.url + "/#business",
+      name: SITE.name,
+      alternateName: ["Shivayoga Niketan", "Shiva Yoga Niketan Rishikesh"],
+      description: "Yoga school in Muni Ki Reti, Rishikesh, India: 200-hour Hatha, Vinyasa and Kundalini yoga teacher training, a yoga course for beginners and meditation and yoga retreats.",
+      url: SITE.url + "/",
+      telephone: SITE.phone,
+      email: SITE.email,
+      image: SITE.ogImage,
+      logo: SITE.url + "/favicon-192.png",
+      founder: { "@type": "Person", "@id": SITE.url + "/#founder", name: "Yogi Bhupesh", jobTitle: "Founder and yoga teacher", url: SITE.url + "/teachers" },
+      address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.postal, addressCountry: SITE.country },
+      geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
+      openingHours: SITE.openingHours,
+      hasMap: `https://www.google.com/maps/search/?api=1&query=${SITE.mapQuery}`,
+      knowsAbout: ["Yoga teacher training", "Hatha yoga", "Vinyasa yoga", "Kundalini yoga", "Meditation", "Pranayama"],
+      sameAs: Object.values(SITE.social).filter(isRealProfile),
+    },
+    { "@type": "WebSite", "@id": SITE.url + "/#website", url: SITE.url + "/", name: SITE.name, inLanguage: "en", publisher: { "@id": SITE.url + "/#business" } },
+  ],
+};
+
 export function RouteHead() {
   const { pathname } = useLocation();
+  useJsonLd("syn-local-schema", SITE_GRAPH);
   const override = useSyncExternalStore(metaStore.subscribe, metaStore.get, metaStore.get);
 
   const baseMeta: Meta = useMemo(() => {
@@ -642,6 +698,7 @@ export function RouteHead() {
 
   const meta: PageMeta = override ?? baseMeta;
   const isKnown = !!SEO_MAP[pathname] || DYNAMIC_META.some((d) => pathname.startsWith(d.prefix) && pathname.length > d.prefix.length);
+  if (import.meta.env.SSR) { builtHead.base = baseMeta; builtHead.known = isKnown && !NOINDEX_ROUTES.includes(pathname); }
   const noindex = !!override?.noindex || NOINDEX_ROUTES.includes(pathname) || !isKnown;
 
   // One-time head setup (lang, favicon, theme colour, verification, site-wide schema).
@@ -655,54 +712,6 @@ export function RouteHead() {
     if (SITE.googleSiteVerification) {
       upsertMeta('meta[name="google-site-verification"]', { name: "google-site-verification", content: SITE.googleSiteVerification });
     }
-
-    const sameAs = Object.values(SITE.social).filter(isRealProfile);
-    const graph = {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": ["LocalBusiness", "HealthAndBeautyBusiness"],
-          "@id": SITE.url + "/#business",
-          name: SITE.name,
-          url: SITE.url,
-          telephone: SITE.phone,
-          email: SITE.email,
-          image: SITE.ogImage,
-          logo: SITE.ogImage,
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: SITE.street,
-            addressLocality: SITE.city,
-            addressRegion: SITE.region,
-            postalCode: SITE.postal,
-            addressCountry: SITE.country,
-          },
-          geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
-          openingHours: SITE.openingHours,
-          hasMap: `https://www.google.com/maps/search/?api=1&query=${SITE.mapQuery}`,
-          areaServed: "Worldwide",
-          priceRange: "$$",
-          ...(sameAs.length ? { sameAs } : {}),
-        },
-        {
-          "@type": "WebSite",
-          "@id": SITE.url + "/#website",
-          url: SITE.url,
-          name: SITE.name,
-          inLanguage: "en",
-          publisher: { "@id": SITE.url + "/#business" },
-        },
-      ],
-    };
-    const schemaId = "syn-local-schema";
-    let tag = document.getElementById(schemaId) as HTMLScriptElement | null;
-    if (!tag) {
-      tag = document.createElement("script");
-      tag.type = "application/ld+json";
-      tag.id = schemaId;
-      document.head.appendChild(tag);
-    }
-    tag.text = JSON.stringify(graph);
   }, []);
 
   // Per-route meta.
@@ -733,9 +742,6 @@ export function RouteHead() {
     upsertMeta('meta[name="twitter:title"]', { name: "twitter:title", content: meta.title });
     upsertMeta('meta[name="twitter:description"]', { name: "twitter:description", content: meta.description });
     upsertMeta('meta[name="twitter:image"]', { name: "twitter:image", content: image });
-
-    // Send a GA pageview if analytics has been consented + loaded.
-    if (window.gtag) window.gtag("event", "page_view", { page_path: pathname, page_title: meta.title });
   }, [pathname, meta, noindex]);
 
   // BreadcrumbList schema for every indexable non-home route.

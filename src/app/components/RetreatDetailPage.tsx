@@ -187,11 +187,13 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
   const fullName = /retreat$/i.test(retreat.name) ? retreat.name : `${retreat.name} Retreat`;
 
   usePageMeta({
-    title: retreat.seo?.metaTitle || `${fullName} — ${retreat.location}`,
+    title: retreat.seo?.metaTitle || `${fullName} in ${retreat.location}`,
     description: retreat.seo?.metaDescription || `${retreat.name}: a ${style.toLowerCase()} retreat, ${retreat.date.toLowerCase() === "year-round" ? "year-round" : retreat.date}, in ${retreat.location}. See what's included, the daily rhythm and how to book your place.`,
   });
   // Event rich-result schema. startDate is parsed from the display date when possible.
-  useJsonLd("syn-retreat-schema", {
+  // Only retreats with fixed dates are an "Event"; a year-round retreat is not.
+  const when: { startDate?: string } = retreat.startDate ? { startDate: retreat.startDate } : parseDateRange(retreat.date);
+  useJsonLd("syn-retreat-schema", !when.startDate ? null : {
     "@context": "https://schema.org",
     "@type": "Event",
     name: `${fullName} — ${style}`,
