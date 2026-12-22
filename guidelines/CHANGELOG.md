@@ -21,11 +21,33 @@ were touched, and any follow-up notes.
   sage/green `#c3dbc5`, deep teal `#074240` (hover `#0a5552`), ink `#151515`, grey `#434a4a`,
   muted `#8b8a82`, border `#e8e0d8`. Fonts: Marcellus (headings), Lato (body/UI),
   Playfair Display Italic (accent). The only non-brand values are documented semantic form-state
-  colors: `ERROR_COLOR = "#b23b2e"` (validation) and `SUCCESS_COLOR = "#074240"` (reuses brand teal).
+  colors: `ERROR_COLOR = "#96281b"` (validation) and `SUCCESS_COLOR = "#074240"` (reuses brand teal).
 - **Build verification:** run `npm run build`; it must finish without errors.
 - Shared design-system components live in `src/app/components/ZenShared.tsx`
   (`Navbar`, `Footer`, `SectionBadge`, `StarRating`, `SelectMenu`, buttons, etc.) and
   `src/app/components/SiteExtras.tsx` (SEO/UX chrome — see below).
+
+---
+
+## [2026-12-22] Form checks, real address, founder photo, tags — v1.5.0
+
+**Request:** tell visitors when an e-mail or number is wrong; info@ everywhere; Gmail guide; take the location from the web; replace "12 Sacred
+Locations"; tags that don't look like buttons; no pause button under moving rows; photo of Yogi Bhupesh; new shape for the pinwheel icon.
+
+- **Every form checks what is typed** (`fieldProblem`, `CheckedField` in `SiteExtras.tsx`): red message under the field, cursor in the first wrong one,
+  nothing is sent until it is right. E-mail typos get a suggestion ("Did you mean anna@gmail.com?"). Phone: 8–15 digits, no letters, country code for
+  numbers from abroad. It checks the *form* of an address or number, not whether it exists.
+- **Address** from the school's Google Maps listing: Yog Niketan, Muni Ki Reti, P.O. Shivanand Nagar, Rishikesh 249192 (was Laxman Jhula Road, Tapovan).
+  Google shows PIN 249137; 249192 is the PIN of the Shivanand Nagar post office and is on the school's Facebook page. Map pin updated too.
+- **info@** replaces support@ in the code, the seed file and the four programs in Sanity.
+- **Tags** are lilac with small corners everywhere; green and round now always means "button".
+- **Founder's photo** on Teachers and next to every article. **Lotus** (`LotusIcon`) replaces the pinwheel (`LeafIcon`).
+- **Homepage:** "12 Sacred Locations Across the Globe" became "200 Hours in Every Teacher Training".
+- **Moving rows:** pause button removed; they still stop under the mouse, a finger or the keyboard.
+- **Dropdown lists** have a scroll bar that stays visible on phones and tablets (`ScrollList` in `ZenShared.tsx`).
+- **One name per page**, the same in the menu, footer, page title and web address: `/prices` → `/fees-and-registration`, `/appointment` →
+  `/application-form` (old addresses forward). "Contacts" → "Contact Us", "Blog" → "Blog & Journal".
+- New: `Gmail_Email_Setup.md`.
 
 ---
 
@@ -49,7 +71,9 @@ Prices page that follows Sanity.
   the website shows the originals instead of the copied text. Two template paragraphs on the About page were rewritten.
 - **Teacher pages:** lines still marked "to be confirmed" are hidden until filled in; the same phone number is no longer shown twice.
 - **Logo:** mark on the left, words on the right, redrawn as a sharp vector (`logo-wide.svg`, `logo-mark.svg`). The mark replaces the flower on the homepage.
-  Colours changed (twice, the second time with a darker centre) from red and maroon to saffron → darkest saffron, in the logo, all favicon files and the share picture (`og-cover.jpg`). The icon links end in `?v=3` so browsers fetch the new one.
+  Colours: saffron was tried and taken back; the logo, favicons and share picture have the original red and maroon. The icon links end in `?v=4` so browsers fetch the right one.
+- **Safety headers** in `public/_headers` (HTTPS only, no framing by other websites, no camera, microphone or location).
+- **Cloudflare:** settings in `wrangler.jsonc`; every push to `main` is published by itself.
 - **Sample teachers removed:** Angela Carbone, Meghan Conner, Sofia Renner, Lena Hart, Maya Tran, Priya Sharma do not exist. Their pages, links and sitemap lines are gone, old addresses go to `/teachers`.
   A course with no teachers chosen in Sanity shows the school's own teachers. `studio/seed/update-content.mjs` deletes the six in Sanity.
 - **Rishikesh retreat prices** (owner asked for market prices, checked 22 Dec 2026 against other Rishikesh schools): 7 days USD 400 shared / 500 private, 15 days USD 650 / 850. **To be confirmed by the owner.**

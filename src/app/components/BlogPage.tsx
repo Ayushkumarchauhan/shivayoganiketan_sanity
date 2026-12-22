@@ -30,7 +30,7 @@ export default function BlogPage() {
 
       <section className="hero">
         <div className="hero-card !min-h-0 bg-[#c3dbc5] flex items-center justify-center px-6 py-12 sm:py-16 lg:py-20">
-          <h1 className="t-h1 text-[#151515] text-center">Yoga Blog <span className="accent">&amp; Journal</span></h1>
+          <h1 className="t-h1 text-[#151515] text-center">Blog <span className="accent">&amp; Journal</span></h1>
         </div>
       </section>
 

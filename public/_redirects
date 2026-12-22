@@ -2,6 +2,10 @@
 # Only 301/302 lines belong here: Cloudflare refuses to publish if it finds a 404, a 503 or "/*  /index.html  200".
 # The "open the website for every address" rule is in wrangler.jsonc (Cloudflare) and netlify.toml (Netlify).
 
+# Pages whose address now matches their name.
+/prices  /fees-and-registration  301
+/appointment  /application-form  301
+
 # The nine sample blog posts were replaced by original articles with new addresses.
 /blog/wound-care-rehab-recovery-1  /blog/gentle-yoga-for-older-beginners  301
 /blog/three-years-post-injury-1  /blog/returning-to-yoga-after-a-break  301

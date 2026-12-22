@@ -19,13 +19,14 @@ Most settings live in **one object**: `SITE` at the top of `src/app/components/S
 - [ ] **"Whispers of Stillness, Amalfi Coast"** on the homepage and its countdown: also sample content. Replace it with a real retreat (`YogaLandingPage.tsx`).
 - [ ] **Reviews** on Home, About and Contact name people and sample retreats. Keep only reviews from real students.
 - [ ] In the `studio` folder: `npx sanity exec seed/update-content.mjs --with-user-token` (deletes the six sample teachers in Sanity and adds the retreat price lists).
-- [ ] **Homepage numbers** (450+, 12, 98%) and the **package prices** on Prices: confirm they are true.
+- [ ] **Homepage numbers** (450+, 98%) and the **package prices** on Prices: confirm they are true.
 - [ ] **"Service times"** on Contact (Saturdays 4 pm, Sundays 9 & 11 am) look like template text: confirm or correct.
-- [ ] **Founder's photo:** Yogi Bhupesh shows initials until you say which photo is his (`imgFounder` in `TeachersPage.tsx`).
+- [x] **Founder's photo** added (22 Dec 2026).
+- [ ] **Google Maps says "Temporarily closed"** for Shiva Yoga Niketan. If the school is open, change it at business.google.com. Also change the e-mail there from support@ to info@ and check the PIN code.
 - [ ] **Photo rights:** some old gallery photos have file names from another ashram ("yna-gallery"). Use only photos you own. The lifestyle pictures are not of your own school.
 - [ ] **After pushing, test this:** open `https://www.shivayoganiketan.com/programs` directly and refresh it. It must not say "Page not found".
 - [ ] **Look at a preview before going live:** push to a branch first. If Netlify is linked to GitHub, it can make a private preview link; merge only when it looks right.
-- [ ] **If a new version is bad:** Netlify → *Deploys* → choose the last good one → **Publish deploy**.
+- [ ] **If a new version is bad:** Cloudflare → Workers & Pages → shivayoganiketan → **Deployments** → choose the last good one → **Rollback**.
 - [ ] **Get told when the site is down:** add the website to a free uptime checker.
 - [ ] **Check the inbox** for the test message "WEBSITE TEST - please ignore" (sent 22 Dec 2026).
 
@@ -36,11 +37,11 @@ Most settings live in **one object**: `SITE` at the top of `src/app/components/S
 - [ ] Update the Sanity dashboard so the "Price list" field appears: `npm run deploy` in the `studio` folder.
 - [ ] Yogi Bhupesh to read the nine articles that carry his name.
 - [ ] Retreat prices: both Rishikesh retreats still say "On request".
-- [ ] Reviews on Home, About and Contact, and the numbers 450+ / 12 / 98%, came with the template. Replace them with real ones or remove them.
+- [ ] Reviews on Home, About and Contact, and the numbers 450+ / 98%, came with the template. Replace them with real ones or remove them.
 - [x] Six sample teachers: not real, removed from the website (22 Dec 2026).
 - [ ] Confirm the Rishikesh retreat prices (7 days USD 400 / 500, 15 days USD 650 / 850; taken from similar schools) and the opening hours (Mon–Sat 8:00–18:00).
-- [ ] **E-mail:** the domain has no mail (MX) record, so info@ and support@shivayoganiketan.com probably receive nothing. Set up a mailbox or forwarding.
-- [ ] **Cloudflare move:** settings are in `wrangler.jsonc` (Netlify: `netlify.toml`). `public/_redirects` may hold 301/302 lines only. Build command `npm run build`, deploy command `npx wrangler deploy`. Domain is registered at GoDaddy, DNS is at Netlify.
+- [ ] **E-mail:** info@shivayoganiketan.com cannot receive mail yet. Follow `Gmail_Email_Setup.md`.
+- [x] **Cloudflare move** done 22 Dec 2026; every push to `main` goes live by itself. Keep Netlify a few days, then delete that project. Settings are in `wrangler.jsonc` (Netlify: `netlify.toml`). `public/_redirects` may hold 301/302 lines only. Build command `npm run build`, deploy command `npx wrangler deploy`. Domain is registered at GoDaddy, DNS is at Cloudflare.
 - [ ] Photos: keep proof of the licence for each stock photo.
 - [ ] Links of the real Facebook, Instagram, X and YouTube pages (`SITE.social` in `SiteExtras.tsx`).
 
@@ -101,7 +102,7 @@ footer newsletter) goes through `submitForm()` and is delivered by **Web3Forms**
 
 ### 3. Real images
 - [x] *(2026-12-22)* Swap every `placeholder("…")` for a real `.webp`.
-- [ ] Give each **meaningful** image a descriptive `alt` (e.g. `alt="Students practising Hatha yoga on the rooftop shala in Tapovan, Rishikesh"`). Decorative textures can keep `alt=""`.
+- [ ] Give each **meaningful** image a descriptive `alt` (e.g. `alt="Students practising Hatha yoga on the rooftop shala in Muni Ki Reti, Rishikesh"`). Decorative textures can keep `alt=""`.
 - [ ] Keep each image under ~200 KB; hero images 1600–2000 px wide.
 
 ### 4. Social-share image (Open Graph)

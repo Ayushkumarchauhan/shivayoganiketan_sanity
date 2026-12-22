@@ -669,7 +669,7 @@ These components are imported into every page. Changing them changes the look ev
 | `<OutlinedButton label="…" />` | Bordered pill button |
 | `<ArrowCircleButton label="…" />` | Button with circular arrow (pink circle) |
 | `<StarRating />` | Five sage-green stars |
-| `<LeafIcon />` | Single leaf SVG |
+| `<LotusIcon />` | Single leaf SVG |
 | `<LogoSymbol />` | SVG lotus mark (used standalone) |
 
 ---

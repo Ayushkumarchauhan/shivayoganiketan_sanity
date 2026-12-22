@@ -55,7 +55,7 @@ function DiscountSection() {
               Reserve your 200-hour course at least one month ahead and pay USD 1200 instead of USD 1450. Vegetarian meals, accommodation and course materials are included.
             </p>
           </div>
-          <Link to="/prices" className="btn btn-sage self-start">
+          <Link to="/fees-and-registration" className="btn btn-sage self-start">
             Find Out More
           </Link>
         </div>

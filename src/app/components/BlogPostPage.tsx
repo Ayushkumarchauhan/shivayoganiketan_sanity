@@ -1,6 +1,6 @@
 import { Check, Facebook, Link as LinkIcon, Share2, Twitter } from "lucide-react";
 import { ArticleCard } from "./Kit";
-import { submitForm, Honeypot, FormError, usePageMeta, useJsonLd, absUrl, SITE } from "./SiteExtras";
+import { submitForm, Honeypot, FormError, CheckedField, usePageMeta, useJsonLd, absUrl, SITE } from "./SiteExtras";
 import NotFoundPage from "./NotFoundPage";
 import { useState, useMemo } from "react";
 import { useCms } from "../cms/useCms";
@@ -9,6 +9,8 @@ import { RichText } from "../cms/RichText";
 import type { PortableTextBlock } from "@portabletext/react";
 import { useParams, Link } from "react-router";
 import { initialsAvatar, LCP } from "./imagePlaceholder";
+import imgPortrait from "../../assets/site/yogi-bhupesh.webp";
+import imgFace from "../../assets/site/yogi-bhupesh-face.webp";
 import { POST_IMAGES } from "./siteImages";
 
 import imgTexture from "../../assets/site/texture-soft.webp";
@@ -17,6 +19,9 @@ import imgOverlay1 from "../../assets/site/texture-soft.webp";
 
 // ─── Built-in articles (original texts) — used only when Sanity cannot be reached ─
 const AUTHOR = "Yogi Bhupesh";
+// The founder has a photo; any other writer gets a circle with initials.
+const authorPhoto = (name: string) => (name === AUTHOR ? imgFace : initialsAvatar(name));
+const authorPortrait = (name: string) => (name === AUTHOR ? imgPortrait : initialsAvatar(name));
 const BLOG_POSTS: Post[] = articles.map((a, i) => ({
   id: i + 1, slug: a.slug, category: a.category, title: a.title, excerpt: a.excerpt, body: a.body as unknown as PortableTextBlock[],
   author: AUTHOR, date: "December 22, 2026", publishedAt: "2026-12-22", readTime: "2 min read",
@@ -25,7 +30,7 @@ const BLOG_POSTS: Post[] = articles.map((a, i) => ({
 // ─── Social share buttons ─────────────────────────────────────────────────────
 function SocialShare({ direction = "row" }: { direction?: "row" | "col" }) {
   const cls = `flex ${direction === "col" ? "flex-col" : "flex-row"} gap-2`;
-  const btn = "icon-btn !w-11 !h-11 !bg-[#fae1fb] hover:!bg-[#c3dbc5] text-[#151515]";
+  const btn = "icon-btn !w-11 !h-11 !bg-[#c3dbc5] hover:!bg-[#a8d0ac] text-[#151515]";
   const [copied, setCopied] = useState(false);
   const url = typeof window !== "undefined" ? window.location.href : "";
   const title = typeof document !== "undefined" ? document.title : "";
@@ -65,7 +70,7 @@ function AuthorCard({ name, bio }: { name: string; bio: string }) {
   return (
     <div className="bg-white rounded-[20px] overflow-hidden flex flex-col sm:flex-row gap-0">
       <div className="relative sm:w-[200px] lg:w-[240px] h-[180px] sm:h-auto shrink-0">
-        <img src={initialsAvatar(name)} alt={name} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
+        <img src={authorPortrait(name)} alt={name} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
       </div>
       <div className="flex flex-col gap-4 p-6 lg:p-8 justify-center flex-1">
         <div className="flex flex-col gap-1">
@@ -119,10 +124,10 @@ function LeaveReply() {
       ) : (
         <form onSubmit={onSubmit} className="form-grid">
           <div className="form-grid form-2">
-            <input required placeholder="Your Name" aria-label="Your Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="field" />
-            <input required type="email" placeholder="Your Email" aria-label="Your Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="field" />
+            <CheckedField required placeholder="Your Name" aria-label="Your Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="field" />
+            <CheckedField required type="email" placeholder="Your Email" aria-label="Your Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="field" />
           </div>
-          <textarea required rows={6} placeholder="Your comment..." aria-label="Your comment" value={form.comment} onChange={(e) => setForm({ ...form, comment: e.target.value })} className="field" />
+          <CheckedField area required rows={6} placeholder="Your comment..." aria-label="Your comment" value={form.comment} onChange={(e) => setForm({ ...form, comment: e.target.value })} className="field" />
           <Honeypot />
           <FormError message={sendError} />
           <button type="submit" disabled={sending} className="btn btn-sage justify-self-start">
@@ -144,7 +149,7 @@ function HeroVariant1({ post }: { post: Post }) {
         <div className="relative z-10 flex flex-col items-center gap-8 lg:gap-10 px-5 sm:px-10 pt-10 lg:pt-14 pb-0">
           {/* Category + title + meta */}
           <div className="flex flex-col items-center gap-4 lg:gap-6 max-w-[900px] text-center">
-            <span className="tag tag-white">
+            <span className="tag">
               {post.category}
             </span>
             <h1 className="t-h1-long text-[#151515]">
@@ -154,7 +159,7 @@ function HeroVariant1({ post }: { post: Post }) {
             {/* Author + date */}
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
               <div className="flex items-center gap-3">
-                <img loading="eager" decoding="async" src={initialsAvatar(post.author)} alt={post.author} className="w-10 h-10 rounded-full object-cover" />
+                <img loading="eager" decoding="async" src={authorPhoto(post.author)} alt={post.author} className="w-10 h-10 rounded-full object-cover" />
                 <span className="t-h5 text-[#151515]">{post.author}</span>
               </div>
               <span className="t-h5 text-[#434a4a]">{post.date}</span>
@@ -186,7 +191,7 @@ function HeroVariant2({ post }: { post: Post }) {
 
         {/* Centered content */}
         <div className="relative z-10 flex flex-col items-center gap-5 lg:gap-6 px-6 sm:px-10 lg:px-[120px] py-16 lg:py-[80px] w-full text-center">
-          <span className="tag tag-white">
+          <span className="tag">
             {post.category}
           </span>
           <h1 className="t-h1-long text-white max-w-[1000px]">
@@ -195,7 +200,7 @@ function HeroVariant2({ post }: { post: Post }) {
           {post.excerpt && <p className="t-lead text-white max-w-[680px]">{post.excerpt}</p>}
           <div className="flex items-center gap-6 flex-wrap justify-center">
             <div className="flex items-center gap-3">
-              <img loading="eager" decoding="async" src={initialsAvatar(post.author)} alt={post.author} className="w-10 h-10 rounded-full object-cover" />
+              <img loading="eager" decoding="async" src={authorPhoto(post.author)} alt={post.author} className="w-10 h-10 rounded-full object-cover" />
               <span className="t-h5 text-white">{post.author}</span>
             </div>
             <span className="t-h5 text-white">{post.date}</span>
@@ -214,7 +219,7 @@ type Post = {
   img?: string; imgAlt?: string; body?: PortableTextBlock[]; authorBio?: string; excerpt?: string; publishedAt?: string;
   seo?: { metaTitle?: string; metaDescription?: string };
 };
-const DEFAULT_AUTHOR_BIO = "Yogi Bhupesh is the founder and owner of Shiva Yoga Niketan in Tapovan, Rishikesh. He writes about yoga, meditation and simple daily practice.";
+const DEFAULT_AUTHOR_BIO = "Yogi Bhupesh is the founder and owner of Shiva Yoga Niketan in Muni Ki Reti, Rishikesh. He writes about yoga, meditation and simple daily practice.";
 
 function usePostList(): Post[] {
   const { posts } = useCms();
@@ -295,7 +300,7 @@ function BlogPost({ slug, posts }: { slug: string; posts: Post[] }) {
                 {/* Author mini-card */}
                 <div className="bg-white rounded-[20px] overflow-hidden flex flex-col">
                   <div className="relative h-[180px]">
-                    <img src={initialsAvatar(post.author)} alt={post.author} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
+                    <img src={authorPortrait(post.author)} alt={post.author} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
                   </div>
                   <div className="p-5 flex flex-col gap-3">
                     <div>

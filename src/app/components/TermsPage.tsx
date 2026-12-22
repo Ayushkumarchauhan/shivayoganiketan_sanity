@@ -49,7 +49,7 @@ const SECTIONS: LegalSection[] = [
     id: "contact",
     heading: "Contact Us",
     paras: [
-      "Questions about these Terms & Conditions can be sent to info@shivayoganiketan.com or to Shiva Yoga Niketan, Laxman Jhula Road, Tapovan, Rishikesh, Uttarakhand 249192, India.",
+      "Questions about these Terms & Conditions can be sent to info@shivayoganiketan.com or to Shiva Yoga Niketan, Yog Niketan, Muni Ki Reti, P.O. Shivanand Nagar, Rishikesh, Uttarakhand 249192, India.",
     ],
   },
 ];

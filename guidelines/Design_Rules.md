@@ -31,27 +31,28 @@ One `<h1>` per page, then h2, then h3, without skipping. Nothing is smaller than
 |---|---|
 | `PageHero`, `PhotoCard`, `TeacherCard`, `ArticleCard`, `CardRow`, `PrevNext`, `BookingBox`, `DatePicker`, `TimePicker` | `Kit.tsx` |
 | `SelectMenu`, `SectionBadge`, `GreenButton`, `OutlinedButton`, `ArrowCircleButton`, menu, footer | `ZenShared.tsx` |
-| `TextField`, `FaqSection`, `PrimaryButton`, form sending | `SiteExtras.tsx` |
+| `TextField`, `CheckedField`, `FaqSection`, `PrimaryButton`, form sending | `SiteExtras.tsx` |
 
 - Buttons: `btn` plus `btn-teal` (send a form), `btn-sage` (normal), `btn-outline` (second choice) or `btn-white` (with the arrow circle).
-- Round icon buttons: `icon-btn`. Tags: `tag`, on photos `tag tag-photo`. Fields: `field`.
+- Round icon buttons: `icon-btn`. Tags: `tag` (lilac, small corners; the same on photos). Lilac is never used for a button, green never for a tag.
+- Fields: `CheckedField` or `TextField`, never a bare `<input>`, so mistakes get a message.
 - Never use `<input type="date">`, `<input type="time">` or `<select>`: every browser draws its own. Use the pickers above.
 - Icons come from `lucide-react`: 18 px in buttons and text, 20 px in round buttons and lists, 28 px in the phone menu.
 - Every button must lead somewhere. `GreenButton` and the others need a `to`.
 
 ## Logo colours
 
-Mark: `#df6a00` (centre) → `#cf5b00` → `#ad4400` → `#7f2d00` (outer leaves). Words: `#b54a00` → `#7f2d00`. The words stay in the darker half so they can be read on cream.
+Mark: `#ff1a05` (centre) → `#e0170c` → `#6b1f1d` (outer leaves). Words: `#5a1a19`. These are the original colours; saffron was tried on 22 December 2026 and taken back.
 If the logo changes, also redo `favicon.ico`, `favicon-48.png`, `favicon-192.png`, `apple-touch-icon.png` and `og-cover.jpg`, and raise the `?v=` number in `index.html` and `SiteExtras.tsx`.
 
 ## Movement
 
 0.2 s for colours, 0.3 s for things that open, 0.5 s for photos and panels. Visitors who switch on "reduce motion" see none.
-`SmoothScroll.tsx` is not to be changed. The page's own scroll bar is hidden; lists in dropdowns use `scroll-soft`.
+`SmoothScroll.tsx` is not to be changed. The page's own scroll bar is hidden; lists in dropdowns use `ScrollList` (its bar stays visible, also on phones).
 
 ## Accessibility (WCAG 2.2 AA)
 
 - Text on cream or white: `#151515`, `#434a4a` or `#074240`. The muted `#8b8a82` is for lines only, never for text.
 - Every field has a name (`aria-label` or a visible label); every picture has `alt` (empty when it is only decoration).
 - Everything works with Tab, Enter, Esc and the arrow keys. Touch targets are about 44 px.
-- Moving rows have a pause button.
+- Moving rows stop under the mouse, a finger or the keyboard (the pause button was removed on request).

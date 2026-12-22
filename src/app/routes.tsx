@@ -1,4 +1,4 @@
-import { Outlet, useNavigation, type RouteObject } from "react-router";
+import { Outlet, redirect, useNavigation, type RouteObject } from "react-router";
 import { useEffect, useState } from "react";
 import { Navbar, Footer } from "./components/ZenShared";
 import { RouteHead, CookieBanner, StickyMobileCTA, SkipLink } from "./components/SiteExtras";
@@ -227,8 +227,11 @@ export const routes: RouteObject[] = [
       { path: "blog/:slug",       lazy: lazy("blogPost") },
       { path: "retreats",         lazy: lazy("retreats") },
       { path: "retreats/:slug",   lazy: lazy("retreat") },
-      { path: "prices",           lazy: lazy("prices") },
-      { path: "appointment",      lazy: lazy("appointment") },
+      { path: "fees-and-registration", lazy: lazy("prices") },
+      { path: "application-form", lazy: lazy("appointment") },
+      // Old addresses (also in public/_redirects).
+      { path: "prices",           loader: ({ request }) => redirect("/fees-and-registration" + new URL(request.url).search) },
+      { path: "appointment",      loader: ({ request }) => redirect("/application-form" + new URL(request.url).search) },
       { path: "thank-you",        lazy: lazy("thankYou") },
       { path: "privacy",          lazy: lazy("privacy") },
       { path: "terms",            lazy: lazy("terms") },

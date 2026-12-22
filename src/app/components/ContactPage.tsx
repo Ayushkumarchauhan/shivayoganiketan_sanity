@@ -10,7 +10,6 @@ import { ArrowCircleButton, SectionBadge, StarRating } from "./ZenShared";
 import { PageHero } from "./Kit";
 import { FaqSection, TextField, PrimaryButton, SITE, submitForm, Honeypot, FormError, type Faq } from "./SiteExtras";
 
-const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
 // ─── CONTACT HERO ─────────────────────────────────────────────────────────────
 
@@ -54,13 +53,14 @@ function ContactInfoSection() {
                 Address:
               </p>
               <a
-                href={mapsUrl(SITE.mapQuery)}
+                href={`https://www.google.com/maps/search/?api=1&query=${SITE.mapQuery}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="t-body text-[#434a4a] hover:text-[#074240] transition-colors"
               >
-                <p>Laxman Jhula Road, Tapovan</p>
-                <p>Rishikesh, Uttarakhand 249192</p>
+                <p>Yog Niketan, Muni Ki Reti</p>
+                <p>P.O. Shivanand Nagar, Rishikesh</p>
+                <p>Uttarakhand 249192</p>
                 <p>India</p>
               </a>
             </div>
@@ -183,7 +183,7 @@ function TeamSection() {
 
 const CONTACT_FAQS: Faq[] = [
   { q: "How quickly will I hear back after enquiring?", a: "We reply to every enquiry within one business day, and usually much sooner. For urgent questions, message us on WhatsApp for a same-day response." },
-  { q: "Where exactly are you located?", a: "We are in Tapovan, on Laxman Jhula Road in Rishikesh, Uttarakhand — the heart of India's yoga capital, a short walk from the Ganges." },
+  { q: "Where exactly are you located?", a: "We are at Yog Niketan in Muni Ki Reti, Rishikesh (P.O. Shivanand Nagar, Uttarakhand 249192), close to the Ganges." },
   { q: "Do I need prior experience to join a course?", a: "Not at all. Our beginner course is designed for newcomers, while our 200-hour trainings welcome both first-timers and experienced practitioners." },
   { q: "What is included in the course fee?", a: "Fees include tuition, course materials, private accommodation and three vegetarian meals a day. Full inclusions are listed on each program page." },
   { q: "How do I secure my place?", a: "Complete the application form and pay the USD 200 registration fee. Once received, we confirm your spot and send joining details and travel guidance." },
@@ -192,22 +192,11 @@ const CONTACT_FAQS: Faq[] = [
 function AskQuestionSection() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
   const [loading, setLoading] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
 
-  const validate = () => {
-    const e: typeof errors = {};
-    if (!formData.name.trim()) e.name = "Please enter your name.";
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(formData.email)) e.email = "Please enter a valid email address.";
-    if (formData.message.trim().length < 10) e.message = "Please add a little more detail (10+ characters).";
-    setErrors(e);
-    return Object.keys(e).length === 0;
-  };
-
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!validate()) return;
     const bot = (e.currentTarget.elements.namedItem("botcheck") as HTMLInputElement | null)?.checked;
     setLoading(true);
     setSendError(null);
@@ -251,7 +240,7 @@ function AskQuestionSection() {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 lg:gap-5 w-full">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4 lg:gap-5 w-full">
             {/* Name + Email row */}
             <div className="flex flex-col sm:flex-row gap-4 lg:gap-5">
               <div className="flex-1">
@@ -260,8 +249,7 @@ function AskQuestionSection() {
                   value={formData.name}
                   onChange={(v) => setFormData({ ...formData, name: v })}
                   placeholder="Your full name"
-                  error={errors.name}
-                  success={!!formData.name && !errors.name}
+                  success autoComplete="name"
                 />
               </div>
               <div className="flex-1">
@@ -270,8 +258,7 @@ function AskQuestionSection() {
                   value={formData.email}
                   onChange={(v) => setFormData({ ...formData, email: v })}
                   placeholder="your@email.com"
-                  error={errors.email}
-                  success={!!formData.email && !errors.email}
+                  success autoComplete="email"
                 />
               </div>
             </div>
@@ -282,7 +269,7 @@ function AskQuestionSection() {
               value={formData.message}
               onChange={(v) => setFormData({ ...formData, message: v })}
               placeholder="Write your message here..."
-              error={errors.message}
+              minText={10}
             />
 
             <Honeypot />

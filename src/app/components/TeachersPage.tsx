@@ -1,4 +1,5 @@
 import { BookingBox, PageHero, TeacherCard } from "./Kit";
+import { SectionBadge } from "./ZenShared";
 import { useCms } from "../cms/useCms";
 import { initialsAvatar } from "./imagePlaceholder";
 import { TEACHER_IMAGES } from "./siteImages";
@@ -8,7 +9,7 @@ const imgTeacher2 = TEACHER_IMAGES["gokul-bisht"];
 const imgTeacher3 = TEACHER_IMAGES["shashank-badoni"];
 const imgTeacher4 = TEACHER_IMAGES["gopal"];
 import imgApptPhoto from "../../assets/site/teachers-appointment.webp";
-const imgFounder = initialsAvatar("Yogi Bhupesh"); // TODO: owner to supply the real portrait
+import imgFounder from "../../assets/site/yogi-bhupesh.webp";
 
 
 
@@ -87,7 +88,7 @@ function FounderSection() {
           <div className="w-full aspect-square lg:aspect-[4/5] rounded-[20px] overflow-hidden">
             <img
               src={imgFounder}
-              alt="Yogi Bhupesh"
+              alt="Yogi Bhupesh, founder of Shiva Yoga Niketan, greeting with folded hands"
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover object-top"
@@ -151,7 +152,7 @@ export default function TeachersPage() {
     : TEACHERS;
   return (
     <div>
-      <PageHero long title={<>Professional <span className="accent">Yoga Teachers</span> in Rishikesh, India</>} image={imgHeroPhoto} imageAlt="Two women meditating side by side">
+      <PageHero long above={<SectionBadge text="Our Teachers" />} title={<>Professional <span className="accent">Yoga Teachers</span> in Rishikesh, India</>} image={imgHeroPhoto} imageAlt="Two women meditating side by side">
         <p className="t-lead text-[#434a4a] max-w-[480px]">
           &ldquo;All our trainers are true masters, each with 20 to 50 years of experience in teaching yoga. They guide you in a flexible, supportive environment and offer their full attention to every student.&rdquo;
         </p>

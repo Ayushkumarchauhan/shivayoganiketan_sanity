@@ -5,7 +5,7 @@ import type { PortableTextBlock } from "@portabletext/react";
 import { useParams, Link, useNavigate } from "react-router";
 import { CalendarDays, MapPin } from "lucide-react";
 import { DatePicker, PageHero, PrevNext, TimePicker } from "./Kit";
-import { SITE, submitForm, Honeypot, FormError, usePageMeta, useJsonLd, absUrl } from "./SiteExtras";
+import { SITE, submitForm, Honeypot, FormError, CheckedField, usePageMeta, useJsonLd, absUrl } from "./SiteExtras";
 import NotFoundPage from "./NotFoundPage";
 import { SelectMenu } from "./ZenShared";
 import { RETREAT_IMAGES } from "./siteImages";
@@ -204,14 +204,13 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
     url: absUrl(`/retreats/${retreat.slug}`),
   });
 
+  // Retreats in Rishikesh are at the school, unless Sanity gives another address.
+  const venue = retreat.venueAddress || (retreat.location.startsWith("Rishikesh") ? `${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.postal}` : "");
+
   const [form, setForm] = useState({ name: "", phone: "", email: "", retreat: "", date: "", time: "" });
 
   const onBook = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!form.name.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email)) {
-      setSendError("Please enter your name and a valid email address.");
-      return;
-    }
     const bot = (e.currentTarget.elements.namedItem("botcheck") as HTMLInputElement | null)?.checked;
     setSending(true); setSendError(null);
     const res = await submitForm("Retreat booking", { ...form, retreat: form.retreat || retreat.slug, botcheck: bot });
@@ -301,8 +300,8 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
               <div className="flex flex-col gap-1">
                 <span className="t-body text-[#434a4a]">{retreat.venueName || retreat.location}</span>
                 <span className="t-body text-[#434a4a] whitespace-pre-line">
-                  {retreat.venueAddress || "Full venue address is shared on booking."}<br />
-                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(retreat.venueAddress || retreat.location)}`} target="_blank" rel="noopener noreferrer" className="link tap">Open in Google Maps</a>
+                  {venue || "Full venue address is shared on booking."}<br />
+                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue ? (retreat.venueAddress || `${SITE.name} Muni Ki Reti Rishikesh`) : retreat.location)}`} target="_blank" rel="noopener noreferrer" className="link tap">Open in Google Maps</a>
                 </span>
               </div>
               {[
@@ -368,17 +367,17 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
             </div>
 
             {/* Form fields */}
-            <form onSubmit={onBook} noValidate className="form-grid">
-              <input
+            <form onSubmit={onBook} className="form-grid">
+              <CheckedField
                 type="text"
-                name="name" autoComplete="name"
+                required name="name" autoComplete="name"
                 value={form.name}
                 onChange={handleChange}
                 placeholder="Your Name" aria-label="Your Name"
                 className="field"
               />
               <div className="form-grid form-2">
-                <input
+                <CheckedField
                   type="tel"
                   name="phone" autoComplete="tel"
                   value={form.phone}
@@ -386,9 +385,9 @@ function RetreatDetail({ slug, retreats }: { slug: string; retreats: RetreatData
                   placeholder="Your Phone" aria-label="Your Phone"
                   className="field"
                 />
-                <input
+                <CheckedField
                   type="email"
-                  name="email" autoComplete="email"
+                  required name="email" autoComplete="email"
                   value={form.email}
                   onChange={handleChange}
                   placeholder="Your Email" aria-label="Your Email"

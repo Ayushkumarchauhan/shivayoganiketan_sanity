@@ -275,10 +275,9 @@
   .article > :is(figure, blockquote, div) + :not(h2, h3) { margin-top: clamp(1.75rem, 1.5rem + 1vw, 2.5rem); }
 
   /* ── Tags ── */
-  .tag       { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; padding: 4px 12px; border-radius: 20px; background: #c3dbc5; color: #151515;
+  /* Labels only: lilac and square-cornered, so they never look like the green, round buttons. */
+  .tag       { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; padding: 4px 10px; border: 1px solid #e3b8e6; border-radius: 6px; background: #fae1fb; color: #074240;
                font-family: 'Lato', sans-serif; font-size: 0.75rem; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; }
-  .tag-white { background: #fff; }
-  .tag-photo { background: rgba(7, 42, 40, .72); color: #fcff91; border: 1px solid rgba(252, 255, 145, .7); text-align: right; }
 
   /* ── Buttons ── */
   .btn       { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 26px; border: 1px solid transparent; border-radius: 9999px;
@@ -293,7 +292,8 @@
   .btn-outline:hover:not(:disabled) { background: #151515; color: #fff; }
   .btn-white { background: #fff; color: #151515; padding-block: 4px; padding-right: 6px; }
   .btn-white:hover:not(:disabled) { background: #c3dbc5; }
-  .btn-white > i { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: #fae1fb; }
+  .btn-white > i { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: #c3dbc5; transition: background-color .2s; }
+  .btn-white:hover:not(:disabled) > i { background: #fff; }
   .icon-btn  { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: #151515; cursor: pointer; transition: background-color .2s, color .2s; }
   .icon-btn:hover { background: #c3dbc5; }
   .icon-btn-sage { background: #c3dbc5; }
@@ -305,7 +305,7 @@
   button.field { cursor: pointer; }
   .field:focus, .field:focus-visible, .field[aria-expanded="true"] { border-color: #074240; box-shadow: 0 0 0 3px rgba(7, 66, 64, .14); outline: none; }
   .field::placeholder, .field-hint { color: rgba(67, 74, 74, .85); opacity: 1; }
-  .field[aria-invalid="true"] { border-color: #b23b2e; }
+  .field[aria-invalid="true"] { border-color: #96281b; }
   textarea.field { border-radius: 20px; resize: vertical; min-height: 130px; }
   .field-label { font-family: 'Lato', sans-serif; font-size: 0.875rem; line-height: 1.5; color: #151515; }
   .form-grid { display: grid; gap: 14px; }
@@ -326,8 +326,3 @@
 }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
-.scroll-soft::-webkit-scrollbar { width: 6px; }
-.scroll-soft::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
-.scroll-soft::-webkit-scrollbar-thumb { background: #c3dbc5; border-radius: 9999px; }
-.scroll-soft::-webkit-scrollbar-thumb:hover { background: #074240; }
-@supports not selector(::-webkit-scrollbar) { .scroll-soft { scrollbar-width: thin; scrollbar-color: #c3dbc5 transparent; } }

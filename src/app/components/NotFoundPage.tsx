@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router";
 import { PrimaryButton, usePageMeta } from "./SiteExtras";
-import { LeafIcon } from "./ZenShared";
+import { LotusIcon } from "./ZenShared";
 
 // An item that was removed or renamed in Sanity gets its own message and a link to the full list.
 const MISSING: Record<string, { title: string; body: string; to: string; label: string }> = {
@@ -26,7 +26,7 @@ export default function NotFoundPage() {
           {/* Centered illustration — brand leaf mark in a soft sage disc */}
           <div className="relative w-[150px] h-[150px] lg:w-[200px] lg:h-[200px] rounded-full bg-[#c3dbc5]/40 flex items-center justify-center">
             <div className="w-[104px] h-[104px] lg:w-[140px] lg:h-[140px] rounded-full bg-white flex items-center justify-center shadow-[0_16px_40px_rgba(7,66,64,0.10)]">
-              <LeafIcon size={56} color="#074240" />
+              <LotusIcon size={56} color="#074240" />
             </div>
             <span className="t-h2 absolute -bottom-2 text-[#074240]/25 select-none">
               404
@@ -50,8 +50,8 @@ export default function NotFoundPage() {
               { to: "/", label: "Home" },
               { to: "/programs", label: "Programs" },
               { to: "/retreats", label: "Retreats" },
-              { to: "/teachers", label: "Teachers" },
-              { to: "/contact", label: "Contact" },
+              { to: "/teachers", label: "Our Teachers" },
+              { to: "/contact", label: "Contact Us" },
             ].map((l) => (
               <Link key={l.to} to={l.to} className="tap hover:text-[#074240] transition-colors">
                 {l.label}

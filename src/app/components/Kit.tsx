@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useCms } from "../cms/useCms";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock } from "lucide-react";
 import { LCP } from "./imagePlaceholder";
-import { SelectMenu } from "./ZenShared";
+import { ScrollList, SelectMenu } from "./ZenShared";
+import { CheckedField } from "./SiteExtras";
 import svgPaths from "../../imports/svg-qtx3rc5tzi";
 import imgTexture from "../../assets/site/texture-soft.webp";
 
@@ -79,7 +80,7 @@ export function PhotoCard({ to, title, image, tags = [], info = [], description,
           {title}
         </h3>
         <div className="flex flex-col items-end gap-2">
-          {tags.filter(Boolean).map((t) => <span key={t} className="tag tag-photo">{t}</span>)}
+          {tags.filter(Boolean).map((t) => <span key={t} className="tag">{t}</span>)}
         </div>
       </div>
 
@@ -101,13 +102,11 @@ export function PhotoCard({ to, title, image, tags = [], info = [], description,
 }
 
 // ─── CARD ROW — slowly moving row of cards with arrows; swipe on phones ────────
+// It stops while the mouse, a finger or the keyboard is on it, and never moves for
+// visitors who switched on "reduce motion".
 export function CardRow({ label, children }: { label: string; children: (duplicate: boolean) => React.ReactNode }) {
   const track = useRef<HTMLDivElement>(null);
   const paused = useRef(false);
-  const [stopped, setStopped] = useState(false); // the visitor pressed pause
-  const stoppedRef = useRef(false);
-  stoppedRef.current = stopped;
-  const still = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pos = useRef(0);
   const SPEED = 0.55; // px per frame
 
@@ -116,7 +115,7 @@ export function CardRow({ label, children }: { label: string; children: (duplica
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let onScreen = false, raf = 0;
     const tick = () => {
-      if (!paused.current && !stoppedRef.current) {
+      if (!paused.current) {
         const half = (el.scrollWidth - parseFloat(getComputedStyle(el).paddingLeft)) / 2;
         pos.current = (pos.current + SPEED) % half;
         el.scrollLeft = pos.current;
@@ -168,13 +167,6 @@ export function CardRow({ label, children }: { label: string; children: (duplica
       <button type="button" onClick={() => step(-1)} aria-label="Previous" className={`${arrow} left-1 sm:left-3`}><ArrowLeft size={20} /></button>
       <button type="button" onClick={() => step(1)} aria-label="Next" className={`${arrow} right-1 sm:right-3`}><ArrowRight size={20} /></button>
       </div>
-      {!still && (
-        <div className="flex justify-center pt-5">
-          <button type="button" onClick={() => setStopped(!stopped)} aria-label={stopped ? "Start the moving cards" : "Pause the moving cards"} className="icon-btn !h-11 !w-11">
-            {stopped ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
-          </button>
-        </div>
-      )}
     </div>
   );
 }
@@ -323,7 +315,7 @@ export function DatePicker({
             <button type="button" aria-label="Next month" disabled={!canNext} onClick={() => { setFocusDay(null); setShown(new Date(year, month + 1, 1)); }} className={`${cell} w-10 h-10 enabled:hover:bg-[#c3dbc5] ${view === "days" ? "" : "invisible"}`}><ChevronRight size={20} /></button>
           </div>
 
-          <div ref={grid} data-lenis-prevent className={view === "years" ? "scroll-soft max-h-[264px] overflow-y-auto pr-1" : ""}>
+          <ScrollList listRef={grid} data-lenis-prevent className={view === "years" ? "" : "!max-h-none !overflow-visible !pr-0"}>
             {view === "days" && (
               <div className="grid grid-cols-7 gap-y-1 justify-items-center">
                 {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => <span key={d} aria-hidden="true" className="t-note py-1 text-[#434a4a]">{d}</span>)}
@@ -354,7 +346,7 @@ export function DatePicker({
                 ))}
               </div>
             )}
-          </div>
+          </ScrollList>
 
           {current && (
             <button type="button" onClick={() => { setOwn(""); onChange?.(""); close(); }} className="link t-small mt-3">Clear date</button>
@@ -395,15 +387,15 @@ export function BookingBox({ full = false, button = "Book Now", buttonClass = "b
   const [f, setF] = useState({ name: "", mobile: "", email: "", retreat: "", date: "", time: "" });
   const set = (k: keyof typeof f) => (v: string) => setF((p) => ({ ...p, [k]: v }));
   const input = (k: "name" | "mobile" | "email", label: string, type: string, auto: string) => (
-    <input type={type} name={k} autoComplete={auto} aria-label={label} placeholder={label} value={f[k]} onChange={(e) => set(k)(e.target.value)} className="field" />
+    <CheckedField type={type} name={k} autoComplete={auto} aria-label={label} placeholder={label} value={f[k]} onChange={(e) => set(k)(e.target.value)} className="field" />
   );
   return (
     <form
-      noValidate className="form-grid w-full"
+      className="form-grid w-full"
       onSubmit={(e) => {
         e.preventDefault();
         const wishes = [f.retreat && `Retreat: ${f.retreat}`, f.date && `Preferred date: ${f.date}`, f.time && `Preferred time: ${f.time}`].filter(Boolean).join("\n");
-        navigate("/appointment", { state: { typed: { name: f.name, mobile: f.mobile, email: f.email, message: wishes } } });
+        navigate("/application-form", { state: { typed: { name: f.name, mobile: f.mobile, email: f.email, message: wishes } } });
       }}
     >
       {input("name", "Your Name", "text", "name")}

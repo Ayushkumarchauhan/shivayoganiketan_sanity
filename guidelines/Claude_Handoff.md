@@ -289,7 +289,7 @@ import {
   OutlinedButton,
   ArrowCircleButton,
   StarRating,
-  LeafIcon,
+  LotusIcon,
   LogoSymbol,
 } from "./ZenShared";
 ```
@@ -303,7 +303,7 @@ import {
 | `<OutlinedButton label="..." />`    | `label`                           | Border pill button with arrow                        |
 | `<ArrowCircleButton label="..." />` | `label`, `bg?: string`            | White pill with lavender arrow circle                |
 | `<StarRating />`                    | none                              | Five sage-green stars SVG                            |
-| `<LeafIcon />`                      | `size?: number`, `color?: string` | Leaf SVG                                             |
+| `<LotusIcon />`                      | `size?: number`, `color?: string` | Leaf SVG                                             |
 | `<LogoSymbol />`                    | `size?: number`, `color?: string` | Brand lotus mark SVG                                 |
 
 ### Navbar navigation data (in ZenShared.tsx, ~line 102)

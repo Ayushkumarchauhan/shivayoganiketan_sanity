@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useState, useEffect, useMemo, useRef, useId, useSyncExternalStore } from "react";
 import { Link, useLocation } from "react-router";
 import { Check, AlertCircle, ChevronDown, ArrowRight, MessageCircle } from "lucide-react";
 
@@ -12,7 +12,7 @@ import { Check, AlertCircle, ChevronDown, ArrowRight, MessageCircle } from "luci
 // (validation red / success teal) — semantic states, not new brand colours.
 // ═══════════════════════════════════════════════════════════════════════════════
 
-const ERROR_COLOR = "#b23b2e"; // semantic validation state only
+const ERROR_COLOR = "#96281b"; // semantic validation state only
 const SUCCESS_COLOR = "#074240"; // reuses brand teal
 
 // ─── SITE CONSTANTS (edit these in one place) ──────────────────────────────────
@@ -21,12 +21,12 @@ export const SITE = {
   url: "https://www.shivayoganiketan.com",
   phone: "+91-7455855666",
   email: "info@shivayoganiketan.com",
-  street: "Laxman Jhula Road, Tapovan",
+  street: "Yog Niketan, Muni Ki Reti, P.O. Shivanand Nagar",
   city: "Rishikesh",
   region: "Uttarakhand",
   postal: "249192",
   country: "IN",
-  mapQuery: "Shiva+Yoga+Niketan,+Tapovan,+Rishikesh,+Uttarakhand",
+  mapQuery: "Shiva+Yoga+Niketan+Muni+Ki+Reti+Rishikesh",
   // 1200×630 social-share image. Upload the file to /public/og-cover.jpg (see Manual_Launch_Tasks.md).
   ogImage: "https://www.shivayoganiketan.com/og-cover.jpg",
   // Replace with your real GA4 Measurement ID before launch (e.g. "G-AB12CD34EF").
@@ -37,8 +37,8 @@ export const SITE = {
   whatsapp: "917455855666",
   // Human-friendly phone display.
   phoneDisplay: "+91 74558 55666",
-  // Approximate map coordinates for Tapovan, Rishikesh — refine with your exact pin.
-  geo: { lat: 30.1290, lng: 78.3234 },
+  // The pin of the school's own Google Maps listing (22 December 2026).
+  geo: { lat: 30.1198583, lng: 78.3031333 },
   // Opening hours in schema.org format.
   openingHours: ["Mo-Sa 08:00-18:00"],
   // Social profiles. Generic homepages ("https://facebook.com") are treated as placeholders and
@@ -104,6 +104,115 @@ export async function submitForm(formName: string, data: Record<string, string |
 /** Hidden honeypot field — bots fill it, humans don't. Web3Forms discards submissions where it is checked. */
 export function Honeypot() {
   return <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 0a · FIELD CHECKS — one set of rules for every form.
+//      The format is checked here. Whether an address or number really exists can
+//      only be known by writing to it.
+// ═══════════════════════════════════════════════════════════════════════════════
+const EMAIL = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/;
+
+/** What is wrong with a value, in words for the visitor. "" = nothing. */
+export function fieldProblem(type: string, value: string, required = false, minText = 0): string {
+  const v = value.trim();
+  if (!v) {
+    if (!required) return "";
+    return type === "email" ? "Please enter your email address." : type === "tel" ? "Please enter your phone number." : "Please fill in this field.";
+  }
+  if (type === "email") {
+    if (!v.includes("@")) return "The @ sign is missing, e.g. name@gmail.com.";
+    if (!EMAIL.test(v) || v.includes("..") || /^\.|\.@/.test(v)) return "This email address isn’t complete, e.g. name@gmail.com.";
+    if (/\.(con|cmo|ocm|vom|xom|coom)$/i.test(v)) return "Please check the ending: did you mean .com?";
+  }
+  if (type === "tel") {
+    if (/[^\d\s()+.-]/.test(v) || v.lastIndexOf("+") > 0) return "Please use numbers only, e.g. +91 98765 43210.";
+    const plus = v.startsWith("+") || v.startsWith("00");
+    const digits = v.replace(/\D/g, "").replace(/^00/, "");
+    if (digits.length < 8) return "This number is too short. Please check it.";
+    if (digits.length > 15) return "This number is too long. Please check it.";
+    if (/^(\d)\1+$/.test(digits)) return "Please enter a real phone number.";
+    if (digits.startsWith("91") && plus && digits.length !== 12) return "An Indian number has 10 digits after +91.";
+    if (!plus && !/^(?:91|0)?[6-9]\d{9}$/.test(digits)) return "Please add your country code, e.g. +91 or +44.";
+  }
+  if (minText && v.length < minText) return `Please add a little more detail (at least ${minText} letters).`;
+  return "";
+}
+
+const COMMON = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com", "rediffmail.com", "live.com"];
+const TYPOS: Record<string, string> = {
+  "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gamil.com": "gmail.com", "gnail.com": "gmail.com", "gmail.co": "gmail.com", "gmaill.com": "gmail.com", "gmal.com": "gmail.com", "gmail.in": "gmail.com",
+  "yaho.com": "yahoo.com", "yahooo.com": "yahoo.com", "yhoo.com": "yahoo.com", "hotmial.com": "hotmail.com", "hotmal.com": "hotmail.com", "hotmai.com": "hotmail.com",
+  "outlok.com": "outlook.com", "outloo.com": "outlook.com", "iclod.com": "icloud.com", "icloud.co": "icloud.com", "redifmail.com": "rediffmail.com",
+};
+/** "anna@gmial.com" → "anna@gmail.com"; nothing when the address looks fine. */
+function emailSuggestion(value: string) {
+  const [name, domain] = value.trim().split("@");
+  const d = domain?.toLowerCase();
+  if (!name || !d || COMMON.includes(d)) return "";
+  const better = TYPOS[d] ?? TYPOS[d.replace(/\.(con|cmo|ocm|vom|xom|coom)$/, ".com")] ?? COMMON.find((c) => c === d.replace(/\.(con|cmo|ocm|vom|xom|coom)$/, ".com"));
+  return better ? `${name}@${better}` : "";
+}
+
+export function FieldNote({ id, children }: { id?: string; children: React.ReactNode }) {
+  return (
+    <p id={id} role="alert" className="t-note mt-1.5 flex items-start gap-1.5" style={{ color: ERROR_COLOR }}>
+      <AlertCircle size={14} aria-hidden="true" className="mt-[0.25em] shrink-0" /> <span>{children}</span>
+    </p>
+  );
+}
+
+/** True for the first field with a mistake, so only that one takes the cursor. */
+export const isFirstInvalid = (el: HTMLInputElement) => el.form?.querySelector("input:invalid, textarea:invalid, select:invalid") === el;
+
+/** Drop-in for <input> and <textarea>: checks when the visitor leaves the field and again on sending. */
+export function CheckedField({ area, rows, ariaLabel, minText, onChange, onBlur, className = "field", ...rest }:
+  Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "onBlur"> & {
+    area?: boolean; rows?: number; ariaLabel?: string; minText?: number;
+    onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void; onBlur?: () => void;
+  }) {
+  const ref = useRef<HTMLInputElement>(null);
+  const noteId = useId();
+  const [error, setError] = useState("");
+  const [better, setBetter] = useState("");
+
+  const check = () => {
+    const el = ref.current;
+    if (!el) return "";
+    const problem = fieldProblem(area ? "text" : el.type, el.value, el.required, minText);
+    el.setCustomValidity(problem); // stops the form from being sent
+    return problem;
+  };
+  useEffect(() => { check(); });
+
+  const props = {
+    ...rest, ref, className, "aria-label": ariaLabel ?? rest["aria-label"],
+    "aria-invalid": !!error || undefined, "aria-describedby": error || better ? noteId : undefined,
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => { onChange?.(e); setBetter(""); if (error) setError(check()); },
+    onBlur: () => { if (ref.current?.value.trim()) { setError(check()); if (rest.type === "email") setBetter(emailSuggestion(ref.current.value)); } onBlur?.(); },
+    onInvalid: (e: React.FormEvent<HTMLInputElement>) => {
+      e.preventDefault(); // our own message instead of the browser's bubble
+      setError(check());
+      if (isFirstInvalid(e.currentTarget)) e.currentTarget.focus();
+    },
+  };
+  const use = () => {
+    const el = ref.current!;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(el, better);
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    setBetter(""); setError(""); check();
+  };
+
+  return (
+    <div className="min-w-0 w-full">
+      {area ? <textarea rows={rows} {...(props as unknown as React.TextareaHTMLAttributes<HTMLTextAreaElement> & React.RefAttributes<HTMLTextAreaElement>)} /> : <input {...props} />}
+      {better ? (
+        <p id={noteId} role="status" className="t-note mt-1.5 text-[#151515]">
+          Did you mean <button type="button" onClick={use} className="link tap font-bold">{better}</button>?
+        </p>
+      ) : error ? <FieldNote id={noteId}>{error}</FieldNote> : null}
+    </div>
+  );
 }
 
 /** Inline error line for failed submissions (DS typography, semantic error colour). */
@@ -192,14 +301,15 @@ interface TextFieldProps {
   type?: string;
   placeholder?: string;
   required?: boolean;
-  error?: string;
   success?: boolean;
   textarea?: boolean;
+  minText?: number;
+  autoComplete?: string;
 }
 
 export function TextField({
   label, value, onChange, id, type = "text", placeholder,
-  required, error, success, textarea,
+  required, success, textarea, minText, autoComplete,
 }: TextFieldProps) {
   const fieldId = id ?? label.toLowerCase().replace(/\s+/g, "-");
 
@@ -208,27 +318,11 @@ export function TextField({
       <label htmlFor={fieldId} className="field-label">
         {label}{required && <span aria-hidden="true"> *</span>}
       </label>
-      {textarea ? (
-        <textarea
-          id={fieldId} value={value} onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder} rows={6} required={required}
-          aria-invalid={!!error} aria-describedby={error ? `${fieldId}-err` : undefined}
-          className="field"
-        />
-      ) : (
-        <input
-          id={fieldId} type={type} value={value} onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder} required={required}
-          aria-invalid={!!error} aria-describedby={error ? `${fieldId}-err` : undefined}
-          className="field"
-        />
-      )}
-      {error && (
-        <p id={`${fieldId}-err`} className="t-note flex items-center gap-1.5" style={{ color: ERROR_COLOR }}>
-          <AlertCircle size={14} /> {error}
-        </p>
-      )}
-      {success && !error && (
+      <CheckedField
+        id={fieldId} area={textarea} rows={6} type={type} value={value} onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder} required={required} minText={minText} autoComplete={autoComplete}
+      />
+      {success && !fieldProblem(type, value, true, minText) && (
         <p className="t-note flex items-center gap-1.5" style={{ color: SUCCESS_COLOR }}>
           <Check size={14} /> Looks good.
         </p>
@@ -305,7 +399,7 @@ export function FaqSection({ title = "Frequently Asked Questions", items }: { ti
 export function StickyMobileCTA() {
   const { pathname } = useLocation();
   // Hide on the booking page itself (already the destination).
-  if (pathname.startsWith("/appointment")) return null;
+  if (pathname.startsWith("/application-form")) return null;
   return (
     <nav aria-label="Quick contact" className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-[#e8e0d8] px-3 sm:px-4 py-3 flex items-center gap-2 sm:gap-3 shadow-[0_-6px_20px_rgba(7,66,64,0.08)]">
       <a href={`tel:${SITE.phone}`} className="btn btn-outline shrink-0 !px-3 min-[375px]:!px-5">
@@ -318,7 +412,7 @@ export function StickyMobileCTA() {
       >
         <MessageCircle size={18} aria-hidden="true" /> <span className="hidden min-[375px]:inline">WhatsApp</span>
       </a>
-      <Link to="/appointment" className="btn btn-teal flex-1 min-w-0 whitespace-nowrap !px-3">
+      <Link to="/application-form" className="btn btn-teal flex-1 min-w-0 whitespace-nowrap !px-3">
         Book Your Place <ArrowRight size={18} aria-hidden="true" className="max-[374px]:hidden" />
       </Link>
     </nav>
@@ -406,11 +500,11 @@ const SEO_MAP: Record<string, Meta> = {
     description: "Yoga Alliance–accredited 200-hour teacher training, beginner courses and retreats in Rishikesh, India. Learn Hatha, Vinyasa and Kundalini yoga.",
   },
   "/about": {
-    title: "About Shiva Yoga Niketan — Our Story & Yoga Lineage",
+    title: "About Us — Shiva Yoga Niketan, Rishikesh",
     description: "Discover Shiva Yoga Niketan: our teachers, traditional Gurukul method and mission to share authentic Hatha and Raja yoga from Rishikesh, India.",
   },
   "/teachers": {
-    title: "Our Yoga Teachers in Rishikesh — Shiva Yoga Niketan",
+    title: "Our Teachers — Shiva Yoga Niketan, Rishikesh",
     description: "Meet our master yoga teachers, each with 20–50 years of experience in Hatha, Ashtanga, philosophy, anatomy and meditation in Rishikesh, India.",
   },
   "/programs": {
@@ -422,19 +516,19 @@ const SEO_MAP: Record<string, Meta> = {
     description: "Restorative 7 and 15-day yoga and meditation retreats in the foothills of the Himalayas. Reconnect with body, mind and soul at Shiva Yoga Niketan.",
   },
   "/blog": {
-    title: "Yoga Blog & Journal — Shiva Yoga Niketan, Rishikesh",
+    title: "Blog & Journal — Shiva Yoga Niketan, Rishikesh",
     description: "Reflections on yoga, pranayama, meditation and mindful living from the teachers of Shiva Yoga Niketan in Rishikesh, India. Read our journal.",
   },
   "/contact": {
-    title: "Contact Shiva Yoga Niketan — Rishikesh, India",
+    title: "Contact Us — Shiva Yoga Niketan, Rishikesh",
     description: "Get in touch with Shiva Yoga Niketan in Rishikesh. Find our address, map and directions, phone, email and answers to common questions.",
   },
-  "/prices": {
-    title: "Course Fees & Pricing — Shiva Yoga Niketan Rishikesh",
+  "/fees-and-registration": {
+    title: "Fees & Registration — Shiva Yoga Niketan, Rishikesh",
     description: "Transparent pricing for our yoga teacher training courses and retreats in Rishikesh, including what each fee covers and early-booking discounts.",
   },
-  "/appointment": {
-    title: "Apply & Book Your Course — Shiva Yoga Niketan",
+  "/application-form": {
+    title: "Application Form — Shiva Yoga Niketan, Rishikesh",
     description: "Complete your application to join a yoga teacher training course or retreat at Shiva Yoga Niketan in Rishikesh. Registration fee USD 200.",
   },
   "/privacy": {
@@ -487,7 +581,7 @@ function upsertLink(rel: string, href: string) {
 }
 
 // Favicon — the seated figure from the Shiva Yoga Niketan logo. Files are in /public.
-const FAVICON = "/favicon-48.png?v=3";
+const FAVICON = "/favicon-48.png?v=4";
 
 // ─── Page-level overrides ──────────────────────────────────────────────────────
 // Detail pages call usePageMeta() with their REAL title/description (instead of the
@@ -554,7 +648,7 @@ export function RouteHead() {
   useEffect(() => {
     document.documentElement.lang = "en";
     upsertLink("icon", FAVICON);
-    upsertLink("apple-touch-icon", "/apple-touch-icon.png?v=3");
+    upsertLink("apple-touch-icon", "/apple-touch-icon.png?v=4");
     upsertMeta('meta[name="theme-color"]', { name: "theme-color", content: "#074240" });
     upsertMeta('meta[name="viewport"]', { name: "viewport", content: "width=device-width, initial-scale=1" });
     upsertMeta('meta[property="og:locale"]', { property: "og:locale", content: "en_IN" });

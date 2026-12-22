@@ -9,8 +9,8 @@ const GROUPS: { title: string; links: { to: string; label: string }[] }[] = [
       { to: "/about", label: "About Us" },
       { to: "/teachers", label: "Our Teachers" },
       { to: "/contact", label: "Contact Us" },
-      { to: "/prices", label: "Prices" },
-      { to: "/appointment", label: "Apply / Book" },
+      { to: "/fees-and-registration", label: "Fees & Registration" },
+      { to: "/application-form", label: "Application Form" },
     ],
   },
   {

@@ -1,4 +1,4 @@
-import { submitForm, Honeypot, FormError } from "./SiteExtras";
+import { submitForm, Honeypot, FormError, CheckedField, FieldNote, isFirstInvalid } from "./SiteExtras";
 import { DatePicker } from "./Kit";
 import { CalendarCheck, Leaf, Sparkles } from "lucide-react";
 import { useState, useEffect, cloneElement, isValidElement } from "react";
@@ -85,6 +85,7 @@ export default function AppointmentPage() {
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setF((prev) => ({ ...prev, [k]: e.target.value }));
 
+  const [acceptError, setAcceptError] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
 
@@ -149,10 +150,10 @@ export default function AppointmentPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <AppField label="Your Name" required>
-                    <input required value={f.name} onChange={set("name")} type="text" autoComplete="name" className="field" />
+                    <CheckedField required value={f.name} onChange={set("name")} type="text" autoComplete="name" className="field" />
                   </AppField>
                   <AppField label="Your Email" required>
-                    <input required value={f.email} onChange={set("email")} type="email" autoComplete="email" className="field" />
+                    <CheckedField required value={f.email} onChange={set("email")} type="email" autoComplete="email" className="field" />
                   </AppField>
                 </div>
 
@@ -202,7 +203,7 @@ export default function AppointmentPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <AppField label="Your Mobile" required>
-                    <input required value={f.mobile} onChange={set("mobile")} type="tel" autoComplete="tel" className="field" />
+                    <CheckedField required value={f.mobile} onChange={set("mobile")} type="tel" autoComplete="tel" className="field" />
                   </AppField>
                   <AppField label="Date of Birth">
                     <DatePicker birthDate value={f.dob} onChange={(v) => setF((p) => ({ ...p, dob: v }))} />
@@ -227,13 +228,16 @@ export default function AppointmentPage() {
                     required
                     type="checkbox"
                     checked={f.accept}
-                    onChange={(e) => setF((p) => ({ ...p, accept: e.target.checked }))}
+                    onChange={(e) => { setF((p) => ({ ...p, accept: e.target.checked })); setAcceptError(false); }}
+                    onInvalid={(e) => { e.preventDefault(); setAcceptError(true); if (isFirstInvalid(e.currentTarget)) e.currentTarget.focus(); }}
+                    aria-invalid={acceptError || undefined}
                     className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#074240] cursor-pointer"
                   />
                   <span className="t-small text-[#434a4a]">
                     I accept the <Link to="/terms" target="_blank" className="link">Terms &amp; Conditions</Link> and <Link to="/privacy" target="_blank" className="link">Privacy Policy</Link>.
                   </span>
                 </label>
+                {acceptError && <FieldNote>Please accept the terms to continue.</FieldNote>}
 
                 <Honeypot />
                 <FormError message={sendError} />

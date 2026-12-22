@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import { submitForm, Honeypot, FormError } from "./SiteExtras";
+import { submitForm, Honeypot, FormError, CheckedField } from "./SiteExtras";
 import { CardRow, DatePicker, PhotoCard, TeacherCard } from "./Kit";
 import { ChevronDown } from "lucide-react";
 import { useCms } from "../cms/useCms";
@@ -69,7 +69,7 @@ function HeroSection() {
             {/* Buttons */}
             <div className="flex flex-wrap items-center justify-center gap-3">
               <OutlinedButton label="Explore Retreats" to="/retreats" />
-              <GreenButton label="Book Your Spot" to="/appointment" />
+              <GreenButton label="Book Your Spot" to="/application-form" />
             </div>
           </div>
         </div>
@@ -123,7 +123,7 @@ function NextRetreatSection() {
           </p>
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
             <ArrowCircleButton label="View Retreats" to="/retreats" />
-            <GreenButton label="Book Your Spot" to="/appointment" />
+            <GreenButton label="Book Your Spot" to="/application-form" />
           </div>
         </div>
       </div>
@@ -143,7 +143,7 @@ const WHATS_INCLUDED_ITEMS = [
 
 const STATS = [
   { number: "450+", label: "Hearts Reconnected Through Retreats",  cta: "Explore Retreats", to: "/retreats" },
-  { number: "12",   label: "Sacred Locations Across the Globe",   cta: "Explore Locations", to: "/retreats" },
+  { number: "200",  label: "Hours in Every Teacher Training",      cta: "Explore Programs", to: "/programs" },
   { number: "98%",  label: "Of Guests Return or Recommend Us",     cta: "Explore Reviews", to: "/#reviews" },
 ];
 
@@ -443,7 +443,7 @@ function CountdownSection() {
             ))}
           </div>
 
-          <ArrowCircleButton label="Book Your Spot" to="/appointment" />
+          <ArrowCircleButton label="Book Your Spot" to="/application-form" />
         </div>
       </div>
     </section>
@@ -583,10 +583,6 @@ function BookingSection() {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const data = Object.fromEntries(fd.entries()) as Record<string, string>;
-    if (!data.name?.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email ?? "")) {
-      setSendError("Please enter your name and a valid email address.");
-      return;
-    }
     setSending(true); setSendError(null);
     const res = await submitForm("Retreat booking (homepage)", { ...data, retreat, botcheck: fd.has("botcheck") });
     setSending(false);
@@ -613,8 +609,8 @@ function BookingSection() {
             </h2>
           </div>
 
-          <form className="flex flex-col gap-3.5" onSubmit={onSubmit} noValidate>
-            <input
+          <form className="flex flex-col gap-3.5" onSubmit={onSubmit}>
+            <CheckedField
               type="text"
               name="name"
               autoComplete="name"
@@ -624,7 +620,7 @@ function BookingSection() {
               className="field"
             />
             <div className="flex flex-col sm:flex-row gap-3.5">
-              <input
+              <CheckedField
                 type="tel"
                 name="phone"
                 autoComplete="tel"
@@ -632,7 +628,7 @@ function BookingSection() {
                 placeholder="Your Phone"
                 className="field"
               />
-              <input
+              <CheckedField
                 type="email"
                 name="email"
                 autoComplete="email"

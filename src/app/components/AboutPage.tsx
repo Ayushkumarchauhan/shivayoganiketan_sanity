@@ -87,7 +87,7 @@ export default function AboutPage() {
           <div className="flex flex-col gap-5 lg:gap-6">
             <h2 className="t-h2 text-[#151515]">About Us</h2>
             <p className="t-body text-[#434a4a]">
-              Shiva Yoga Niketan is a small yoga school in Tapovan, Rishikesh. We teach Hatha, Vinyasa and Kundalini yoga together with breathing practice, meditation and philosophy. Our groups are kept small, meals are vegetarian, and teachers and students share the same daily rhythm, so that questions can be asked over breakfast as easily as in class.
+              Shiva Yoga Niketan is a small yoga school in Muni Ki Reti, Rishikesh. We teach Hatha, Vinyasa and Kundalini yoga together with breathing practice, meditation and philosophy. Our groups are kept small, meals are vegetarian, and teachers and students share the same daily rhythm, so that questions can be asked over breakfast as easily as in class.
             </p>
           </div>
         </div>

@@ -53,7 +53,7 @@ export default function PricesPage() {
 
   return (
     <div>
-      <PageHero title={<>Course Fees <span className="accent">&amp; Pricing</span></>} image={imgHeroRight} imageAlt="Woman smiling in a seated yoga pose">
+      <PageHero title={<>Fees <span className="accent">&amp; Registration</span></>} image={imgHeroRight} imageAlt="Woman smiling in a seated yoga pose">
         <p className="t-lead text-[#434a4a] max-w-[480px]">
           What each course and retreat in Rishikesh costs, what the fee covers and when the next one begins.
         </p>
@@ -85,7 +85,7 @@ export default function PricesPage() {
                     </div>
                     <PriceRows rows={[...(p.fees ?? []), ...(p.registrationFee ? [{ label: "Registration fee", price: p.registrationFee }] : [])]} />
                     <div className="mt-auto flex flex-wrap gap-3">
-                      <Link to={`/appointment?course=${course}${next ? `&date=${encodeURIComponent(next)}` : ""}`} className="btn btn-sage !px-5">Apply Now</Link>
+                      <Link to={`/application-form?course=${course}${next ? `&date=${encodeURIComponent(next)}` : ""}`} className="btn btn-sage !px-5">Apply Now</Link>
                       <Link to={`/programs/${p.slug}`} className="btn btn-outline !px-5" aria-label={`View Course: ${p.title}`}>View Course <ArrowUpRight size={18} aria-hidden="true" /></Link>
                     </div>
                   </article>

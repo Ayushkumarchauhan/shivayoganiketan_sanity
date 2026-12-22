@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, memo } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Facebook, Twitter, Instagram, Menu, Search, X, Youtube } from "lucide-react";
-import { SITE, submitForm } from "./SiteExtras";
+import { SITE, submitForm, fieldProblem, FieldNote, isFirstInvalid } from "./SiteExtras";
 import { getLenis } from "./SmoothScroll";
 import { useCms } from "../cms/useCms";
 import svgPaths from "../../imports/svg-qtx3rc5tzi";
@@ -11,10 +11,13 @@ import logo from "../../assets/site/logo-wide.svg";
 
 // ─── SHARED UI ──────────────────────────────────────────────────────────────
 
-export function LeafIcon({ size = 18, color = "#074240" }: { size?: number; color?: string }) {
+// Lotus: the small sign in front of section labels.
+export function LotusIcon({ size = 20, color = "#074240" }: { size?: number; color?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 18 18" fill="none" className="shrink-0">
-      <path clipRule="evenodd" d={svgPaths.p2373de00} fill={color} fillRule="evenodd" />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={color} aria-hidden="true" className="shrink-0">
+      <path d="M12 3.2c2.5 3.1 3.6 6.2 3.3 9.2-.2 2.3-1.3 4.4-3.3 6.3-2-1.9-3.1-4-3.3-6.3-.3-3 .8-6.1 3.3-9.2Z" />
+      <path d="M5.3 6.7c1 .3 1.9.7 2.7 1.2-.7 3.7.1 7 2.4 10-3.5-1.9-5.5-5.7-5.1-11.2ZM18.7 6.7c-1 .3-1.9.7-2.7 1.2.7 3.7-.1 7-2.4 10 3.5-1.9 5.5-5.7 5.1-11.2Z" />
+      <path d="M1.5 12.3c.9-.2 1.7-.2 2.5-.1.9 3.3 2.9 5.5 6 6.9-4.3.6-7.3-1.9-8.5-6.8ZM22.5 12.3c-.9-.2-1.7-.2-2.5-.1-.9 3.3-2.9 5.5-6 6.9 4.3.6 7.3-1.9 8.5-6.8Z" />
     </svg>
   );
 }
@@ -22,7 +25,7 @@ export function LeafIcon({ size = 18, color = "#074240" }: { size?: number; colo
 export function SectionBadge({ text }: { text: string }) {
   return (
     <div className="flex items-center gap-2">
-      <LeafIcon />
+      <LotusIcon />
       <span className="t-eyebrow text-[#151515]">{text}</span>
     </div>
   );
@@ -88,6 +91,43 @@ export interface SelectOption {
   value: string;
 }
 
+// ─── LIST WITH A SCROLL BAR THAT STAYS VISIBLE ───────────────────────────────
+// Phones and tablets hide the browser's own bar until you scroll, so a long list looks
+// finished when it isn't. This bar is always there when there is more to see, and can be dragged.
+export function ScrollList({ listRef, className = "", children, ...rest }: React.HTMLAttributes<HTMLDivElement> & { listRef: React.RefObject<HTMLDivElement> }) {
+  const track = useRef<HTMLDivElement>(null);
+  const fade = useRef<HTMLDivElement>(null);
+  const update = () => {
+    const el = listRef.current, bar = track.current;
+    if (!el || !bar) return;
+    const more = el.scrollHeight - el.clientHeight;
+    bar.style.visibility = more > 2 ? "visible" : "hidden";
+    fade.current!.style.opacity = more - el.scrollTop > 4 ? "1" : "0";
+    const size = Math.max(36, (bar.clientHeight * el.clientHeight) / el.scrollHeight);
+    const thumb = bar.firstElementChild as HTMLElement;
+    thumb.style.height = `${size}px`;
+    thumb.style.transform = `translateY(${more > 0 ? (el.scrollTop / more) * (bar.clientHeight - size) : 0}px)`;
+  };
+  useEffect(() => { update(); });
+  const drag = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = listRef.current!, box = track.current!.getBoundingClientRect();
+    el.scrollTop = ((e.clientY - box.top) / box.height) * el.scrollHeight - el.clientHeight / 2;
+  };
+  return (
+    <div className="relative">
+      <div {...rest} ref={listRef} onScroll={update} className={`no-scrollbar max-h-[264px] overflow-y-auto overscroll-contain pr-5 ${className}`}>{children}</div>
+      <div ref={fade} aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 right-5 h-9 bg-gradient-to-t from-white to-transparent transition-opacity" />
+      <div
+        aria-hidden="true" className="absolute inset-y-1 right-0 w-4 cursor-pointer touch-none"
+        onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); drag(e); }}
+        onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) drag(e); }}
+      >
+        <div ref={track} className="mx-auto h-full w-1.5 rounded-full bg-[#c3dbc5]/60"><div className="w-full rounded-full bg-[#074240]" /></div>
+      </div>
+    </div>
+  );
+}
+
 export function SelectMenu({
   value, onChange, options, placeholder = "Select an option", className = "", required = false, name, ariaLabel, icon, id,
 }: {
@@ -103,6 +143,7 @@ export function SelectMenu({
   id?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [missing, setMissing] = useState(false); // "please choose one" shown after sending
   const [up, setUp] = useState(false);
   const [right, setRight] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -145,7 +186,7 @@ export function SelectMenu({
     <div ref={rootRef} className={`relative min-w-0 ${className || "w-full"}`}>
       <button
         ref={triggerRef} id={id} type="button" onClick={toggle}
-        aria-haspopup="listbox" aria-expanded={open}
+        aria-haspopup="listbox" aria-expanded={open} aria-invalid={(missing && !value) || undefined}
         aria-label={ariaLabel && ariaLabel !== placeholder ? `${ariaLabel}: ${selected?.label ?? placeholder}` : selected ? `${placeholder}: ${selected.label}` : placeholder}
         className="field flex items-center justify-between gap-3 text-left"
       >
@@ -155,7 +196,7 @@ export function SelectMenu({
 
       {open && (
         <div className={`panel absolute z-40 w-full min-w-[250px] overflow-hidden p-2 ${right ? "right-0" : "left-0"} ${up ? "bottom-full mb-2" : "top-full mt-2"}`}>
-          <div ref={listRef} role="listbox" aria-label={ariaLabel ?? placeholder} data-lenis-prevent onKeyDown={onListKey} className="scroll-soft relative flex flex-col gap-0.5 max-h-[264px] overflow-y-auto overscroll-contain pr-1">
+          <ScrollList listRef={listRef} role="listbox" aria-label={ariaLabel ?? placeholder} data-lenis-prevent onKeyDown={onListKey} className="relative flex flex-col gap-0.5">
             {options.map((opt) => {
               const isSel = opt.value === value;
               return (
@@ -169,7 +210,7 @@ export function SelectMenu({
                 </button>
               );
             })}
-          </div>
+          </ScrollList>
         </div>
       )}
 
@@ -178,9 +219,11 @@ export function SelectMenu({
       {(required || name) && (
         <input
           tabIndex={-1} aria-hidden="true" required={required} name={name} value={value} onChange={() => {}}
-          className="absolute left-1/2 bottom-0 w-px h-px opacity-0 pointer-events-none"
+          onInvalid={(e) => { e.preventDefault(); setMissing(true); if (isFirstInvalid(e.currentTarget)) triggerRef.current?.focus(); }}
+          className="absolute left-1/2 top-10 w-px h-px opacity-0 pointer-events-none"
         />
       )}
+      {missing && !value && !open && <FieldNote>Please choose one.</FieldNote>}
     </div>
   );
 }
@@ -198,10 +241,13 @@ export function FormSelect({
 // ─── FOOTER NEWSLETTER (sends via submitForm → Web3Forms) ────────────────────
 function NewsletterForm() {
   const [email, setEmail] = useState("");
+  const [problem, setProblem] = useState("");
   const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { setState("error"); return; }
+    const wrong = fieldProblem("email", email, true);
+    setProblem(wrong || "Something went wrong. Please try again.");
+    if (wrong) { setState("error"); return; }
     setState("loading");
     const res = await submitForm("Newsletter signup", { email });
     setState(res.ok ? "done" : "error");
@@ -216,7 +262,7 @@ function NewsletterForm() {
           type="email"
           name="email"
           autoComplete="email"
-          required
+          required aria-invalid={state === "error" || undefined}
           value={email}
           onChange={(e) => { setEmail(e.target.value); if (state !== "loading") setState("idle"); }}
           placeholder="Your email..."
@@ -233,7 +279,7 @@ function NewsletterForm() {
       </div>
       <p aria-live="polite" className="t-note min-h-[18px] text-[#434a4a]">
         {state === "done" && "Thank you — you're subscribed."}
-        {state === "error" && "Please enter a valid email address and try again."}
+        {state === "error" && <span className="text-[#96281b]">{problem}</span>}
       </p>
     </form>
   );
@@ -247,14 +293,14 @@ const NAV_LINKS = [
   { label: "Retreats", to: "/retreats",  hasDropdown: false },
   { label: "Programs", to: "/programs",  hasDropdown: true  },
   { label: "Pages",    to: "#",          hasDropdown: true  },
-  { label: "Contacts", to: "/contact",   hasDropdown: false },
+  { label: "Contact Us", to: "/contact",   hasDropdown: false },
 ] as const;
 
 const PAGES_DROPDOWN = [
   { label: "About Us",            to: "/about"    },
   { label: "Our Teachers",        to: "/teachers" },
-  { label: "Fees & Registration", to: "/prices"   },
-  { label: "Blog",                to: "/blog"     },
+  { label: "Fees & Registration", to: "/fees-and-registration"   },
+  { label: "Blog & Journal",      to: "/blog"     },
 ] as const;
 
 const PROGRAMS_DROPDOWN = [
@@ -280,7 +326,7 @@ export function Navbar() {
     ...(teachers ?? []).filter((t) => t.listed).map((t) => ({ label: t.name, to: `/teachers/${t.slug}`, kind: `Teacher · ${t.title}` })),
     ...(posts ?? []).map((p) => ({ label: p.title, to: `/blog/${p.slug}`, kind: "Journal" })),
     { label: "Home", to: "/", kind: "Page" }, { label: "Retreats", to: "/retreats", kind: "Page" }, { label: "Programs", to: "/programs", kind: "Page" },
-    { label: "Contact", to: "/contact", kind: "Page · phone email address" }, { label: "Application Form", to: "/appointment", kind: "Page · book apply" },
+    { label: "Contact Us", to: "/contact", kind: "Page · phone email address" }, { label: "Application Form", to: "/application-form", kind: "Page · book apply" },
     ...PAGES_DROPDOWN.map((p) => ({ ...p, kind: "Page" })),
   ];
   const programLinks = programs ? programs.map((p) => ({ label: p.title, to: `/programs/${p.slug}` })) : PROGRAMS_DROPDOWN;
@@ -341,7 +387,7 @@ export function Navbar() {
     if (to === "/retreats") return pathname.startsWith("/retreats");
     if (to === "/about") return pathname === "/about";
     if (to === "/blog") return pathname.startsWith("/blog");
-    if (to === "/prices") return pathname === "/prices";
+    if (to === "/fees-and-registration") return pathname === "/fees-and-registration";
     return false;
   };
 
@@ -464,9 +510,9 @@ export function Navbar() {
             >
               <Search size={22} aria-hidden="true" />
             </button>
-            {/* Book Now CTA — navigates to /appointment */}
+            {/* Book Now CTA — opens the application form */}
             <Link
-              to="/appointment"
+              to="/application-form"
               className="btn btn-white shrink-0"
               aria-label="Book Now"
             >
@@ -552,7 +598,7 @@ export function Navbar() {
         <div className="shrink-0 border-t border-[#e8e0d8] px-[clamp(1rem,0.4rem+2.6vw,2.5rem)] pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <div className="mx-auto grid max-w-[640px] grid-cols-2 gap-3">
             <button type="button" onClick={() => { setOpen(false); setSearchOpen(true); }} className="btn btn-outline"><Search size={18} aria-hidden="true" /> Search</button>
-            <Link to="/appointment" onClick={() => setOpen(false)} className="btn btn-teal">Book Now</Link>
+            <Link to="/application-form" onClick={() => setOpen(false)} className="btn btn-teal">Book Now</Link>
           </div>
         </div>
       </div>
@@ -597,6 +643,7 @@ const SITEMAP_EXPLORE = [
   { label: "Home",               to: "/"           },
   { label: "About Us",           to: "/about"      },
   { label: "Our Teachers",       to: "/teachers"   },
+  { label: "Fees & Registration", to: "/fees-and-registration"    },
   { label: "Blog & Journal",     to: "/blog"       },
   { label: "Contact Us",         to: "/contact"    },
 ] as const;

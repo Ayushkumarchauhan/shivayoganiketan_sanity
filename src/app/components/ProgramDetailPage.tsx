@@ -1,6 +1,6 @@
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { ArrowText, BookingBox, PageHero, PrevNext, TeacherCard } from "./Kit";
-import { submitForm, Honeypot, FormError, usePageMeta, useJsonLd, absUrl, SITE } from "./SiteExtras";
+import { submitForm, Honeypot, FormError, CheckedField, usePageMeta, useJsonLd, absUrl, SITE } from "./SiteExtras";
 import NotFoundPage from "./NotFoundPage";
 import { useState, useMemo } from "react";
 import { useCms } from "../cms/useCms";
@@ -217,7 +217,7 @@ export const ALL_PROGRAMS: ProgramData[] = [
     accommodation:      "In our attempt to promote a yogic lifestyle, vegetarian meals and herbal teas are served three times daily (breakfast / lunch / dinner), prepared in our own equipped kitchen using filtered water.",
     assistanceTitle:    "Assistance",
     assistanceNote:     "If you have any questions related to Registration, Payment, Visa or any other inquiry about our Yoga teacher training course, please contact us at:",
-    assistanceEmail:    "support@shivayoganiketan.com",
+    assistanceEmail:    "info@shivayoganiketan.com",
     assistanceWhatsapp: "+91-7455855666",
     showCallbackForm:   true,
     teachers: [],
@@ -285,7 +285,7 @@ export const ALL_PROGRAMS: ProgramData[] = [
     accommodation:      "In our 200 Hrs Hatha Yoga Teacher Training we promote a yogic lifestyle — vegetarian meals and herbal teas are served three times daily (breakfast / lunch / dinner), prepared in our own equipped kitchen using filtered water.",
     assistanceTitle:    "Assistance",
     assistanceNote:     "If you have any questions related to Registration, Payment, Visa or any other inquiry about our Yoga teacher training course, please contact us at:",
-    assistanceEmail:    "support@shivayoganiketan.com",
+    assistanceEmail:    "info@shivayoganiketan.com",
     assistanceWhatsapp: "+91-7455855666",
     showCallbackForm:   true,
     teachers: [],
@@ -354,7 +354,7 @@ export const ALL_PROGRAMS: ProgramData[] = [
     accommodation:      "In our attempt to promote a yogic lifestyle, vegetarian meals and herbal teas are served three times daily (breakfast / lunch / dinner), prepared in our own equipped kitchen using filtered water.",
     assistanceTitle:    "Assistance",
     assistanceNote:     "If you have any questions related to Registration, Payment, Visa or any other inquiry about our Yoga teacher training course, please contact us at:",
-    assistanceEmail:    "support@shivayoganiketan.com",
+    assistanceEmail:    "info@shivayoganiketan.com",
     assistanceWhatsapp: "+91-7455855666",
     showCallbackForm:   true,
     teachers: [],
@@ -423,7 +423,7 @@ export const ALL_PROGRAMS: ProgramData[] = [
     accommodation:      "In our attempt to promote a yogic lifestyle, vegetarian meals and herbal teas are served three times daily (breakfast / lunch / dinner), prepared in our own equipped kitchen using filtered water.",
     assistanceTitle:    "Assistance",
     assistanceNote:     "If you have any questions related to Registration, Payment, Visa or any other inquiry about our Yoga teacher training course, please contact us at:",
-    assistanceEmail:    "support@shivayoganiketan.com",
+    assistanceEmail:    "info@shivayoganiketan.com",
     assistanceWhatsapp: "+91-7455855666",
     showCallbackForm:   true,
     teachers: [],
@@ -495,8 +495,8 @@ function CallbackForm({ courses }: { courses: string[] }) {
         className="form-grid"
         onSubmit={onSubmit}
       >
-        <input required value={form.name} onChange={set("name")} type="text" placeholder="Your Name *" aria-label="Your Name" className="field" />
-        <input required value={form.email} onChange={set("email")} type="email" placeholder="Your Email *" aria-label="Your Email" className="field" />
+        <CheckedField required value={form.name} onChange={set("name")} type="text" placeholder="Your Name *" aria-label="Your Name" className="field" />
+        <CheckedField required value={form.email} onChange={set("email")} type="email" placeholder="Your Email *" aria-label="Your Email" className="field" />
         <SelectMenu
           required
           value={form.course}
@@ -504,7 +504,7 @@ function CallbackForm({ courses }: { courses: string[] }) {
           placeholder="Choose a course"
           options={courses.map((c) => ({ label: c, value: c }))}
         />
-        <input required value={form.mobile} onChange={set("mobile")} type="tel" placeholder="Your Mobile *" aria-label="Your Mobile" className="field" />
+        <CheckedField required value={form.mobile} onChange={set("mobile")} type="tel" placeholder="Your Mobile *" aria-label="Your Mobile" className="field" />
         <textarea value={form.message} onChange={set("message")} placeholder="Your Message" aria-label="Your Message" rows={4} className="field" />
         <Honeypot />
         <FormError message={sendError} />
@@ -567,7 +567,7 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
     url: absUrl(`/programs/${prog.slug}`),
     provider: { "@type": "Organization", name: SITE.name, sameAs: SITE.url },
     inLanguage: "en",
-    ...(priceMatch ? { offers: { "@type": "Offer", category: "Paid", priceCurrency: priceMatch[1], price: priceMatch[2].replace(/,/g, ""), url: absUrl("/appointment") } } : {}),
+    ...(priceMatch ? { offers: { "@type": "Offer", category: "Paid", priceCurrency: priceMatch[1], price: priceMatch[2].replace(/,/g, ""), url: absUrl("/application-form") } } : {}),
     hasCourseInstance: { "@type": "CourseInstance", courseMode: "Onsite", location: { "@type": "Place", name: SITE.name, address: `${SITE.street}, ${SITE.city}, ${SITE.region}, India` } },
   });
 
@@ -634,7 +634,7 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
                 </p>
               ))}
               <Link
-                to={`/appointment?course=${encodeURIComponent(prog.title)}`}
+                to={`/application-form?course=${encodeURIComponent(prog.title)}`}
                 className="btn btn-teal self-start"
               >
                 Register Now
@@ -747,7 +747,7 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
                     <div key={i} className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 bg-white rounded-[20px] px-5 lg:px-7 py-4 border border-[#e8e0d8]">
                       <span className="t-body flex-1 text-[#151515]">{d.period}</span>
                       <span className="t-h5 text-[#074240] sm:w-[100px] sm:text-right">{d.price}</span>
-                      <Link to={`/appointment?course=${encodeURIComponent(prog.title)}&date=${encodeURIComponent(d.period)}`} className="btn btn-sage">
+                      <Link to={`/application-form?course=${encodeURIComponent(prog.title)}&date=${encodeURIComponent(d.period)}`} className="btn btn-sage">
                         Book Now
                       </Link>
                     </div>
