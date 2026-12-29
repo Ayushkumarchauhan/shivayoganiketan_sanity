@@ -12,6 +12,7 @@ import imgAbout from "../../assets/site/about-us.webp";
 import imgStory1 from "../../assets/site/about-story-1.webp";
 import imgStory2 from "../../assets/site/about-story-2.webp";
 import imgStory3 from "../../assets/site/about-story-3.webp";
+import imgFounder from "../../assets/site/yogi-bhupesh.webp";
 const imgRetreat1 = RETREAT_IMAGES["roots-of-stillness"];
 const imgRetreat2 = RETREAT_IMAGES["sacred-flow"];
 const imgRetreat3 = RETREAT_IMAGES["awaken-in-the-wild"];
@@ -54,7 +55,7 @@ export default function AboutPage() {
   const specialties = retreats
     ? retreats.filter((r) => r.featured).map((r, i) => ({ image: r.heroImg ?? RETREAT_IMAGES[r.slug] ?? RETREAT_FALLBACKS[i % RETREAT_FALLBACKS.length], title: r.name, slug: r.slug, date: r.date, location: r.location, type: r.badge }))
     : SPECIALTIES;
-  // Team cards: first 3 listed teachers from Sanity, else the built-in three.
+  // Team cards: the founder (see below), then the first 3 listed teachers from Sanity, else the built-in three.
   const team = teachers
     ? teachers.filter((t) => t.listed).slice(0, 3).map((t) => ({ name: t.name, title: t.title, slug: t.slug, photo: t.photo ?? TEACHER_IMAGES[t.slug] ?? initialsAvatar(t.name) }))
     : [
@@ -88,7 +89,7 @@ export default function AboutPage() {
           <div className="flex flex-col gap-5 lg:gap-6">
             <h2 className="t-h2 text-[#151515]">About Us</h2>
             <p className="t-body text-[#434a4a]">
-              Shiva Yoga Niketan is a small yoga school in Muni Ki Reti, Rishikesh. We teach Hatha, Vinyasa and Kundalini yoga together with breathing practice, meditation and philosophy. Our groups are kept small, meals are vegetarian, and teachers and students share the same daily rhythm, so that questions can be asked over breakfast as easily as in class.
+              Shiva Yoga Niketan is a yoga school in Muni Ki Reti, Rishikesh. We teach Hatha, Vinyasa and Kundalini yoga together with breathing practice, meditation and philosophy. Our groups are kept small, meals are vegetarian, and teachers and students share the same daily rhythm, so that questions can be asked over breakfast as easily as in class.
             </p>
           </div>
         </div>
@@ -131,7 +132,9 @@ export default function AboutPage() {
           <h2 className="t-h2 text-[#151515] text-center">
             Our Professional Team
           </h2>
-          <div className="grid-cards sm:grid-cols-3 w-full">
+          <div className="grid-cards sm:grid-cols-2 lg:grid-cols-4 w-full">
+            {/* The founder has no profile page of his own: his card opens his section on the teachers page. */}
+            <TeacherCard name="Yogi Bhupesh" title="Katha Vachak & Lecturer" slug="yogi-bhupesh" photo={imgFounder} to="/teachers#founder" tag="Founder" />
             {team.map((t) => <TeacherCard key={t.slug} {...t} />)}
           </div>
           <Link to="/teachers" className="btn btn-sage">

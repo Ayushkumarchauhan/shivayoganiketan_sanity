@@ -275,9 +275,11 @@
   .article > :is(figure, blockquote, div) + :not(h2, h3) { margin-top: clamp(1.75rem, 1.5rem + 1vw, 2.5rem); }
 
   /* ── Tags ── */
-  /* Labels only: lilac and square-cornered, so they never look like the green, round buttons. */
-  .tag       { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; padding: 4px 10px; border: 1px solid #e3b8e6; border-radius: 6px; background: #fae1fb; color: #074240;
+  /* Labels only: a thin outline and square corners, so they never look like the round buttons.
+     On a photo use "tag tag-photo": see-through black with white text, dark enough to read on a bright picture. */
+  .tag       { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; padding: 4px 10px; border: 1px solid #a39c93; border-radius: 6px; background: transparent; color: #434a4a;
                font-family: 'Lato', sans-serif; font-size: 0.75rem; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; }
+  .tag-photo { border-color: rgba(255,255,255,.45); background: rgba(21,21,21,.65); color: #fff; }
 
   /* ── Buttons ── */
   .btn       { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 26px; border: 1px solid transparent; border-radius: 9999px;
@@ -315,6 +317,10 @@
   .acc-btn   { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; text-align: left; cursor: pointer; }
   .acc-btn > svg { flex-shrink: 0; color: #074240; transition: transform .3s; }
   .acc-btn[aria-expanded="true"] > svg { transform: rotate(180deg); }
+  /* The answer slides open to its real height (AccPanel in SiteExtras.tsx). Padding goes on the content inside, never on these two. */
+  .acc-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows .35s cubic-bezier(.4, 0, .2, 1), opacity .25s ease, visibility .35s; }
+  .acc-panel[data-open="true"] { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+  .acc-panel > div { min-height: 0; overflow: hidden; margin-inline: -4px; padding-inline: 4px; }
 }
 
 /* ── Scroll bars ──────────────────────────────────────────────────────────────

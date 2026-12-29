@@ -82,7 +82,7 @@ const FOUNDER_TOPICS = [
 
 function FounderSection() {
   return (
-    <section className="sec">
+    <section id="founder" className="sec">
       <div className="wrap flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
         {/* Photo + title card */}
         <div className="w-full max-w-[360px] lg:w-[340px] xl:w-[400px] shrink-0 lg:sticky lg:top-24 flex flex-col gap-6">

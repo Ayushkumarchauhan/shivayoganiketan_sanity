@@ -84,7 +84,7 @@ export function PhotoCard({ to, title, image, tags = [], info = [], description,
           {title}
         </h3>
         <div className="flex flex-col items-end gap-2">
-          {tags.filter(Boolean).map((t) => <span key={t} className="tag">{t}</span>)}
+          {tags.filter(Boolean).map((t) => <span key={t} className="tag tag-photo">{t}</span>)}
         </div>
       </div>
 
@@ -420,10 +420,10 @@ export function BookingBox({ full = false, button = "Book Now", buttonClass = "b
 }
 
 // ─── TEACHER CARD — home, about and teachers pages ─────────────────────────────
-/** `compact` = the smaller version inside a course page. */
-export function TeacherCard({ name, title, photo, slug, compact = false }: { name: string; title: string; photo: string; slug: string; compact?: boolean }) {
+/** `compact` = the smaller version inside a course page. `to` = another address than the teacher's own page. `tag` = a small label on the photo of the large card. */
+export function TeacherCard({ name, title, photo, slug, compact = false, to = `/teachers/${slug}`, tag }: { name: string; title: string; photo: string; slug: string; compact?: boolean; to?: string; tag?: string }) {
   if (compact) return (
-    <Link to={`/teachers/${slug}`} className="card group flex h-full items-center gap-4 !p-4 sm:flex-col sm:items-stretch sm:!p-5">
+    <Link to={to} className="card group flex h-full items-center gap-4 !p-4 sm:flex-col sm:items-stretch sm:!p-5">
       <div className="aspect-square w-24 shrink-0 overflow-hidden rounded-[20px] sm:w-full">
         <img {...fitCrop(photo, 1, ["(min-width: 640px)", "min(30vw, 300px)", "min(30vw, 300px)"], ["", "96px", "96px"])} alt={name} loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
       </div>
@@ -435,12 +435,13 @@ export function TeacherCard({ name, title, photo, slug, compact = false }: { nam
     </Link>
   );
   return (
-    <Link to={`/teachers/${slug}`} className="card group flex h-full flex-col gap-5">
+    <Link to={to} className="card group flex h-full flex-col gap-5">
       <div>
         <h3 className="t-h3 text-[#151515]">{name}</h3>
         <p className="t-small text-[#074240]">{title}</p>
       </div>
-      <div className="mt-auto aspect-square w-full overflow-hidden rounded-[20px_clamp(60px,9vw,120px)_20px_20px]">
+      <div className="relative mt-auto aspect-square w-full overflow-hidden rounded-[20px_clamp(60px,9vw,120px)_20px_20px]">
+        {tag && <span className="tag tag-photo absolute bottom-3 left-3 z-10">{tag}</span>}
         <img {...fitCrop(photo, 1, ["(min-width: 1024px)", "min(33vw, 460px)", "min(33vw, 460px)"], ["(min-width: 640px)", "50vw", "50vw"], ["", "94vw", "94vw"])} alt={name} loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
       </div>
       <span className="btn btn-outline self-start !px-4 lg:!px-6 group-hover:bg-[#151515] group-hover:text-white">Open Profile <ArrowUpRight size={18} aria-hidden="true" /></span>
@@ -461,7 +462,7 @@ export function ArticleCard({ to, title, category, image, level = 3, first }: { 
     <Link to={to} className="group flex h-full flex-col overflow-hidden rounded-[20px] bg-white">
       <div className="relative aspect-[16/10] overflow-hidden">
         <img {...fitCrop(image, 1.6, ["(min-width: 1024px)", "min(36vw, 510px)", "min(23vw, 320px)"], ["(min-width: 640px)", "50vw", "31vw"], ["", "94vw", "59vw"])} alt="" {...(first ? LCP : {})} loading={first ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-        <span className="tag absolute bottom-3 left-5 lg:left-6">{category}</span>
+        <span className="tag tag-photo absolute bottom-3 left-5 lg:left-6">{category}</span>
       </div>
       <div className="flex flex-1 flex-col gap-4 p-5 lg:p-6">
         <Title className="t-h3 text-[#151515]">{title}</Title>

@@ -1,9 +1,9 @@
-import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { ArrowText, BookingBox, PageHero, PrevNext, TeacherCard } from "./Kit";
-import { FaqSection, submitForm, Honeypot, FormError, CheckedField, usePageMeta, useJsonLd, absUrl, SITE } from "./SiteExtras";
-import { isoDay, programFaqs, searchName, upcoming } from "../seo";
+import { ArrowRight, ArrowUpRight, Award, CalendarDays, Check, ChevronDown, Clock, MapPin } from "lucide-react";
+import { ArrowText, BookingBox, PageHero, TeacherCard } from "./Kit";
+import { AccPanel, FaqSection, submitForm, Honeypot, FormError, CheckedField, usePageMeta, useJsonLd, absUrl, SITE } from "./SiteExtras";
+import { isoDay, openDates, programFaqs, searchName, upcoming } from "../seo";
 import NotFoundPage from "./NotFoundPage";
-import { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useCms } from "../cms/useCms";
 import { useParams, Link } from "react-router";
 import { initialsAvatar } from "./imagePlaceholder";
@@ -63,6 +63,15 @@ interface ProgramData {
   heroImg:       string;
   introTitle:    string;
   introParas:    string[];
+  cardSummary?:  string;
+  duration?:     string;
+  heroAlt?:      string;
+
+  // "Is this course for you?" — two cards under the intro
+  goodFor?:      string[];
+  otherIf?:      string[];
+  certificate?:  string;
+  faqs?:         AccordionItem[];
 
   // "What you will learn" / syllabus — rendered as bulleted paragraphs
   learnTitle?:   string;
@@ -121,7 +130,7 @@ const STANDARD_SCHEDULE: ScheduleRow[] = [
   { time: "09:30am – 10:30am", activity: "Yoga Principles & Philosophy" },
   { time: "10:30am – 11:30am", activity: "Anatomy Class" },
   { time: "11:30am – 12:30pm", activity: "Rest & Self Study" },
-  { time: "01:00pm – 02:30pm", activity: "Lunch" },
+  { time: "01:00pm – 02:00pm", activity: "Lunch" },
   { time: "02:00pm – 03:30pm", activity: "Chanting, Meditation & Yoga Nidra" },
   { time: "04:00pm – 04:30pm", activity: "Refreshing Time, Tea Break With Snacks" },
   { time: "05:00pm – 06:30pm", activity: "Hatha Yoga Asana Practice Including Teaching Practicums" },
@@ -167,71 +176,99 @@ const STANDARD_INCLUDES = [
 // Built-in content — shown when Sanity has no published programs (and used to seed Sanity).
 export const ALL_PROGRAMS: ProgramData[] = [
   {
-    slug:    "yoga-course-for-beginners",
-    title:   "Yoga Course For Beginners",
-    badge:   "Foundation & Fundamentals",
-    tagline: "A four-week preparatory yoga series that introduces newcomers to all the basic fundamentals of yoga — asana, pranayama, meditation and philosophy.",
+    slug: "yoga-course-for-beginners",
+    seo: { metaTitle: "Yoga Course for Beginners in Rishikesh, India | 4 Weeks", metaDescription: "A four-week yoga course for beginners in Rishikesh: asana, pranayama, meditation and philosophy from the very start. See dates, fees and what is included." },
     heroImg: imgP2044,
-    introTitle: "Yoga Course for Beginners in India",
+    title: "Yoga Course for Beginners",
+    badge: "4 weeks",
+    duration: "4 weeks, 6 days a week",
+    tagline: "Learn yoga from the very start. Four weeks of postures, breathing, meditation and philosophy, with your room and vegetarian meals included. No experience needed.",
+    cardSummary: "For your own practice, from the very start: four weeks of postures, breathing, meditation and philosophy in Rishikesh.",
+    introTitle: "Is this course for you?",
     introParas: [
-      "Shiva Yoga Niketan has developed a new yoga system for newcomers. The four-week preparatory yoga series introduces students to all the basic fundamentals of Yoga. In the present time there is a dilemma among most of us — whether yoga knowledge will be helpful, whether we will be able to do meditation, asanas and postures correctly, and whether we will understand the changes happening within the body through yoga. Keeping these questions in mind, Shiva Yoga Niketan has started a special yoga series to develop a deep yoga understanding among all.",
-      "In this yoga series students will be told how they can understand the science of life through yoga power and fulfil their living values, so that they can improve their life in a physical, moral and social manner. You will understand the history, yoga philosophy and development of yoga, and analyse the famous yoga literature in depth — discovering the goal of yoga and the practice that can help you fulfil it in your personal and professional life.",
+      "This four-week yoga course in Rishikesh, India, is for people who are new to yoga, or who have tried a few classes and want a proper foundation. You live at the school and practise with our teachers in a small group, six days a week.",
     ],
-    learnTitle: "What You Will Learn",
-    learnPoints: [
-      "During the course, with the help of asanas and different body postures, students will be told about the problems of the human body and their body abilities for better yoga performance.",
-      "With the help of right asana and postures, students will be able to understand how they can correct their shortcomings and do things with stability.",
-      "By passive stretching techniques, students will feel the energy and flexibility in their health. By applying some simple asanas, students will be able to understand and co-ordinate with the architecture of their nervous system.",
-      "With the help of regular pranayama, students will experience energy within. They will also learn the reasons for obstruction in the body's energy, and how those causes can be treated through pranayama.",
-      "Meditation power will be developed from regular yoga practice, which is necessary today for everyone. Students will be given the best advice on yoga practice and proper guidance to strengthen their body health.",
-      "With the help of philosophical and moral knowledge, students will develop awareness towards different dimensions of life so they can experience inner peace and fulfilment from within.",
+    goodFor: [
+      "want to learn yoga from the basics",
+      "want a practice you can continue at home",
+      "want breathing, meditation and philosophy as well as postures",
     ],
-    ethicsTitle: "Ethics and Behaviour",
+    otherIf: [
+      "want to teach yoga to others",
+      "already practise and want to go further",
+    ],
+    topicsHeading: "What you will learn",
+    topics: [
+      { title: "Yoga postures (asana)", body: "The basic Hatha postures, step by step, with corrections and variations for your body." },
+      { title: "Breathing (pranayama)", body: "Simple breathing practices, taught every morning before the posture class." },
+      { title: "Meditation and yoga nidra", body: "How to sit, settle the mind and rest deeply, with guided sessions every afternoon." },
+      { title: "Yoga philosophy", body: "Where yoga comes from and what the Yoga Sutras, Hatha Yoga Pradipika and Bhagavad Gita teach." },
+      { title: "How your body works", body: "Basic anatomy, so you understand what each posture does and how to practise with care." },
+      { title: "Mantra and kirtan", body: "Chanting and singing together, part of traditional yoga life in Rishikesh." },
+    ],
+    scheduleTitle: "A day on the course",
+    scheduleNote: "Seven to eight hours a day, six days a week. The timetable may change if needed.",
+    schedule: [
+      { time: "06:00am – 07:00am", activity: "Breathing, cleansing practices and meditation" },
+      { time: "07:30am – 09:00am", activity: "Hatha yoga postures" },
+      { time: "09:00am – 09:30am", activity: "Tea and breakfast" },
+      { time: "09:30am – 10:30am", activity: "Yoga principles and philosophy" },
+      { time: "10:30am – 11:30am", activity: "Anatomy class" },
+      { time: "11:30am – 12:30pm", activity: "Rest and self-study" },
+      { time: "01:00pm – 02:00pm", activity: "Lunch" },
+      { time: "02:00pm – 03:30pm", activity: "Chanting, meditation and yoga nidra" },
+      { time: "04:00pm – 04:30pm", activity: "Tea and snacks" },
+      { time: "05:00pm – 06:30pm", activity: "Hatha yoga postures" },
+      { time: "06:30pm – 07:30pm", activity: "Rest or sharing with the group" },
+      { time: "07:30pm – 08:30pm", activity: "Dinner" },
+      { time: "08:30pm – 09:30pm", activity: "Kirtan or meditation" },
+      { time: "10:00pm", activity: "Lights off" },
+    ],
+    feesNotes: [
+      "The registration fee is part of the course fee and is not refundable. You pay the rest when you arrive.",
+    ],
+    includesTitle: "What is included",
+    includes: [
+      "Private room with its own bathroom",
+      "Three vegetarian meals a day, cooked in our kitchen",
+      "Herbal tea and filtered water",
+      "Free Wi-Fi",
+      "Course material, two yoga books and a notebook",
+      "Two weekend tours",
+      "Rafting on the Ganges",
+      "Your Beginner certificate",
+    ],
+    certificate: "Beginner certificate",
+    ethicsTitle: "Good to know before you book",
     ethicsPoints: [
-      "You will know the ancient science given in the Patanjali Yoga Sutras, Hatha Yoga Pradipika, Swara Yoga and Bhagavad Gita.",
-      "You will be able to understand the structure of the human body through intense knowledge of pranayama, shatkarma and meditation.",
-      "You will understand the development aspects of Vedic principles and personality.",
-      "Mantra pronunciation and kirtan will be part of your daily activities.",
-      "Changes in yoga techniques according to the personality of the student can be made, so that students benefit more from the practices.",
-      "Suitable meals for physical, mental and spiritual development will be included with yoga practices.",
-      "To understand the problems of all students, presentations and question & answer sessions will be conducted.",
-      "All students should keep in mind that Shiva Yoga Niketan teaches only the traditional principles of Hatha and Raja Yoga.",
-      "Behaviour plays an important role in learning and evaluating. Students should understand the rules and community ideas suggested by the ancient sages for yoga practice.",
-      "Food prepared at Shiva Yoga Niketan is according to the ancient guidelines of Ayurveda and yoga. All students are expected to adapt their diet habits according to yoga.",
-      "All students should reach their class on time; students who do not come on time will not be allowed to attend the classes.",
-      "All students are requested to clear their dues before leaving the premises.",
-      "Accommodation facility is available with meals during the course, and only vegetarian food will be made available — no non-vegetarian meals will be provided on the premises.",
-      "All students should be mentally and physically fit before the beginning of the yoga course; if their health is not good they are advised to consult their doctor.",
+      "Food at the school is vegetarian only.",
+      "Please come to class on time, so the group can start together.",
+      "You should be in good general health. If you have a medical condition or an injury, ask your doctor first and tell us before you book.",
+      "The practice can be adapted to you, so tell your teacher what you need.",
     ],
-    scheduleTitle: "Daily Schedule",
-    scheduleNote:  "Program runs 7 to 8 hours a day (6 days per week). Class schedule may change according to the situation.",
-    schedule:      STANDARD_SCHEDULE,
-    feesTitle:       "Fees & Registration",
+    assistanceNote: "Questions about the beginner course, payment or your visa?",
+    faqs: [
+      { title: "Do I need any yoga experience?", body: "No. The course is made for newcomers and starts with the basics." },
+      { title: "Can I teach yoga after this course?", body: "This course is for your own practice, and you receive a Beginner certificate. To become a teacher, choose one of our 200-hour teacher trainings." },
+    ],
     registrationFee: "USD 200 (non-refundable)",
-    fees:            STANDARD_FEES,
-    feesNotes:       STANDARD_FEE_NOTES,
-    datesTitle: "Upcoming Course Dates — Rishikesh, India",
-    dates:      STANDARD_DATES,
-    includesTitle: "Course Fee Includes",
-    includes:      STANDARD_INCLUDES,
-    accommodationTitle: "Our Accommodation",
-    accommodation:      "In our attempt to promote a yogic lifestyle, vegetarian meals and herbal teas are served three times daily (breakfast / lunch / dinner), prepared in our own equipped kitchen using filtered water.",
-    assistanceTitle:    "Assistance",
-    assistanceNote:     "If you have any questions related to Registration, Payment, Visa or any other inquiry about our Yoga teacher training course, please contact us at:",
-    assistanceEmail:    "info@shivayoganiketan.com",
+    fees: STANDARD_FEES,
+    dates: STANDARD_DATES,
+    assistanceEmail: "info@shivayoganiketan.com",
     assistanceWhatsapp: "+91-7455855666",
-    showCallbackForm:   true,
+    showCallbackForm: true,
     teachers: [],
   },
   {
     slug:    "200-hrs-hatha-yoga-teacher-training",
+    cardSummary: "A comprehensive certification rooted in classical Hatha yoga — asana, alignment, philosophy, and the art of teaching.",
     title:   "200 Hrs Hatha Yoga Teacher Training",
     badge:   "Teacher Training · Certification",
-    tagline: "A Yoga Alliance (USA) compliant certification rooted in classical Hatha yoga — asana, pranayama, philosophy, anatomy and the art of teaching.",
+    tagline: "A residential 200-hour teacher training rooted in classical Hatha yoga — asana, pranayama, philosophy, anatomy and the art of teaching.",
     heroImg: imgP2045,
     introTitle: "200 Hour Hatha Yoga Teacher Training",
     introParas: [
-      "Shiva Yoga Niketan runs its 200-hour Hatha Yoga Teacher Training course in compliance with Yoga Alliance (USA) standards. The purpose of running this course is that students can acquire academic knowledge along with primary yoga practice and can choose yoga as a profession. Students are encouraged by the traditional ideas of the progressive patterns of Hatha Yoga so that they can gain a deeper experience of yoga science.",
+      "Shiva Yoga Niketan runs a residential 200-hour Hatha Yoga Teacher Training course in Rishikesh. The purpose of running this course is that students can acquire academic knowledge along with primary yoga practice and can choose yoga as a profession. Students are encouraged by the traditional ideas of the progressive patterns of Hatha Yoga so that they can gain a deeper experience of yoga science.",
       "There is a misconception about Hatha Yoga (Hatha Yoga Pradipika) that it has no spiritual goal, which is wrong — spiritual experiences can be achieved through the physiological yoga process of Hatha Yoga. All of us are caught in emotions like anger, greed and attachment; Hatha Yoga makes everyone free from these emotions. Hatha Yoga teaches us to stay steadfast with stability. Yoga means to unite — in Hatha Yoga we fully concentrate the mind at one point and keep the body firm through meditation and postures.",
     ],
     learnTitle: "What the 200 Hours of Hatha Yoga Provides",
@@ -262,7 +299,7 @@ export const ALL_PROGRAMS: ProgramData[] = [
       { time: "09:30am – 10:30am", activity: "Yoga Principles & Philosophy" },
       { time: "10:30am – 11:30am", activity: "Anatomy Class" },
       { time: "11:30am – 12:30pm", activity: "Rest & Self Study" },
-      { time: "01:00pm – 02:30pm", activity: "Lunch" },
+      { time: "01:00pm – 02:00pm", activity: "Lunch" },
       { time: "02:00pm – 03:30pm", activity: "Chanting, Meditation & Yoga Nidra" },
       { time: "04:00pm – 04:30pm", activity: "Refreshing Time, Tea Break With Snacks" },
       { time: "05:00pm – 06:30pm", activity: "Multi Style Yoga Practice (Vinyasa, Hatha, Iyengar Yoga)" },
@@ -293,13 +330,14 @@ export const ALL_PROGRAMS: ProgramData[] = [
   },
   {
     slug:    "200-hrs-vinyasa-yoga-teacher-training",
+    cardSummary: "Master the flowing, breath-linked sequences of Vinyasa and learn to guide dynamic, creative classes with confidence.",
     title:   "200 Hrs Vinyasa Yoga Teacher Training",
     badge:   "Teacher Training · Certification",
-    tagline: "A Yoga Alliance (USA) accredited training in the flowing, breath-linked art of Vinyasa — taught through the ancient Gurukul method in Rishikesh, India.",
+    tagline: "A residential 200-hour teacher training in the flowing, breath-linked art of Vinyasa — taught through the ancient Gurukul method in Rishikesh, India.",
     heroImg: imgP2046,
     introTitle: "200 Hour Vinyasa Yoga Teacher Training, Rishikesh India",
     introParas: [
-      "Shiva Yoga Niketan's 200-hour Vinyasa Yoga Teacher Training program is accredited by Yoga Alliance (USA). Whether you are a beginner trainee or an experienced practitioner, you can enroll for this training program. Through the ancient Gurukul teaching method you will practise the vinyasa flow on a daily basis and make changes in your thought process by gaining spiritual experiences.",
+      "Shiva Yoga Niketan's 200-hour Vinyasa Yoga Teacher Training is a residential course in Rishikesh. Whether you are a beginner trainee or an experienced practitioner, you can enroll for this training program. Through the ancient Gurukul teaching method you will practise the vinyasa flow on a daily basis and make changes in your thought process by gaining spiritual experiences.",
       "Vinyasa is one of the most prominent contemporary styles of yoga, encompassing many sorts of practice — whether it is Ashtanga or Power Yoga. Vinyasa — also called 'flow' — means to organise something in a special way; for example, to improve the performance of the asanas through practice.",
       "The beginner's version of the vinyasa is Plank → Knees, Chest, Chin → Cobra → Downward-Facing Dog. The advanced version is Plank → Chaturanga Dandasana → Upward-Facing Dog → Downward-Facing Dog. When the instructor says 'go through the vinyasa at your own pace', they mean to do a plank, chaturanga, and upward-facing dog, using your breath to measure when to move on to the next pose.",
     ],
@@ -331,7 +369,7 @@ export const ALL_PROGRAMS: ProgramData[] = [
       { time: "09:30am – 10:30am", activity: "Yoga Principles & Philosophy" },
       { time: "10:30am – 11:30am", activity: "Anatomy Class" },
       { time: "11:30am – 12:30pm", activity: "Rest & Self Study" },
-      { time: "01:00pm – 02:30pm", activity: "Lunch" },
+      { time: "01:00pm – 02:00pm", activity: "Lunch" },
       { time: "02:00pm – 03:30pm", activity: "Chanting, Meditation & Yoga Nidra" },
       { time: "04:00pm – 04:30pm", activity: "Refreshing Time, Tea Break With Snacks" },
       { time: "05:00pm – 06:30pm", activity: "Multi Style Yoga Practice (Vinyasa, Hatha, Iyengar Yoga)" },
@@ -362,13 +400,14 @@ export const ALL_PROGRAMS: ProgramData[] = [
   },
   {
     slug:    "200-hrs-kundalini-yoga-teacher-training",
+    cardSummary: "Awaken your energy through kriyas, mantra, and meditation — a transformative training in the yoga of awareness.",
     title:   "200 Hrs Kundalini Yoga Teacher Training",
     badge:   "Teacher Training · Certification",
-    tagline: "A Yoga Alliance (USA) accredited immersion into the science of Kundalini — awakening the divine energy within through practice, meditation and restraint.",
+    tagline: "A residential 200-hour immersion into the science of Kundalini — awakening the divine energy within through practice, meditation and restraint.",
     heroImg: imgP2047,
     introTitle: "200 Hour Kundalini Yoga Teacher Training, Rishikesh India",
     introParas: [
-      "The 200-hour teacher training program is accredited by Yoga Alliance (USA). The purpose of running this course is that students can acquire academic knowledge along with primary yoga practice and choose yoga as their profession. Yoga is a process of continuous learning and experience — we want you to walk on the path of Yoga and experience peace and fulfilment in your life. We encourage our students to know the progressive nature of traditional yoga and the science of Kundalini; the aim is not only physical practice, but to improve life by learning the principles of yoga science.",
+      "This 200-hour teacher training is a residential course in Rishikesh. The purpose of running this course is that students can acquire academic knowledge along with primary yoga practice and choose yoga as their profession. Yoga is a process of continuous learning and experience — we want you to walk on the path of Yoga and experience peace and fulfilment in your life. We encourage our students to know the progressive nature of traditional yoga and the science of Kundalini; the aim is not only physical practice, but to improve life by learning the principles of yoga science.",
       "About Kundalini — The Kundalini is a divine power, located like a serpent at the lower point of the body. As long as it stays there, the person continues to run towards worldly subjects; but when it awakens, a spiral wave seems to rise upward — a very divine experience. There are seven chakras in our body: besides the Muladhara, the six Kundalini chakras are Swadhisthana, Manipura, Anahata, Vishuddha, Ajna and Sahasrara.",
       "One end of the Kundalini rests on the Muladhara chakra, while the other is wrapped around the spinal cord; as it moves upward, its purpose is to reach the seventh chakra, Sahasrara. If the person abandons restraint and meditation, this cycle can stop at any chakra. Continuous yoga practice, meditation and restraint can be utilised to awaken the Kundalini, and in our program all the important rules and principles for awakening it will be explained. Kundalini Yoga has had a great influence on the systems of Tantra and the Shakta community.",
     ],
@@ -400,7 +439,7 @@ export const ALL_PROGRAMS: ProgramData[] = [
       { time: "09:30am – 10:30am", activity: "Yoga Principles & Philosophy" },
       { time: "10:30am – 11:30am", activity: "Anatomy Class" },
       { time: "11:30am – 12:30pm", activity: "Rest & Self Study" },
-      { time: "01:00pm – 02:30pm", activity: "Lunch" },
+      { time: "01:00pm – 02:00pm", activity: "Lunch" },
       { time: "02:00pm – 03:30pm", activity: "Chanting, Meditation & Yoga Nidra" },
       { time: "04:00pm – 04:30pm", activity: "Refreshing Time, Tea Break With Snacks" },
       { time: "05:00pm – 06:30pm", activity: "Multi Style Yoga Practice (Vinyasa, Hatha, Iyengar Yoga)" },
@@ -450,19 +489,74 @@ function Bullet() {
 function AccordionRow({ item, isOpen, onToggle }: { item: AccordionItem; isOpen: boolean; onToggle: () => void }) {
   return (
     <div className="border-b border-[#8b8a82]/40 py-2">
-      <button type="button" onClick={onToggle} aria-expanded={isOpen} className="acc-btn">
-        <span className={`t-h4 ${isOpen ? "text-[#074240]" : "text-[#151515]"}`}>{item.title}</span>
-        <ChevronDown size={20} aria-hidden="true" />
-      </button>
-      <p hidden={!isOpen} className="t-body text-[#434a4a] pb-3">{item.body}</p>
+      <h3>
+        <button type="button" onClick={onToggle} aria-expanded={isOpen} className="acc-btn">
+          <span className={`t-h4 ${isOpen ? "text-[#074240]" : "text-[#151515]"}`}>{item.title}</span>
+          <ChevronDown size={20} aria-hidden="true" />
+        </button>
+      </h3>
+      <AccPanel open={isOpen}><p className="t-body text-[#434a4a] pb-3">{item.body}</p></AccPanel>
     </div>
   );
 }
 
+// Line with a tick
+function Tick({ children }: { children: React.ReactNode }) {
+  return (
+    <li className="flex gap-3">
+      <Check size={18} aria-hidden="true" className="mt-[0.35em] shrink-0 text-[#074240]" />
+      <span className="t-body text-[#434a4a]">{children}</span>
+    </li>
+  );
+}
+
+/** "06:00am – 07:00am" → "6:00 – 7:00 am" */
+function niceTime(time: string) {
+  const [from, to] = time.split(/\s*[–-]\s*/).map((t) => t.trim().replace(/^0/, "").replace(/\s*([ap]m)$/i, " $1"));
+  if (!to) return from;
+  return `${from.slice(-2) === to.slice(-2) ? from.replace(/ [ap]m$/i, "") : from} – ${to}`;
+}
+/** "USD 1450" → "USD 1,450" */
+const nicePrice = (price: string) => price.replace(/\b(\d{1,3})(\d{3})\b/g, "$1,$2");
+const FEE_LABELS: Record<string, string> = { "Regular Course Price": "Regular price", "Booking Before One Month": "Booked a month ahead", "Course Price For Pair (Two)": "Two people" };
+/** Name on the comparison cards: "Hatha", "Beginners". */
+const styleName = (title: string) => searchName(title).replace(/^\d+ Hour\s+/, "").replace(/\s*Yoga Teacher Training$/i, "").replace(/^Yoga Course for\s+/i, "");
+
+type OpenDate = ReturnType<typeof openDates<CourseDate>>[number];
+const DATES_SHOWN = 10; // more dates open with a button
+
+/** Course dates in two columns, one heading per year when there is more than one. */
+function DateList({ dates, course, years, children }: { dates: OpenDate[]; course: string; years: boolean; children?: React.ReactNode }) {
+  const groups = [...new Set(dates.map((d) => d.start?.getFullYear() ?? 0))].map((y) => ({ year: y, rows: dates.filter((d) => (d.start?.getFullYear() ?? 0) === y) }));
+  return (
+    <>
+      {groups.map(({ year, rows }, g) => {
+        const cells = rows.map((d) => (
+          <div key={d.period} className="flex min-h-[61px] items-center justify-between gap-3 border-b border-[#e8e0d8] py-2 last:border-b-0">
+            <span className="t-small text-[#151515]">{d.label}</span>
+            <Link to={`/application-form?course=${encodeURIComponent(course)}&date=${encodeURIComponent(d.period)}`} aria-label={`Book ${d.label}`} className="btn btn-sage !min-h-11 !px-4 !py-2">Book</Link>
+          </div>
+        ));
+        if (g === groups.length - 1 && children) cells.push(<div key="ask" className="flex min-h-[61px] items-center">{children}</div>);
+        const half = Math.ceil(cells.length / 2);
+        return (
+          <div key={year}>
+            {years && year > 0 && <h4 className="t-label pt-3 text-[#434a4a]">{year}</h4>}
+            <div className="flex flex-wrap gap-x-7">
+              <div className="flex-[1_1_250px]">{cells.slice(0, half)}</div>
+              <div className="flex-[1_1_250px]">{cells.slice(half)}</div>
+            </div>
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
 // Request-a-callback form
-function CallbackForm({ courses }: { courses: string[] }) {
+function CallbackForm({ courses, course, children }: { courses: string[]; course: string; children?: React.ReactNode }) {
   const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", course: "", mobile: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", course, mobile: "", message: "" });
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -496,6 +590,7 @@ function CallbackForm({ courses }: { courses: string[] }) {
         className="form-grid"
         onSubmit={onSubmit}
       >
+        <div className="form-grid form-2">
         <CheckedField required value={form.name} onChange={set("name")} type="text" placeholder="Your Name *" aria-label="Your Name" className="field" />
         <CheckedField required value={form.email} onChange={set("email")} type="email" placeholder="Your Email *" aria-label="Your Email" className="field" />
         <SelectMenu
@@ -506,6 +601,7 @@ function CallbackForm({ courses }: { courses: string[] }) {
           options={courses.map((c) => ({ label: c, value: c }))}
         />
         <CheckedField required value={form.mobile} onChange={set("mobile")} type="tel" placeholder="Your Mobile *" aria-label="Your Mobile" className="field" />
+        </div>
         <textarea value={form.message} onChange={set("message")} placeholder="Your Message" aria-label="Your Message" rows={4} className="field" />
         <Honeypot />
         <FormError message={sendError} />
@@ -513,6 +609,7 @@ function CallbackForm({ courses }: { courses: string[] }) {
           {sending ? "Sending…" : "Send Request"}
         </button>
       </form>
+      {children}
     </div>
   );
 }
@@ -581,6 +678,30 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
   });
 
   const courseNames = programs.map((p) => p.title);
+  const heading = searchName(prog.title) + (/rishikesh/i.test(prog.title) ? "" : " in Rishikesh");
+  const [allDates, setAllDates] = useState(false);
+  const dates = openDates(prog.dates), first = dates.find((d) => d.start);
+  const years = [...new Set(dates.map((d) => d.start?.getFullYear()).filter(Boolean))];
+  const lastDay = first && upcoming([first])[0]?.end;
+  const weeks = first?.start && lastDay ? Math.round((lastDay.getTime() - first.start.getTime()) / 604_800_000) : 0;
+  const facts = [
+    { Icon: Clock, text: prog.duration ?? (weeks ? `${weeks} weeks` : "") },
+    { Icon: MapPin, text: "Rishikesh, India" },
+    { Icon: CalendarDays, text: first?.start ? `Next start: ${first.start.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}` : "" },
+    { Icon: Award, text: prog.certificate ?? "" },
+  ].filter((f) => f.text);
+  const shortTopics = (prog.topics ?? []).every((t) => t.body.length <= 170);
+  const whatsapp = (text: string) => `https://wa.me/${(prog.assistanceWhatsapp || SITE.phoneDisplay).replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
+  const helpNote = prog.assistanceNote ?? "Do you have a question?", asks = /\s*please contact us at:?\s*$/i;
+  const help = (prog.assistanceEmail || prog.assistanceWhatsapp) && (
+    <p className="t-small text-[#2f3a38]">
+      {helpNote.replace(asks, "")}{" "}
+      {prog.assistanceEmail && <>{asks.test(helpNote) ? "write to" : "Write to"} <a href={`mailto:${prog.assistanceEmail}`} className="link">{prog.assistanceEmail}</a></>}
+      {prog.assistanceEmail && prog.assistanceWhatsapp && " or "}
+      {prog.assistanceWhatsapp && <><a href={whatsapp(`Hello, I have a question about the ${searchName(prog.title)}.`)} target="_blank" rel="noreferrer" className="link">WhatsApp {SITE.phoneDisplay}</a></>}.
+    </p>
+  );
+  const refundNote = prog.feesNotes?.some((n) => /refund/i.test(n));
 
   // Teachers chosen for this course in Sanity; if none are chosen, the school's own teachers.
   const { teachers: cmsTeachers } = useCms();
@@ -591,39 +712,46 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
   return (
     <div className="bg-[#f8f3ed]">
 
-      <PageHero long tone="white" title={prog.title} image={prog.heroImg} imageAlt={prog.title} imagePosition="object-top" above={<span className="tag">{prog.badge}</span>}>
+      <PageHero long tone="white" title={heading} image={prog.heroImg} imageAlt={prog.heroAlt ?? heading} imagePosition="object-top">
         <p className="t-lead text-[#434a4a] max-w-[520px]">{prog.tagline}</p>
+        <ul className="grid w-full max-w-[520px] gap-x-5 gap-y-2.5 sm:grid-cols-2">
+          {facts.map(({ Icon, text }) => (
+            <li key={text} className="t-small flex items-center gap-2.5 text-[#151515]"><Icon size={18} strokeWidth={1.8} aria-hidden="true" className="shrink-0 text-[#074240]" />{text}</li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap gap-3">
+          <Link to={`/application-form?course=${encodeURIComponent(prog.title)}`} className="btn btn-teal">Register Now</Link>
+          <Link to="#dates" className="btn btn-outline">See dates and fees</Link>
+        </div>
       </PageHero>
 
       {/* ── Main 2-col layout ── */}
       <section className="sec">
         <div className="wrap flex flex-col lg:flex-row gap-10 lg:gap-14 xl:gap-20 items-start">
 
-          {/* ── Left sidebar ── */}
-          <div className="w-full lg:w-[300px] xl:w-[340px] shrink-0 order-last lg:order-none flex flex-col gap-5 lg:sticky lg:top-24">
-
-            <div className="bg-[#c3dbc5] rounded-[20px] p-6 lg:p-7 flex flex-col gap-4">
-              <p className="t-eyebrow text-[#151515]">
-                Our Programs
-              </p>
-              <div className="flex flex-col">
+          {/* ── Side cards: beside the text on computers, two in a row on tablets, one below the other on phones ── */}
+          <div className="order-last grid w-full shrink-0 gap-5 sm:grid-cols-2 lg:order-none lg:flex lg:w-[300px] lg:flex-col lg:self-stretch xl:w-[340px]">
+            <nav aria-label="Our Programs" className="flex flex-col gap-2 rounded-[20px] bg-[#c3dbc5] p-6 lg:p-7">
+              <p className="t-eyebrow text-[#151515]">Our Programs</p>
+              <div className="flex flex-1 flex-col">
                 {programs.map((p) => (
                   <Link
                     key={p.slug}
                     to={`/programs/${p.slug}`}
-                    className="flex items-center justify-between gap-3 py-2.5 border-b border-[#074240]/15 last:border-0 group"
+                    aria-current={p.slug === prog.slug ? "page" : undefined}
+                    className="group flex min-h-12 flex-1 items-center justify-between gap-3 border-b border-[#074240]/15 py-2.5 last:border-0 lg:min-h-11"
                   >
                     <span className={`t-small transition-colors ${p.slug === prog.slug ? "text-[#074240]" : "text-[#151515] group-hover:text-[#074240]"}`}>
-                      {p.title}
+                      {searchName(p.title)}
                     </span>
                     <ArrowUpRight size={18} aria-hidden="true" className="shrink-0" />
                   </Link>
                 ))}
               </div>
-            </div>
+            </nav>
 
-            {/* Book a Consultation */}
-            <div className="card flex flex-col gap-4">
+            {/* Stays in view while the text scrolls */}
+            <div className="card flex flex-col gap-4 lg:sticky lg:top-24">
               <h2 className="t-eyebrow text-[#151515]">Book a Consultation</h2>
               <BookingBox />
             </div>
@@ -642,12 +770,21 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
                   {para}
                 </p>
               ))}
-              <Link
-                to={`/application-form?course=${encodeURIComponent(prog.title)}`}
-                className="btn btn-teal self-start"
-              >
-                Register Now
-              </Link>
+              {prog.goodFor && (
+                <div className="flex flex-wrap gap-5">
+                  <div className="flex flex-[1_1_280px] flex-col gap-3.5 rounded-[20px] bg-[#e3ecdf] p-6 lg:p-7">
+                    <h3 className="t-h4 text-[#151515]">Choose this course if you</h3>
+                    <ul className="flex flex-col gap-2.5">{prog.goodFor.map((x) => <Tick key={x}>{x}</Tick>)}</ul>
+                  </div>
+                  {prog.otherIf && (
+                    <div className="flex flex-[1_1_280px] flex-col gap-3.5 rounded-[20px] bg-[#f3ebe0] p-6 lg:p-7">
+                      <h3 className="t-h4 text-[#151515]">{prog.slug.startsWith("200") ? "Choose another course if you" : "Choose a teacher training if you"}</h3>
+                      <ul className="flex flex-col gap-2.5">{prog.otherIf.map((x) => <Tick key={x}>{x}</Tick>)}</ul>
+                      <Link to="#compare" className="tap t-body mt-auto gap-1.5 self-start text-[#074240]"><span className="link">{prog.slug.startsWith("200") ? "Compare all courses" : "Compare the 200-hour trainings"}</span><ArrowRight size={16} aria-hidden="true" /></Link>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* What You Will Learn (bulleted paragraphs) */}
@@ -669,7 +806,16 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
             {prog.topics && prog.topics.length > 0 && (
               <div className="flex flex-col gap-4 lg:gap-6">
                 <SectionHeading>{prog.topicsHeading ?? "Course Curriculum"}</SectionHeading>
-                <div className="flex flex-col gap-4">
+                {shortTopics ? (
+                  <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2 xl:grid-cols-3">
+                    {prog.topics.map((t) => (
+                      <div key={t.title} className="flex flex-col gap-1.5 border-t border-[#cfc6bb] pt-4">
+                        <h3 className="t-h4 text-[#151515]">{t.title}</h3>
+                        <p className="t-small text-[#434a4a]">{t.body}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : <div className="flex flex-col gap-4">
                   {prog.topics.map((item, i) => (
                     <AccordionRow
                       key={item.title}
@@ -678,105 +824,81 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
                       onToggle={() => setOpenIdx(openIdx === i ? -1 : i)}
                     />
                   ))}
-                </div>
+                </div>}
               </div>
             )}
 
-            {/* Ethics & Behaviour */}
-            {prog.ethicsPoints && prog.ethicsPoints.length > 0 && (
-              <div className="flex flex-col gap-4 lg:gap-6">
-                <SectionHeading>{prog.ethicsTitle ?? "Ethics and Behaviour"}</SectionHeading>
-                <ul className="flex flex-col gap-4">
-                  {prog.ethicsPoints.map((pt, i) => (
-                    <li key={i} className="flex gap-3">
-                      <Bullet />
-                      <p className="t-body text-[#434a4a]">{pt}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* Daily Schedule table */}
+            {/* Daily schedule in two halves */}
             {prog.schedule && prog.schedule.length > 0 && (
               <div className="flex flex-col gap-4 lg:gap-6">
                 <SectionHeading>{prog.scheduleTitle ?? "Daily Schedule"}</SectionHeading>
-                {prog.scheduleNote && (
-                  <p className="t-small text-[#434a4a]">{prog.scheduleNote}</p>
-                )}
-                <div className="rounded-[20px] overflow-hidden border border-[#e8e0d8]">
-                  <div className="flex bg-[#074240] text-white">
-                    <div className="t-small w-[42%] sm:w-[38%] px-4 sm:px-5 py-3.5">Time</div>
-                    <div className="t-small flex-1 px-4 sm:px-5 py-3.5">Schedule</div>
-                  </div>
-                  {prog.schedule.map((row, i) => (
-                    <div key={i} className={`flex ${i % 2 === 0 ? "bg-white" : "bg-[#f8f3ed]"}`}>
-                      <div className="t-small w-[42%] sm:w-[38%] px-4 sm:px-5 py-3 text-[#151515]">{row.time}</div>
-                      <div className="t-small flex-1 px-4 sm:px-5 py-3 text-[#434a4a]">{row.activity}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Fees & Registration */}
-            {prog.fees && prog.fees.length > 0 && (
-              <div className="flex flex-col gap-4 lg:gap-6">
-                <SectionHeading>{prog.feesTitle ?? "Fees & Registration"}</SectionHeading>
-                <div className="bg-white rounded-[20px] p-6 lg:p-[40px] flex flex-col gap-4 border border-[#e8e0d8]">
-                  {prog.registrationFee && (
-                    <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#e8e0d8]">
-                      <span className="t-body text-[#151515]">Registration Fee</span>
-                      <span className="t-h4 text-[#074240]">{prog.registrationFee}</span>
-                    </div>
-                  )}
-                  {prog.fees.map((fee, i) => (
-                    <div key={i} className="flex items-center justify-between gap-4">
-                      <span className="t-body text-[#434a4a]">{fee.label}</span>
-                      <span className="t-h4 text-[#151515]">{fee.price}</span>
-                    </div>
-                  ))}
-                  {prog.feesNotes && prog.feesNotes.length > 0 && (
-                    <div className="flex flex-col gap-1.5 pt-3 mt-1 border-t border-[#e8e0d8]">
-                      {prog.feesNotes.map((n, i) => (
-                        <p key={i} className="t-small text-[#434a4a]">{n}</p>
+                {prog.scheduleNote && <p className="t-body text-[#434a4a]">{prog.scheduleNote}</p>}
+                <div className="flex flex-wrap gap-x-10 rounded-[20px] bg-white px-5 py-3 lg:px-7 lg:py-4">
+                  {[prog.schedule.slice(0, Math.ceil(prog.schedule.length / 2)), prog.schedule.slice(Math.ceil(prog.schedule.length / 2))].map((half, h) => (
+                    <dl key={h} className="flex-[1_1_300px]">
+                      {half.map((row) => (
+                        <div key={row.time} className="t-small flex gap-4 border-b border-[#ece5dc] py-3">
+                          <dt className="w-[128px] shrink-0 text-[#074240] sm:w-[156px]">{niceTime(row.time)}</dt>
+                          <dd className="text-[#151515]">{row.activity}</dd>
+                        </div>
                       ))}
+                    </dl>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Dates beside the course fee */}
+            {(dates.length > 0 || !!prog.fees?.length) && (
+              <div id="dates" className="flex flex-col gap-4 lg:gap-6">
+                <SectionHeading>Dates and fees</SectionHeading>
+                <div className="flex flex-wrap gap-5">
+                  <div className="flex flex-[1.9_1_min(100%,540px)] flex-col gap-3 rounded-[20px] bg-white p-5 lg:p-7">
+                    <h3 className="t-h4 text-[#151515]">Course dates{years.length === 1 ? ` ${years[0]}` : ""}</h3>
+                    <div>
+                      <DateList dates={dates.slice(0, DATES_SHOWN)} course={prog.title} years={years.length > 1}>
+                        {dates.length < DATES_SHOWN && (
+                          <a href={whatsapp(`Hello, I am interested in the ${searchName(prog.title)}. Do you have other dates?`)} target="_blank" rel="noreferrer" className="tap t-small gap-1.5 text-[#074240]"><span className="link">Need other dates? Ask us</span><ArrowRight size={16} aria-hidden="true" /></a>
+                        )}
+                      </DateList>
+                      {dates.length > DATES_SHOWN && (
+                        <>
+                          <AccPanel id="more-dates" open={allDates}><DateList dates={dates.slice(DATES_SHOWN)} course={prog.title} years={years.length > 1} /></AccPanel>
+                          <button type="button" aria-expanded={allDates} aria-controls="more-dates" onClick={() => setAllDates(!allDates)} className="btn btn-outline mt-3 w-full">
+                            {allDates ? "Show fewer dates" : `Show all ${dates.length} dates`} <ChevronDown size={18} aria-hidden="true" className={`transition-transform duration-300 ${allDates ? "rotate-180" : ""}`} />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                  {prog.fees && prog.fees.length > 0 && (
+                    <div className="flex flex-[1_1_min(100%,290px)] flex-col gap-3 rounded-[20px] bg-white p-5 lg:p-7">
+                      <h3 className="t-h4 text-[#151515]">Course fee</h3>
+                      <dl>
+                        {[...prog.fees.map((f) => ({ label: FEE_LABELS[f.label] ?? f.label, price: f.price })), ...(prog.registrationFee ? [{ label: "Registration fee", price: prog.registrationFee.replace(/\s*\(.*\)/, "") }] : [])].map((f) => (
+                          <div key={f.label} className="flex items-baseline justify-between gap-4 border-b border-[#e8e0d8] py-3 last:border-b-0">
+                            <dt className="t-small text-[#151515]">{f.label}</dt>
+                            <dd className="t-h4 whitespace-nowrap text-[#074240]">{nicePrice(f.price)}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <div className="mt-auto flex flex-col gap-1">
+                        {[...(prog.registrationFee && !refundNote ? ["The registration fee is not refundable."] : []), ...(prog.feesNotes ?? [])].map((n) => <p key={n} className="t-small text-[#434a4a]">{n}</p>)}
+                      </div>
                     </div>
                   )}
                 </div>
               </div>
             )}
 
-            {/* Upcoming Dates */}
-            {prog.dates && prog.dates.length > 0 && (
-              <div className="flex flex-col gap-4 lg:gap-6">
-                <SectionHeading>{prog.datesTitle ?? "Upcoming Course Dates"}</SectionHeading>
-                <div className="flex flex-col gap-3">
-                  {prog.dates.map((d, i) => (
-                    <div key={i} className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 bg-white rounded-[20px] px-5 lg:px-7 py-4 border border-[#e8e0d8]">
-                      <span className="t-body flex-1 text-[#151515]">{d.period}</span>
-                      <span className="t-h5 text-[#074240] sm:w-[100px] sm:text-right">{d.price}</span>
-                      <Link to={`/application-form?course=${encodeURIComponent(prog.title)}&date=${encodeURIComponent(d.period)}`} className="btn btn-sage">
-                        Book Now
-                      </Link>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Course Fee Includes */}
+            {/* What is included */}
             {prog.includes && prog.includes.length > 0 && (
               <div className="flex flex-col gap-4 lg:gap-6">
                 <SectionHeading>{prog.includesTitle ?? "Course Fee Includes"}</SectionHeading>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
-                  {prog.includes.map((item, i) => (
-                    <div key={i} className="flex gap-3">
-                      <Bullet />
-                      <p className="t-body text-[#434a4a]">{item}</p>
-                    </div>
-                  ))}
-                </div>
+                <ul className="grid gap-x-10 gap-y-2.5 sm:grid-flow-col sm:grid-cols-2 sm:[grid-template-rows:repeat(var(--rows),auto)]" style={{ "--rows": Math.ceil(prog.includes.length / 2) } as React.CSSProperties}>
+                  {prog.includes.map((item) => <Tick key={item}>{item}</Tick>)}
+                </ul>
+                <p className="t-small text-[#434a4a]">Flights, visa, travel insurance and personal expenses are not included.</p>
               </div>
             )}
 
@@ -788,38 +910,42 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
               </div>
             )}
 
-            {/* Callback form */}
-            {prog.showCallbackForm && <CallbackForm courses={courseNames} />}
-
-            {/* Assistance */}
-            {(prog.assistanceEmail || prog.assistanceWhatsapp) && (
-              <div className="bg-[#074240] rounded-[20px] p-6 lg:p-10 flex flex-col gap-4 text-white">
-                <p className="t-h3">{prog.assistanceTitle ?? "Assistance"}</p>
-                {prog.assistanceNote && (
-                  <p className="t-small text-white/80">{prog.assistanceNote}</p>
-                )}
-                <div className="flex flex-col gap-2 mt-1">
-                  {prog.assistanceEmail && (
-                    <a href={`mailto:${prog.assistanceEmail}`} className="t-body text-[#c3dbc5] hover:text-white transition-colors">
-                      E-mail: {prog.assistanceEmail}
-                    </a>
-                  )}
-                  {prog.assistanceWhatsapp && (
-                    <a href={`https://wa.me/${prog.assistanceWhatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer" className="t-body text-[#c3dbc5] hover:text-white transition-colors">
-                      WhatsApp: {prog.assistanceWhatsapp}
-                    </a>
-                  )}
-                </div>
+            {/* Good to know / rules */}
+            {prog.ethicsPoints && prog.ethicsPoints.length > 0 && (
+              <div className="flex flex-col gap-4 lg:gap-6">
+                <SectionHeading>{prog.ethicsTitle ?? "Good to know before you book"}</SectionHeading>
+                <ul className="flex flex-col gap-2.5">{prog.ethicsPoints.map((pt) => <Tick key={pt}>{pt}</Tick>)}</ul>
               </div>
             )}
 
-            {/* Teachers section */}
+            {/* Teachers */}
             <div className="flex flex-col gap-4 lg:gap-6">
-              <SectionHeading>{chosen ? "Program Teachers" : "Our Teachers"}</SectionHeading>
+              <SectionHeading>Your teachers</SectionHeading>
               <div className="grid gap-5 sm:grid-cols-3">
-              {faculty.map((t) => <TeacherCard key={t.slug} name={t.name} title={t.title} photo={t.photo} slug={t.slug} compact />)}
-            </div>
+                {faculty.map((t) => <TeacherCard key={t.slug} name={t.name} title={t.title} photo={t.photo} slug={t.slug} compact />)}
+              </div>
               <Link to="/teachers" className="group tap self-start"><ArrowText>View More</ArrowText></Link>
+            </div>
+
+            {/* Callback form with the contact line */}
+            {prog.showCallbackForm ? <CallbackForm courses={courseNames} course={prog.title}>{help}</CallbackForm> : help && <div className="rounded-[20px] bg-[#c3dbc5] p-6 lg:p-10">{help}</div>}
+
+            {/* All courses side by side */}
+            <div id="compare" className="flex flex-col gap-4 lg:gap-6">
+              <SectionHeading>Which course suits you?</SectionHeading>
+              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                {programs.map((p) => {
+                  const here = p.slug === prog.slug;
+                  return (
+                    <div key={p.slug} className={`flex flex-col gap-2.5 rounded-[20px] p-6 ${here ? "bg-[#c3dbc5]" : "bg-white"}`}>
+                      <h3 className="t-h4 text-[#151515]">{styleName(p.title)}</h3>
+                      <p className="t-small text-[#434a4a]">{p.cardSummary || p.tagline}</p>
+                      {here ? <p className="t-small mt-auto flex min-h-11 items-center text-[#074240]">You are here</p>
+                        : <Link to={`/programs/${p.slug}`} className="tap t-small mt-auto gap-1.5 text-[#074240]"><span className="link">{searchName(p.title).replace(/ Yoga Teacher Training$/i, "").replace(/^Yoga Course for Beginners$/i, "Beginners course")}</span><ArrowRight size={16} aria-hidden="true" /></Link>}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
           </div>
@@ -827,11 +953,6 @@ function ProgramDetail({ slugParam, programs }: { slugParam: string; programs: P
       </section>
 
       <FaqSection title={`Questions about the ${searchName(prog.title)}`} items={programFaqs(prog)} />
-
-      <PrevNext
-        prev={prev && { to: `/programs/${prev.slug}`, title: prev.title }}
-        next={next && { to: `/programs/${next.slug}`, title: next.title }}
-      />
 
     </div>
   );

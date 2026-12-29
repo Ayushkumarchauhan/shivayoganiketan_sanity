@@ -1,0 +1,50 @@
+{
+  "title": "Yoga Course for Beginners",
+  "badge": "4 weeks",
+  "duration": "4 weeks, 6 days a week",
+  "tagline": "Learn yoga from the very start. Four weeks of postures, breathing, meditation and philosophy, with your room and vegetarian meals included. No experience needed.",
+  "cardSummary": "For your own practice, from the very start: four weeks of postures, breathing, meditation and philosophy in Rishikesh.",
+  "seo": {"metaTitle": "Yoga Course for Beginners in Rishikesh, India | 4 Weeks", "metaDescription": "A four-week yoga course for beginners in Rishikesh: asana, pranayama, meditation and philosophy from the very start. See dates, fees and what is included."},
+  "introTitle": "Is this course for you?",
+  "introParas": ["This four-week yoga course in Rishikesh, India, is for people who are new to yoga, or who have tried a few classes and want a proper foundation. You live at the school and practise with our teachers in a small group, six days a week."],
+  "goodFor": ["want to learn yoga from the basics", "want a practice you can continue at home", "want breathing, meditation and philosophy as well as postures"],
+  "otherIf": ["want to teach yoga to others", "already practise and want to go further"],
+  "topicsHeading": "What you will learn",
+  "topics": [
+    { "title": "Yoga postures (asana)", "body": "The basic Hatha postures, step by step, with corrections and variations for your body." },
+    { "title": "Breathing (pranayama)", "body": "Simple breathing practices, taught every morning before the posture class." },
+    { "title": "Meditation and yoga nidra", "body": "How to sit, settle the mind and rest deeply, with guided sessions every afternoon." },
+    { "title": "Yoga philosophy", "body": "Where yoga comes from and what the Yoga Sutras, Hatha Yoga Pradipika and Bhagavad Gita teach." },
+    { "title": "How your body works", "body": "Basic anatomy, so you understand what each posture does and how to practise with care." },
+    { "title": "Mantra and kirtan", "body": "Chanting and singing together, part of traditional yoga life in Rishikesh." }
+  ],
+  "scheduleTitle": "A day on the course",
+  "scheduleNote": "Seven to eight hours a day, six days a week. The timetable may change if needed.",
+  "schedule": [
+    { "time": "06:00am – 07:00am", "activity": "Breathing, cleansing practices and meditation" },
+    { "time": "07:30am – 09:00am", "activity": "Hatha yoga postures" },
+    { "time": "09:00am – 09:30am", "activity": "Tea and breakfast" },
+    { "time": "09:30am – 10:30am", "activity": "Yoga principles and philosophy" },
+    { "time": "10:30am – 11:30am", "activity": "Anatomy class" },
+    { "time": "11:30am – 12:30pm", "activity": "Rest and self-study" },
+    { "time": "01:00pm – 02:00pm", "activity": "Lunch" },
+    { "time": "02:00pm – 03:30pm", "activity": "Chanting, meditation and yoga nidra" },
+    { "time": "04:00pm – 04:30pm", "activity": "Tea and snacks" },
+    { "time": "05:00pm – 06:30pm", "activity": "Hatha yoga postures" },
+    { "time": "06:30pm – 07:30pm", "activity": "Rest or sharing with the group" },
+    { "time": "07:30pm – 08:30pm", "activity": "Dinner" },
+    { "time": "08:30pm – 09:30pm", "activity": "Kirtan or meditation" },
+    { "time": "10:00pm", "activity": "Lights off" }
+  ],
+  "feesNotes": ["The registration fee is part of the course fee and is not refundable. You pay the rest when you arrive."],
+  "includesTitle": "What is included",
+  "includes": ["Private room with its own bathroom", "Three vegetarian meals a day, cooked in our kitchen", "Herbal tea and filtered water", "Free Wi-Fi", "Course material, two yoga books and a notebook", "Two weekend tours", "Rafting on the Ganges", "Your Beginner certificate"],
+  "certificate": "Beginner certificate",
+  "ethicsTitle": "Good to know before you book",
+  "ethicsPoints": ["Food at the school is vegetarian only.", "Please come to class on time, so the group can start together.", "You should be in good general health. If you have a medical condition or an injury, ask your doctor first and tell us before you book.", "The practice can be adapted to you, so tell your teacher what you need."],
+  "assistanceNote": "Questions about the beginner course, payment or your visa?",
+  "faqs": [
+    { "title": "Do I need any yoga experience?", "body": "No. The course is made for newcomers and starts with the basics." },
+    { "title": "Can I teach yoga after this course?", "body": "This course is for your own practice, and you receive a Beginner certificate. To become a teacher, choose one of our 200-hour teacher trainings." }
+  ]
+}

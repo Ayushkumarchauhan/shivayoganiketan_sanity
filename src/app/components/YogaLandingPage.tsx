@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router";
-import { FaqSection, submitForm, Honeypot, FormError, CheckedField } from "./SiteExtras";
+import { Link, useNavigate } from "react-router";
+import { AccPanel, FaqSection, submitForm, Honeypot, FormError, CheckedField } from "./SiteExtras";
 import { schoolFaqs, upcoming } from "../seo";
 import { CardRow, DatePicker, PhotoCard, TeacherCard } from "./Kit";
 import { ChevronDown } from "lucide-react";
@@ -41,7 +41,7 @@ import imgRectangle40313 from "../../assets/site/gallery-ghat.webp";
 import imgRectangle40314 from "../../assets/site/gallery-studio.webp";
 import imgRectangle40318 from "../../assets/site/gallery-class-3.webp";
 import imgVector1 from "../../assets/site/icon-flower-small.webp";
-import imgHome3 from "../../assets/site/home-wellness.webp";
+import imgClass from "../../assets/site/contact-class.webp";
 import imgHome4 from "../../assets/site/home-booking.webp";
 
 // ─── HERO ──────────────────────────────────────────────────────────────────────
@@ -159,10 +159,10 @@ const STATS = [
 // right place — trainings have detail pages under /programs, the two retreats
 // link to the retreats listing. Dates & prices are easy to edit here.
 export const RETREATS = [
-  { title: "Yoga Course for Beginners",      href: "/programs/yoga-course-for-beginners",              img: imgP2048, date: "4-Week Course",     location: "Rishikesh, India", type: "Foundation",        price: "On request", desc: "A four-week preparatory series introducing newcomers to all the basic fundamentals of yoga." },
-  { title: "200 Hr Hatha Yoga TTC",          href: "/programs/200-hrs-hatha-yoga-teacher-training",    img: imgP2049, date: "7 Jul – 3 Aug 2027", location: "Rishikesh, India", type: "Yoga Alliance, USA", price: "USD 1450", desc: "A 200-hour Hatha teacher training in compliance with Yoga Alliance (USA) standards." },
-  { title: "200 Hr Vinyasa Yoga TTC",        href: "/programs/200-hrs-vinyasa-yoga-teacher-training",  img: imgP2050, date: "7 Jul – 3 Aug 2027", location: "Rishikesh, India", type: "Yoga Alliance, USA", price: "USD 1450", desc: "Accredited by Yoga Alliance (USA) — open to beginner trainees and practitioners alike." },
-  { title: "200 Hr Kundalini Yoga TTC",      href: "/programs/200-hrs-kundalini-yoga-teacher-training",img: imgP2051, date: "7 Jul – 3 Aug 2027", location: "Rishikesh, India", type: "Yoga Alliance, USA", price: "USD 1450", desc: "Blend academic knowledge with primary yoga practice on this accredited program." },
+  { title: "Yoga Course for Beginners",      href: "/programs/yoga-course-for-beginners",              img: imgP2048, date: "4-Week Course",     location: "Rishikesh, India", type: "4 weeks",           price: "On request", desc: "For your own practice, from the very start: four weeks of postures, breathing, meditation and philosophy in Rishikesh." },
+  { title: "200 Hr Hatha Yoga TTC",          href: "/programs/200-hrs-hatha-yoga-teacher-training",    img: imgP2049, date: "7 Jul – 3 Aug 2027", location: "Rishikesh, India", type: "Teacher Training", price: "USD 1450", desc: "A residential 200-hour Hatha teacher training: practice, philosophy, anatomy and teaching." },
+  { title: "200 Hr Vinyasa Yoga TTC",        href: "/programs/200-hrs-vinyasa-yoga-teacher-training",  img: imgP2050, date: "7 Jul – 3 Aug 2027", location: "Rishikesh, India", type: "Teacher Training", price: "USD 1450", desc: "A residential 200-hour Vinyasa training, open to beginner trainees and practitioners alike." },
+  { title: "200 Hr Kundalini Yoga TTC",      href: "/programs/200-hrs-kundalini-yoga-teacher-training",img: imgP2051, date: "7 Jul – 3 Aug 2027", location: "Rishikesh, India", type: "Teacher Training", price: "USD 1450", desc: "Blend academic knowledge with primary yoga practice on this residential program." },
   { title: "15 Days Meditation & Yoga Retreat", href: "/retreats",                                    img: imgP2052, date: "Year-round",        location: "Rishikesh, India", type: "Retreat",           price: "From USD 650", desc: "One of the most precise and affordable 15-day rejuvenating yoga experiences, offered all year round." },
   { title: "7 Days Meditation & Yoga Retreat",  href: "/retreats",                                    img: imgP2049, date: "Year-round",        location: "Rishikesh, India", type: "Retreat",           price: "From USD 400", desc: "A wonderful recreating holiday for beginners and instructors — understand your body and its patterns." },
 ];
@@ -188,12 +188,21 @@ const GALLERY_ROW1 = [imgRectangle40317, imgRectangle40311, imgRectangle40316];
 const GALLERY_ALT = ["A large yoga class in white at the hall", "Morning practice on the terrace", "Students in boat pose on red mats", "The Shiva statue in the River Ganges, Rishikesh", "Bathing steps beside the River Ganges", "Boat pose practice in the wooden studio", "Students in prayer position during class"];
 const GALLERY_ROW2 = [imgRectangle40315, imgRectangle40313, imgRectangle40314, imgRectangle40318];
 
-const CONDITIONS = [
-  { id: "tension",   label: "Tension & Stress Release",        desc: "Let go of daily pressure through a blend of therapeutic yoga, breathwork, and energy balancing practices. Our approach helps dissolve built-up tension in both body and mind." },
-  { id: "emotional", label: "Emotional Fatigue & Burnout",     desc: "" },
-  { id: "chronic",   label: "Chronic Pain & Discomfort",       desc: "" },
-  { id: "sleep",     label: "Sleep & Nervous System Support",  desc: "" },
-  { id: "digestive", label: "Digestive & Gut Health Support",  desc: "" },
+// What a stay offers. Describes the days at the school and never promises to treat an illness.
+// Facts come from the retreat and course pages: change them here if the daily programme changes.
+const BENEFITS = [
+  { id: "stress", label: "Stress & Tension",
+    text: "Stepping away from daily noise is a good start. Our retreat days begin before sunrise with breathwork and a slow, grounding practice, and afternoons are free for rest or a walk in nature. Many people find that regular yoga and breathing practice help them feel calmer.",
+    link: "See the 7-day yoga retreat", to: "/retreats/7-days-meditation-and-yoga-retreat" },
+  { id: "stiffness", label: "Stiff Back, Neck & Shoulders",
+    text: "Long hours of sitting leave many of us stiff. Our retreats in Rishikesh start the day with a slow, grounding practice and include workshops on alignment. Every session has variations for beginners, and groups are kept small. Tell your teacher about any pain or injury before class, so the practice can be adapted for you.",
+    link: "See the yoga course for beginners", to: "/programs/yoga-course-for-beginners" },
+  { id: "sleep", label: "Better Sleep Habits",
+    text: "An early start and a quiet evening give the day a steady shape. Retreat evenings are for restorative yoga, yoga nidra (guided deep relaxation) or a candle-lit meditation. Fifteen days give you time to settle into this rhythm and take a simple evening routine home.",
+    link: "See the 15-day yoga retreat", to: "/retreats/15-days-meditation-and-yoga-retreat" },
+  { id: "food", label: "Simple Food & Daily Rhythm",
+    text: "Meals at the school are vegetarian. On retreat, the morning practice is followed by a sattvic breakfast: fresh, simple food in the yogic tradition. Teachers and students share the same daily rhythm, so you can ask your questions over breakfast as easily as in class.",
+    link: "Read about our school", to: "/about" },
 ];
 
 // ─── TESTIMONIAL SUB-COMPONENTS (module-level — not nested inside parent) ─────
@@ -355,7 +364,7 @@ function UpcomingRetreatsSection() {
           <div className="flex flex-col gap-3">
             <SectionBadge text="Teacher Training in Rishikesh" />
             <h2 className="t-h2 text-[#151515]">Yoga Teacher <span className="accent">Training</span></h2>
-            <p className="t-label text-[#434a4a]">Hatha · Kundalini · Vinyasa · Meditation — accredited by Yoga Alliance, USA</p>
+            <p className="t-label text-[#434a4a]">Hatha · Kundalini · Vinyasa · Meditation</p>
           </div>
           <div className="flex shrink-0"><OutlinedButton label="View all Programs" to="/programs" /></div>
         </div>
@@ -521,7 +530,7 @@ function GallerySection() {
 // ─── WELLNESS ─────────────────────────────────────────────────────────────────
 
 function WellnessSection() {
-  const [expanded, setExpanded] = useState<string>("tension");
+  const [expanded, setExpanded] = useState<string>(BENEFITS[0].id);
 
   return (
     <section className="sec">
@@ -529,11 +538,9 @@ function WellnessSection() {
         {/* Header row */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex flex-col gap-4 lg:gap-5">
-            <SectionBadge text="How We Support Your Healing" />
+            <SectionBadge text="Why Come to Rishikesh" />
             <h2 className="t-h2 text-[#151515]">
-              Supporting Your Journey
-              <br />
-              <span className="accent">Back to Balance.</span>
+              How a Yoga Retreat in Rishikesh <span className="accent">Can Help You</span>
             </h2>
           </div>
           <img src={imgVector1} alt="" loading="lazy" decoding="async" className="w-[60px] h-[60px] lg:w-[120px] lg:h-[120px] shrink-0 hidden sm:block" />
@@ -543,28 +550,34 @@ function WellnessSection() {
         <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-20">
           {/* Accordion */}
           <div className="flex flex-col gap-3.5 w-full lg:w-[52%] lg:shrink-0">
-            {CONDITIONS.map((c) => {
-              const isOpen = c.id === expanded;
+            {BENEFITS.map((b) => {
+              const isOpen = b.id === expanded;
               return (
-                <div key={c.id} className={`rounded-[20px] px-5 lg:px-7 py-3 transition-colors duration-300 ${isOpen ? "bg-[#c3dbc5]" : "bg-white"}`}>
-                  {c.desc ? (
-                    <button type="button" aria-expanded={isOpen} onClick={() => setExpanded(isOpen ? "" : c.id)} className="acc-btn">
-                      <span className="t-h4 text-[#151515]">{c.label}</span>
+                <div key={b.id} className={`rounded-[20px] px-5 lg:px-7 py-3 transition-colors duration-300 ${isOpen ? "bg-[#c3dbc5]" : "bg-white"}`}>
+                  <h3>
+                    <button type="button" aria-expanded={isOpen} aria-controls={`benefit-${b.id}`} onClick={() => setExpanded(isOpen ? "" : b.id)} className="acc-btn">
+                      <span className="t-h4 text-[#151515]">{b.label}</span>
                       <ChevronDown size={20} aria-hidden="true" />
                     </button>
-                  ) : (
-                    <p className="t-h4 text-[#151515] flex min-h-[48px] items-center">{c.label}</p>
-                  )}
-                  {c.desc && <p hidden={!isOpen} className="t-body text-[#151515] pb-3">{c.desc}</p>}
+                  </h3>
+                  <AccPanel id={`benefit-${b.id}`} open={isOpen}>
+                    <div className="pb-2">
+                      <p className="t-body text-[#151515]">{b.text}</p>
+                      <Link to={b.to} className="t-body link tap">{b.link}</Link>
+                    </div>
+                  </AccPanel>
                 </div>
               );
             })}
+            <p className="t-small text-[#434a4a] px-1 pt-1">
+              Yoga does not replace medical care. If you have a health condition, ask your doctor first and tell us before you book.
+            </p>
           </div>
 
           {/* Image */}
           <div className="w-full lg:flex-1">
             <div className="w-full h-[300px] sm:h-[420px] lg:h-[520px] overflow-hidden rounded-t-[16px] lg:rounded-t-[20px] rounded-b-[120px] sm:rounded-b-[200px] lg:rounded-b-[300px]">
-              <img {...fit(imgHome3, ["(min-width: 1024px)", "min(48vw, 690px)", "520px"], ["(min-width: 640px)", "96vw", "420px"], ["", "94vw", "300px"])} alt="Wellness" loading="lazy" decoding="async" className="w-full h-full object-cover object-center" />
+              <img {...fit(imgClass, ["(min-width: 1024px)", "min(48vw, 690px)", "520px"], ["(min-width: 640px)", "96vw", "420px"], ["", "94vw", "300px"])} alt="Yoga students in white stretching their arms out to the sides during a class in the practice hall" loading="lazy" decoding="async" className="w-full h-full object-cover object-center" />
             </div>
           </div>
         </div>

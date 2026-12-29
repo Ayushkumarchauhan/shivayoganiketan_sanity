@@ -36,7 +36,7 @@ GitHub Actions → opens the website every 30 minutes → e-mail to bhupesh.yoga
 - Do not change `SmoothScroll.tsx`.
 - No visible breadcrumbs. No play or pause button under moving rows.
 - Logo colours stay as in the original logo.
-- Buttons are never lilac; small tags are lilac and square, so nobody takes a tag for a button.
+- Small tags are outlined and square, on photos see-through black, so nobody takes a tag for a button (chosen 29 December 2026; they were lilac before).
 - Only honest SEO: no invented reviews, numbers, certificates or claims. No stock photo for a named person.
 - Blog articles are original texts signed by Yogi Bhupesh.
 - Programs, retreats, teachers, articles and prices only in Sanity, never typed in code. The lists in the page files are a backup.

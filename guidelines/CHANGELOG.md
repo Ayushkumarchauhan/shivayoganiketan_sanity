@@ -3,6 +3,26 @@
 Newest first. Add a short entry for every change: what and why. Shortened on 23 December 2026; the long version, with every file and test, is in the
 Git history of this file (commit "Uptime alert", `ce1f6e3`).
 
+## 29 December 2026
+
+- **Beginners course, new page:** written for people who learn for themselves, not for future teachers: who it is for, six topics, the day, dates beside the fee, what is included,
+  a comparison of all four courses and two new questions. "Teaching practicums" and the group discount are gone. Text: `studio/seed/beginners.json`; into Sanity with `update-beginners.mjs`.
+- **All four course pages:** no tag in the header; duration, place, next start and certificate stand there instead. Dates in two columns beside the fee; past dates hide by themselves.
+  "Previous / next course" is replaced by "Which course suits you?". Lunch is 1:00 to 2:00 pm.
+- **Side cards on course pages:** on computers Book a Consultation stays in view below Our Programs while the text scrolls; side by side on tablets, stacked on phones. (`overflow-x-hidden` around the page had switched off everything sticky; now `clip`.)
+- **New boxes in Sanity (Programs):** Choose this course if you, Choose another course if you, Certificate, Extra questions and answers.
+- **About page:** "a small yoga school" is now "a yoga school", also in the page's Google description and the questions for search engines.
+  Yogi Bhupesh (Katha Vachak & Lecturer) is the first card under Our Professional Team, with a Founder tag; it opens his section on the teachers page.
+- **Home page, "How a Yoga Retreat in Rishikesh Can Help You"** (was "Supporting Your Journey Back to Balance"): four topics, each with an answer and a link; before, four of
+  five had no text and did not open. No promise to treat an illness, and a line about medical care. Topic names are real headings. The massage photo is now a class photo.
+- **Yoga Alliance claims removed** ("accredited", "compliant") from the courses, the home page and the Programs page, until the school is registered.
+  In Sanity: `studio/seed/update-claims.mjs`.
+- **Dropdowns** (questions on every page, course topics, home page topics) slide open and closed instead of jumping: one shared part, `AccPanel`.
+- **Menu:** Home, Retreats & Programs, Our School, Contact Us. Retreats & Programs opens a wide panel (on phones a list): Rishikesh, around the world, programs, and "Compare all fees".
+  A new retreat in Sanity lands in the right group by its location. "Pages" is now "Our School" (About Us, Our Teachers, Blog & Journal).
+- **Loading screen:** the outline of a page instead of a spinner. Visitors rarely see it, because every page is already written as HTML.
+- **Tags:** outline instead of lilac; on photos see-through black with white text (`tag-photo`).
+
 ## 23 December 2026
 
 - **v1.6.2, lighter pictures:** every screen gets a picture of the right size (`scripts/pictures.ts`, `picture.ts`); Sanity photos are no longer blown up beyond their real size.

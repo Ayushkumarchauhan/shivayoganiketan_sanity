@@ -31,10 +31,10 @@ One `<h1>` per page, then h2, then h3, without skipping. Nothing is smaller than
 |---|---|
 | `PageHero`, `PhotoCard`, `TeacherCard`, `ArticleCard`, `CardRow`, `PrevNext`, `BookingBox`, `DatePicker`, `TimePicker` | `Kit.tsx` |
 | `SelectMenu`, `SectionBadge`, `GreenButton`, `OutlinedButton`, `ArrowCircleButton`, menu, footer | `Shared.tsx` |
-| `TextField`, `CheckedField`, `FaqSection`, `PrimaryButton`, form sending | `SiteExtras.tsx` |
+| `TextField`, `CheckedField`, `FaqSection`, `AccPanel` (every dropdown answer; never `hidden`), `PrimaryButton`, form sending | `SiteExtras.tsx` |
 
 - Buttons: `btn` plus `btn-teal` (send a form), `btn-sage` (normal), `btn-outline` (second choice) or `btn-white` (with the arrow circle).
-- Round icon buttons: `icon-btn`. Tags: `tag` (lilac, small corners; the same on photos). Lilac is never used for a button, green never for a tag.
+- Round icon buttons: `icon-btn`. Tags: `tag` (thin outline, no fill, small corners); on a photo `tag tag-photo` (see-through black, white text). Green is never used for a tag.
 - Fields: `CheckedField` or `TextField`, never a bare `<input>`, so mistakes get a message.
 - Never use `<input type="date">`, `<input type="time">` or `<select>`: every browser draws its own. Use the pickers above.
 - Icons come from `lucide-react`: 18 px in buttons and text, 20 px in round buttons and lists, 28 px in the phone menu.

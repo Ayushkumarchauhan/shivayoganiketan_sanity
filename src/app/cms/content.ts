@@ -22,6 +22,7 @@ export interface CmsProgram {
   heroImg?: string; heroAlt?: string;
   cardSummary: string; duration?: string; accreditation?: string; featured: boolean;
   introTitle: string; introParas: string[];
+  goodFor?: string[]; otherIf?: string[]; certificate?: string; faqs?: { title: string; body: string }[];
   learnTitle?: string; learnPoints?: string[];
   ethicsTitle?: string; ethicsPoints?: string[];
   topicsHeading?: string; topics?: { title: string; body: string }[];
@@ -119,6 +120,8 @@ const toProgram = (p: any): CmsProgram => ({
   heroImg: imageUrl(p.heroImage as SanityImage, { w: 1800 }), heroAlt: txt(p.heroImage?.alt),
   cardSummary: str(p.cardSummary, str(p.tagline)), duration: txt(p.duration), accreditation: txt(p.accreditation), featured: p.featured !== false,
   introTitle: str(p.introTitle, p.title), introParas: lines(p.introParas),
+  goodFor: opt(lines(p.goodFor)), otherIf: opt(lines(p.otherIf)), certificate: txt(p.certificate),
+  faqs: opt(objs(p.faqs).map((t) => ({ title: str(t.title), body: str(t.body) })).filter((t) => t.title && t.body)),
   learnTitle: txt(p.learnTitle), learnPoints: opt(lines(p.learnPoints)),
   ethicsTitle: txt(p.ethicsTitle), ethicsPoints: opt(lines(p.ethicsPoints)),
   topicsHeading: txt(p.topicsHeading), topics: opt(objs(p.topics).map((t) => ({ title: str(t.title), body: str(t.body) }))),
@@ -181,7 +184,7 @@ const toPost = (raw: any): CmsPost => {
 // Content that arrives late still replaces the built-in copy without a refresh.
 let cache: Promise<CmsData> | null = null;
 
-const STORE_KEY = "syn-cms-v4"; // raise the number if the data shapes above change
+const STORE_KEY = "syn-cms-v5"; // raise the number if the data shapes above change
 const FRESH_MS = 24 * 60 * 60 * 1000;
 
 function readStored(maxAge: number): CmsData | null {

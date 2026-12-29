@@ -7,10 +7,10 @@ import { SITE } from "./components/SiteExtras";
 // in Sanity or in SITE. Every answer is also visible on the page.
 // ═══════════════════════════════════════════════════════════════════════════════
 export interface Faq { q: string; a: string }
-type ProgramFacts = Pick<CmsProgram, "title" | "dates" | "fees" | "registrationFee" | "includes" | "duration">;
+type ProgramFacts = Pick<CmsProgram, "title" | "dates" | "fees" | "registrationFee" | "includes" | "duration" | "faqs">;
 
 /** "200 Hrs Hatha Yoga…" → "200 Hour Hatha Yoga…", the way people type it in a search box. */
-export const searchName = (title: string) => title.replace(/\bHrs?\b/i, "Hour").trim();
+export const searchName = (title: string) => title.replace(/\bHrs?\b/i, "Hour").replace(/ For /g, " for ").trim();
 
 /** First day of a period such as "7th January 2027 – 3rd February 2027". */
 export function startOf(period: string): Date | null {
@@ -27,6 +27,15 @@ export const upcoming = (dates?: { period: string; price: string }[]) =>
   (dates ?? []).map((d) => ({ ...d, start: startOf(d.period), end: lastDay(d.period) }))
     .filter((d): d is typeof d & { start: Date } => !!d.start && d.start.getTime() > Date.now());
 
+/** Dates still to come, for the list on a course page. A date that cannot be read is kept as it is written. */
+export function openDates<T extends { period: string }>(dates?: T[]) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  return (dates ?? []).map((d) => {
+    const start = startOf(d.period);
+    return { ...d, start, label: start ? d.period.replace(/(\d)(?:st|nd|rd|th)\b/g, "$1").replace(/\s+\d{4}/g, "") : d.period };
+  }).filter((d) => !d.start || d.start >= today);
+}
+
 const priceList = (p: ProgramFacts) => (p.fees ?? []).map((f) => `${f.label}: ${f.price}`).join(". ");
 const address = `${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.postal}, India`;
 const contact = `Call or WhatsApp ${SITE.phoneDisplay}, or write to ${SITE.email}.`;
@@ -34,6 +43,7 @@ const contact = `Call or WhatsApp ${SITE.phoneDisplay}, or write to ${SITE.email
 export function programFaqs(p: ProgramFacts): Faq[] {
   const name = searchName(p.title), next = upcoming(p.dates).slice(0, 3);
   return [
+    ...(p.faqs ?? []).map((f) => ({ q: f.title, a: f.body })),
     p.fees?.length ? { q: `How much does the ${name} cost?`, a: `${priceList(p)}.${p.registrationFee ? ` Registration fee: ${p.registrationFee}.` : ""}` } : null,
     next.length ? { q: `When does the next ${name} start?`, a: `The next dates are ${next.map((d) => d.period).join("; ")}. All dates are listed on this page.` } : null,
     p.includes?.length ? { q: "What is included in the course fee?", a: `${p.includes.join(". ")}.` } : null,
@@ -46,7 +56,7 @@ export function schoolFaqs(programs: ProgramFacts[] | null, retreats: Pick<CmsRe
   const training = programs?.find((p) => /^200/.test(p.title)), next = upcoming(training?.dates)[0];
   const local = (retreats ?? []).filter((r) => r.location.startsWith("Rishikesh") && r.price);
   return [
-    { q: "What is Shiva Yoga Niketan?", a: "Shiva Yoga Niketan is a small yoga school in Muni Ki Reti, Rishikesh, India, founded by Yogi Bhupesh. It teaches 200-hour yoga teacher training courses in Hatha, Vinyasa and Kundalini yoga, a four-week yoga course for beginners, and 7-day and 15-day meditation and yoga retreats." },
+    { q: "What is Shiva Yoga Niketan?", a: "Shiva Yoga Niketan is a yoga school in Muni Ki Reti, Rishikesh, India, founded by Yogi Bhupesh. It teaches 200-hour yoga teacher training courses in Hatha, Vinyasa and Kundalini yoga, a four-week yoga course for beginners, and 7-day and 15-day meditation and yoga retreats." },
     training?.fees?.length ? { q: "How much does 200 hour yoga teacher training in Rishikesh cost?", a: `At Shiva Yoga Niketan: ${priceList(training)}. ${training.includes?.length ? `The fee includes: ${training.includes.slice(0, 3).join("; ")}.` : ""}` } : null,
     next ? { q: "When does the next yoga teacher training start?", a: `The next 200-hour course runs ${next.period}. Later dates are on each course page.` } : null,
     local.length ? { q: "How much does a yoga retreat in Rishikesh cost?", a: `${local.map((r) => `${r.name}: ${r.price!.replace(/^From/, "from")}`).join(". ")}.` } : null,

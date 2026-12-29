@@ -68,8 +68,8 @@ function DiscountSection() {
 // ── Page ─────────────────────────────────────────────────────────────────────
 // ── Built-in cards (shown when Sanity has no published programs; also used to seed Sanity) ──
 export const PROGRAM_CARDS = [
-  { slug: "yoga-course-for-beginners", title: "Yoga Course For Beginners", image: imgP2044,
-    description: "A gentle, welcoming introduction to yoga — build a strong foundation in postures, breath, and mindful movement at your own pace." },
+  { slug: "yoga-course-for-beginners", title: "Yoga Course for Beginners", image: imgP2044,
+    description: "For your own practice, from the very start: four weeks of postures, breathing, meditation and philosophy in Rishikesh." },
   { slug: "200-hrs-hatha-yoga-teacher-training", title: "200 Hrs Hatha Yoga Teacher Training", image: imgP2045,
     description: "A comprehensive certification rooted in classical Hatha yoga — asana, alignment, philosophy, and the art of teaching." },
   { slug: "200-hrs-vinyasa-yoga-teacher-training", title: "200 Hrs Vinyasa Yoga Teacher Training", image: imgP2046,
@@ -83,12 +83,12 @@ export default function ProgramsPage() {
   const { programs } = useCms();
   const cards = programs
     ? programs.map((p, i) => ({ slug: p.slug, title: p.title, description: p.cardSummary, tag: p.accreditation || p.badge || undefined, image: p.heroImg ?? PROGRAM_IMAGES[p.slug] ?? CARD_IMAGES[i % CARD_IMAGES.length] }))
-    : PROGRAM_CARDS.map((c) => ({ ...c, tag: undefined }));
+    : PROGRAM_CARDS.map((c, i) => ({ ...c, tag: i === 0 ? "4 weeks" : undefined }));
   return (
     <div>
       <PageHero long title={<>Yoga Teacher Training <span className="accent">Programs</span></>} image={imgHeroPhoto} imageAlt="Three students in tree pose">
         <p className="t-lead text-[#434a4a] max-w-[480px]">
-          Yoga Alliance–accredited 200-hour Hatha, Vinyasa and Kundalini teacher training, plus a gentle beginner course, taught in Rishikesh, India.
+          Residential 200-hour Hatha, Vinyasa and Kundalini teacher training, plus a gentle beginner course, taught in Rishikesh, India.
         </p>
       </PageHero>
 

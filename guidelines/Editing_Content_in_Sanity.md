@@ -18,13 +18,16 @@ Do one item at a time.
 |---|---|
 | change a course price or date | Programs → the course → **Fees & dates** |
 | change a retreat price | Retreats → the retreat → **Basics** → Price, or **Price list** for several (single room, shared room) |
-| remove a date that has passed | Programs → **Fees & dates** → delete the line. Please do this regularly. |
+| remove a date that has passed | Programs → **Fees & dates** → delete the line. Past dates of courses also hide by themselves. |
 | hide something | Open it → **⋯** → **Unpublish**. You can publish it again later. |
 | undo a mistake | Open it → **⋯** → **History** → choose the older version → **Restore** |
 | change the order | **Display order**: lower numbers come first. Use 10, 20, 30, so there is room in between. |
 | show or hide on the homepage | Tick or untick **Show on homepage** |
 | hide a teacher from the list | Untick **Show on the Teachers page** |
 | choose the teachers of a course | Programs → **Page content** → **Teachers** |
+| change who a course is for | Programs → **Page content** → **Choose this course if you …** |
+| change the certificate or add a question to a course | Programs → **Practical info** → **Certificate** or **Extra questions and answers** |
+| change the text Google may show under a course | Programs → **SEO** → description, up to about 155 characters, with the place |
 
 The Fees & Registration page has no form of its own. It follows the prices of the courses and retreats.
 

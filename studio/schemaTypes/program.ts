@@ -22,7 +22,7 @@ export default defineType({
     defineField({ name: "title", title: "Program name", type: "string", group: "card", validation: (r) => r.required() }),
     { ...slugField("title"), group: "card" },
     { ...orderField, group: "card" },
-    defineField({ name: "badge", title: "Small label above the title", type: "string", group: "card", description: "e.g. Foundation & Fundamentals" }),
+    defineField({ name: "badge", title: "Small label above the title", type: "string", group: "card", description: "Shown on the course cards, e.g. 4 weeks" }),
     defineField({ name: "tagline", title: "Tagline (hero)", type: "text", rows: 3, group: "card", description: "One or two sentences shown in the big header of the program page." }),
     defineField({ name: "cardSummary", title: "Short card description", type: "text", rows: 3, group: "card", description: "Shown on the Programs page and homepage cards. 1–2 sentences.", validation: (r) => r.max(220) }),
     defineField({ name: "duration", title: "Duration label", type: "string", group: "card", description: "e.g. 4-Week Course · 28 Days" }),
@@ -33,10 +33,12 @@ export default defineType({
     // ── Page content ──
     defineField({ name: "introTitle", title: "Intro heading", type: "string", group: "content" }),
     defineField({ name: "introParas", title: "Intro paragraphs", type: "array", group: "content", of: [defineArrayMember({ type: "text", rows: 4 })] }),
+    defineField({ name: "goodFor", title: "Choose this course if you …", type: "array", group: "content", description: "Short lines, e.g. “want to learn yoga from the basics”. Shown as a green card under the intro.", of: [defineArrayMember({ type: "string" })] }),
+    defineField({ name: "otherIf", title: "Choose another course if you …", type: "array", group: "content", description: "Shown as a sand card beside it, with a link to the comparison of all courses.", of: [defineArrayMember({ type: "string" })] }),
     defineField({ name: "learnTitle", title: "“What you will learn” heading", type: "string", group: "content", initialValue: "What You Will Learn" }),
     defineField({ name: "learnPoints", title: "What you will learn — points", type: "array", group: "content", of: [defineArrayMember({ type: "text", rows: 3 })] }),
     defineField({ name: "topicsHeading", title: "Topics heading (accordion)", type: "string", group: "content" }),
-    defineField({ name: "topics", title: "Topics (accordion)", type: "array", group: "content", of: [defineArrayMember({ type: "titledText" })] }),
+    defineField({ name: "topics", title: "Topics (accordion)", type: "array", group: "content", description: "Short texts are all shown at once. If one is longer than 170 characters, the list opens and closes.", of: [defineArrayMember({ type: "titledText" })] }),
     defineField({ name: "ethicsTitle", title: "Rules / ethics heading", type: "string", group: "content", initialValue: "Ethics and Behaviour" }),
     defineField({ name: "ethicsPoints", title: "Rules / ethics — points", type: "array", group: "content", of: [defineArrayMember({ type: "text", rows: 2 })] }),
     defineField({
@@ -58,13 +60,15 @@ export default defineType({
     defineField({ name: "datesTitle", title: "Dates heading", type: "string", group: "fees", initialValue: "Upcoming Course Dates" }),
     defineField({
       name: "dates", title: "Upcoming course dates", type: "array", group: "fees",
-      description: "Remove dates once they have passed. These also appear in the application form.",
+      description: "One line for each course, e.g. 7th January 2027 – 3rd February 2027. Past dates disappear from the course page by themselves. These also appear in the application form.",
       of: [defineArrayMember({ type: "courseDate" })],
     }),
 
     // ── Practical info ──
     defineField({ name: "includesTitle", title: "“Fee includes” heading", type: "string", group: "practical", initialValue: "Course Fee Includes" }),
     defineField({ name: "includes", title: "Fee includes — items", type: "array", group: "practical", of: [defineArrayMember({ type: "string" })] }),
+    defineField({ name: "certificate", title: "Certificate", type: "string", group: "practical", description: "Exactly what the student receives, e.g. Beginner certificate. Only what is true. Shown in the page header." }),
+    defineField({ name: "faqs", title: "Extra questions and answers", type: "array", group: "practical", description: "Shown first in the questions at the bottom. Cost, dates, place and registration are added by themselves.", of: [defineArrayMember({ type: "titledText" })] }),
     defineField({ name: "accommodationTitle", title: "Accommodation heading", type: "string", group: "practical", initialValue: "Accommodation" }),
     defineField({ name: "accommodation", title: "Accommodation text", type: "text", rows: 4, group: "practical" }),
     defineField({ name: "assistanceTitle", title: "Help / contact heading", type: "string", group: "practical" }),

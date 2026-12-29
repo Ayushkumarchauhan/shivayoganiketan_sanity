@@ -20,7 +20,7 @@ import imgTexture from "../../assets/site/texture-soft.webp";
 // ▸ To edit the REGISTRATION FEE shown in the heading, change REGISTRATION_FEE.
 // ─────────────────────────────────────────────────────────────────────────────
 const COURSES = [
-  "Yoga Course For Beginners",
+  "Yoga Course for Beginners",
   "200 Hrs Hatha Yoga Teacher Training",
   "200 Hrs Vinyasa Yoga Teacher Training",
   "200 Hrs Kundalini Yoga Teacher Training",

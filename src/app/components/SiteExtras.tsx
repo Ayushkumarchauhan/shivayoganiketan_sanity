@@ -353,6 +353,11 @@ function deslugify(seg: string) {
 // ═══════════════════════════════════════════════════════════════════════════════
 export interface Faq { q: string; a: string; }
 
+/** The part of a dropdown that opens and closes smoothly. The text is always in the page, so search engines can read closed answers too. */
+export function AccPanel({ open, id, children }: { open: boolean; id?: string; children: React.ReactNode }) {
+  return <div id={id} data-open={open} className="acc-panel"><div>{children}</div></div>;
+}
+
 export function FaqSection({ title = "Frequently Asked Questions", items }: { title?: string; items: Faq[] }) {
   const [open, setOpen] = useState<number>(0);
   // FAQPage rich-result schema, generated from the same items that are rendered.
@@ -382,10 +387,9 @@ export function FaqSection({ title = "Frequently Asked Questions", items }: { ti
                   </span>
                   <ChevronDown size={20} aria-hidden="true" />
                 </button>
-                {/* Always in the page, so search engines can read closed answers too. */}
-                <p hidden={!isOpen} className="t-body px-5 lg:px-7 pb-5 text-[#434a4a]">
-                  {item.a}
-                </p>
+                <AccPanel open={isOpen}>
+                  <p className="t-body px-5 lg:px-7 pb-5 text-[#434a4a]">{item.a}</p>
+                </AccPanel>
               </div>
             );
           })}
@@ -522,7 +526,7 @@ const SEO_MAP: Record<string, Meta> = {
   },
   "/about": {
     title: "About Us | Shiva Yoga Niketan, Yoga School in Rishikesh",
-    description: "Shiva Yoga Niketan is a small yoga school in Muni Ki Reti, Rishikesh, founded by Yogi Bhupesh. Read about our teaching, our teachers and daily life.",
+    description: "Shiva Yoga Niketan is a yoga school in Muni Ki Reti, Rishikesh, founded by Yogi Bhupesh. Read about our teaching, our teachers and daily life.",
   },
   "/teachers": {
     title: "Our Teachers | Shiva Yoga Niketan, Rishikesh",

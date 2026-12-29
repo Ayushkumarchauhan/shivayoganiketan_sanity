@@ -275,22 +275,32 @@ function NewsletterForm() {
 
 // Static data hoisted to module level — never recreated on re-render
 const NAV_LINKS = [
-  { label: "Home",     to: "/",          hasDropdown: false },
-  { label: "Retreats", to: "/retreats",  hasDropdown: false },
-  { label: "Programs", to: "/programs",  hasDropdown: true  },
-  { label: "Pages",    to: "#",          hasDropdown: true  },
-  { label: "Contact Us", to: "/contact",   hasDropdown: false },
-] as const;
+  { label: "Home",               to: "/",        hasDropdown: false, pages: ["/"] },
+  { label: "Retreats & Programs", to: "#",       hasDropdown: true,  pages: ["/retreats", "/programs", "/fees-and-registration"] },
+  { label: "Our School",         to: "#",        hasDropdown: true,  pages: ["/about", "/teachers", "/blog"] },
+  { label: "Contact Us",         to: "/contact", hasDropdown: false, pages: ["/contact"] },
+];
 
-const PAGES_DROPDOWN = [
+const SCHOOL_DROPDOWN = [
   { label: "About Us",            to: "/about"    },
   { label: "Our Teachers",        to: "/teachers" },
-  { label: "Fees & Registration", to: "/fees-and-registration"   },
   { label: "Blog & Journal",      to: "/blog"     },
 ] as const;
 
+// Built-in retreats for the wide menu panel, used only when Sanity does not answer.
+const RETREATS_PANEL = [
+  { name: "7 Days Meditation & Yoga Retreat",  slug: "7-days-meditation-and-yoga-retreat",  location: "Rishikesh, India" },
+  { name: "15 Days Meditation & Yoga Retreat", slug: "15-days-meditation-and-yoga-retreat", location: "Rishikesh, India" },
+  { name: "Roots of Stillness", slug: "roots-of-stillness", location: "Tuscany, Italy" },
+  { name: "Sacred Flow",        slug: "sacred-flow",        location: "Bali, Indonesia" },
+  { name: "Awaken in the Wild", slug: "awaken-in-the-wild", location: "Costa Rica" },
+  { name: "Paths of Awakening", slug: "paths-of-awakening", location: "Costa Rica" },
+  { name: "Winter of Presence", slug: "winter-of-presence", location: "Lapland, Finland" },
+  { name: "The Inner Horizon",  slug: "the-inner-horizon",  location: "Sedona, USA" },
+];
+
 const PROGRAMS_DROPDOWN = [
-  { label: "Yoga Course For Beginners",              to: "/programs/yoga-course-for-beginners"              },
+  { label: "Yoga Course for Beginners",              to: "/programs/yoga-course-for-beginners"              },
   { label: "200 Hrs Hatha Yoga Teacher Training",    to: "/programs/200-hrs-hatha-yoga-teacher-training"    },
   { label: "200 Hrs Vinyasa Yoga Teacher Training",  to: "/programs/200-hrs-vinyasa-yoga-teacher-training"  },
   { label: "200 Hrs Kundalini Yoga Teacher Training", to: "/programs/200-hrs-kundalini-yoga-teacher-training" },
@@ -298,12 +308,94 @@ const PROGRAMS_DROPDOWN = [
 
 // Maps a nav label to the dropdown items it should show
 const DROPDOWN_ITEMS: Record<string, ReadonlyArray<{ label: string; to: string }>> = {
-  Pages:    PAGES_DROPDOWN,
-  Programs: PROGRAMS_DROPDOWN,
+  "Our School": SCHOOL_DROPDOWN,
 };
 
+/** Everything in "Retreats & Programs", for the wide panel and the phone menu. New items from Sanity land in the right group by their location. */
+function useOffers() {
+  const cms = useCms();
+  const retreats = (cms.retreats ?? RETREATS_PANEL).map((r) => ({ to: `/retreats/${r.slug}`, label: r.name.replace(/ Retreat$/, ""), place: r.location }));
+  const programs = cms.programs ? cms.programs.map((p) => ({ label: p.title, to: `/programs/${p.slug}` })) : PROGRAMS_DROPDOWN;
+  const local = (r: { place: string }) => r.place.startsWith("Rishikesh");
+  return {
+    local: retreats.filter(local),
+    world: retreats.filter((r) => !local(r)),
+    programs: programs.map((p) => ({ to: p.to, label: p.label.replace(/ Yoga Teacher Training$/i, ""), note: /teacher training/i.test(p.label) ? "Teacher training" : undefined })),
+  };
+}
+
+/** "Retreats & Programs" on phones and tablets: three short lists under each other. */
+function PhoneOffers({ onPick }: { onPick: () => void }) {
+  const { pathname } = useLocation();
+  const { local, world, programs } = useOffers();
+  const group = (title: string, items: { to: string; label: string }[], all?: { to: string; label: string }) => (
+    <div>
+      <p className="t-h5 pb-1 text-[#074240]">{title}</p>
+      <ul>
+        {items.map((i) => (
+          <li key={i.to}>
+            <Link to={i.to} onClick={onPick} aria-current={pathname === i.to ? "page" : undefined}
+              className={`t-body flex min-h-11 items-center border-l-2 py-1.5 pl-4 ${pathname === i.to ? "border-[#074240] text-[#074240]" : "border-[#c3dbc5] text-[#151515]"}`}>
+              {i.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {all && <Link to={all.to} onClick={onPick} className="t-body flex min-h-11 items-center gap-1.5 pl-[18px] text-[#074240]"><span className="link">{all.label}</span><ArrowRight size={16} aria-hidden="true" /></Link>}
+    </div>
+  );
+  return (
+    <div className="flex min-h-0 flex-col gap-4 overflow-hidden">
+      {group("Retreats in Rishikesh", local)}
+      {group("Retreats around the world", world.map((r) => ({ to: r.to, label: `${r.label}, ${r.place.split(",")[0]}` })), { to: "/retreats", label: "See all retreats" })}
+      {group("Programs", programs, { to: "/programs", label: "See all programs" })}
+      <Link to="/fees-and-registration" onClick={onPick} className="t-body mb-4 flex min-h-12 items-center justify-between rounded-[12px] bg-white px-4 text-[#074240]"><span className="link">Compare all fees</span><ArrowRight size={18} aria-hidden="true" /></Link>
+    </div>
+  );
+}
+
+/** Wide menu panel "Retreats & Programs" on computers. */
+function OfferPanel({ onPick }: { onPick: () => void }) {
+  const { pathname } = useLocation();
+  const { local, world, programs } = useOffers();
+  const title = "t-h5 px-3 pb-1.5 text-[#074240]";
+  const item = (to: string, label: string, note?: string) => (
+    <Link key={to} to={to} onClick={onPick} aria-current={pathname === to ? "page" : undefined}
+      className={`flex flex-col rounded-[12px] px-3 py-2 transition-colors ${pathname === to ? "bg-[#c3dbc5]/40 text-[#074240]" : "text-[#151515] hover:bg-[#f8f3ed] hover:text-[#074240]"}`}>
+      <span className="t-small">{label}</span>
+      {note && <span className="t-note text-[#434a4a]">{note}</span>}
+    </Link>
+  );
+  const all = (to: string, label: string) => (
+    <Link to={to} onClick={onPick} className="t-small mt-1 flex min-h-11 items-center gap-1.5 px-3 text-[#074240]"><span className="link">{label}</span><ArrowRight size={16} aria-hidden="true" /></Link>
+  );
+  return (
+    <>
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)_minmax(0,1fr)] gap-4 p-5 xl:gap-5 xl:p-7">
+        <div>
+          <p className={title}>Retreats in Rishikesh</p>
+          {local.map((r) => item(r.to, r.label))}
+        </div>
+        <div className="border-x border-[#e8e0d8] px-4 xl:px-5">
+          <p className={title}>Retreats around the world</p>
+          <div className="grid grid-cols-2">{world.map((r) => item(r.to, r.label, r.place))}</div>
+          {all("/retreats", "See all retreats")}
+        </div>
+        <div>
+          <p className={title}>Programs</p>
+          {programs.map((p) => item(p.to, p.label, p.note))}
+          {all("/programs", "See all programs")}
+        </div>
+      </div>
+      <div className="flex items-center justify-between gap-6 border-t border-[#e8e0d8] bg-[#f8f3ed] px-8 py-1.5 xl:px-10">
+        <p className="t-small text-[#434a4a]">Not sure which one suits you?</p>
+        <Link to="/fees-and-registration" onClick={onPick} className="t-small flex min-h-11 items-center gap-1.5 text-[#074240]"><span className="link">Compare all fees</span><ArrowRight size={16} aria-hidden="true" /></Link>
+      </div>
+    </>
+  );
+}
+
 export function Navbar() {
-  // Programs menu follows Sanity (Display order); falls back to the built-in list.
   const { programs, retreats, teachers, posts } = useCms();
   // Site search: every word typed must appear in the page name or its kind.
   const searchable = [
@@ -312,11 +404,9 @@ export function Navbar() {
     ...(teachers ?? []).filter((t) => t.listed).map((t) => ({ label: t.name, to: `/teachers/${t.slug}`, kind: `Teacher · ${t.title}` })),
     ...(posts ?? []).map((p) => ({ label: p.title, to: `/blog/${p.slug}`, kind: "Journal" })),
     { label: "Home", to: "/", kind: "Page" }, { label: "Retreats", to: "/retreats", kind: "Page" }, { label: "Programs", to: "/programs", kind: "Page" },
-    { label: "Contact Us", to: "/contact", kind: "Page · phone email address" }, { label: "Application Form", to: "/application-form", kind: "Page · book apply" },
-    ...PAGES_DROPDOWN.map((p) => ({ ...p, kind: "Page" })),
+    { label: "Fees & Registration", to: "/fees-and-registration", kind: "Page" }, { label: "Contact Us", to: "/contact", kind: "Page · phone email address" }, { label: "Application Form", to: "/application-form", kind: "Page · book apply" },
+    ...SCHOOL_DROPDOWN.map((p) => ({ ...p, kind: "Page" })),
   ];
-  const programLinks = programs ? programs.map((p) => ({ label: p.title, to: `/programs/${p.slug}` })) : PROGRAMS_DROPDOWN;
-  const dropdownItems: Record<string, ReadonlyArray<{ label: string; to: string }>> = { ...DROPDOWN_ITEMS, Programs: programLinks };
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
@@ -365,17 +455,7 @@ export function Navbar() {
   }, []);
   const goTo = (to: string) => { setSearchOpen(false); setSearchText(""); navigate(to); };
 
-  const isActive = (to: string) => {
-    if (to === "/") return pathname === "/";
-    if (to === "/contact") return pathname === "/contact";
-    if (to === "/teachers") return pathname.startsWith("/teachers");
-    if (to === "/programs") return pathname.startsWith("/programs");
-    if (to === "/retreats") return pathname.startsWith("/retreats");
-    if (to === "/about") return pathname === "/about";
-    if (to === "/blog") return pathname.startsWith("/blog");
-    if (to === "/fees-and-registration") return pathname === "/fees-and-registration";
-    return false;
-  };
+  const isCurrent = (pages: string[]) => pages.some((p) => (p === "/" ? pathname === "/" : pathname.startsWith(p)));
 
   return (
     <>
@@ -442,12 +522,13 @@ export function Navbar() {
           {/* Desktop nav */}
           <nav ref={dropdownAreaRef} aria-label="Main" className="hidden lg:flex items-center gap-6 xl:gap-10">
             {NAV_LINKS.map((link) => {
-              const active = isActive(link.to);
+              const active = isCurrent(link.pages);
               const dropOpen = openDropdown === link.label;
+              const wide = link.label === "Retreats & Programs";
               return (
                 <div
                   key={link.label}
-                  className="relative"
+                  className={wide ? "" : "relative"} // the wide panel is placed under the whole header
                   onMouseEnter={() => link.hasDropdown && setOpenDropdown(link.label)}
                   onMouseLeave={() => link.hasDropdown && setOpenDropdown(null)}
                   onFocus={() => link.hasDropdown && setOpenDropdown(link.label)}
@@ -468,10 +549,17 @@ export function Navbar() {
                       hover zone is seamless from trigger to panel; no gap for mouse to escape.
                       When closed it MUST be pointer-events-none, otherwise the invisible
                       panel box below the link keeps capturing hover and re-opens the menu. */}
-                  {link.hasDropdown && (
-                    <div className={`absolute top-full left-0 z-50 pt-3 ${dropOpen ? "pointer-events-auto" : "pointer-events-none"} ${link.label === "Programs" ? "w-[300px]" : "w-[240px]"}`}>
+                  {link.hasDropdown && (wide ? (
+                    // Starts right under the menu word (62 px of the 80 px header), so the mouse never leaves the menu on its way down.
+                    <div className={`absolute left-1/2 top-[62px] z-50 w-[min(1100px,calc(100vw-2rem))] -translate-x-1/2 pt-[26px] ${dropOpen ? "pointer-events-auto" : "pointer-events-none"}`}>
+                      <div className={`panel overflow-hidden origin-top transition-all duration-200 ${dropOpen ? "visible opacity-100 scale-y-100" : "invisible opacity-0 scale-y-95"}`}>
+                        <OfferPanel onPick={() => setOpenDropdown(null)} />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className={`absolute top-full left-0 z-50 pt-3 ${dropOpen ? "pointer-events-auto" : "pointer-events-none"} w-[240px]`}>
                       <div className={`panel flex flex-col p-3 origin-top transition-all duration-200 ${dropOpen ? "visible opacity-100 scale-y-100" : "invisible opacity-0 scale-y-95"}`}>
-                        {(dropdownItems[link.label] ?? []).map((item) => (
+                        {(DROPDOWN_ITEMS[link.label] ?? []).map((item) => (
                           <Link
                             key={item.to} to={item.to} onClick={() => setOpenDropdown(null)} aria-current={pathname === item.to ? "page" : undefined}
                             className={`t-small rounded-[14px] px-4 py-2.5 transition-colors ${pathname === item.to ? "bg-[#c3dbc5]/40 text-[#074240]" : "text-[#151515] hover:bg-[#f8f3ed] hover:text-[#074240]"}`}
@@ -481,7 +569,7 @@ export function Navbar() {
                         ))}
                       </div>
                     </div>
-                  )}
+                  ))}
                 </div>
               );
             })}
@@ -539,16 +627,18 @@ export function Navbar() {
         <nav aria-label="Mobile" data-lenis-prevent className="no-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-[clamp(1rem,0.4rem+2.6vw,2.5rem)] py-3">
           <ul className="mx-auto max-w-[640px]">
             {NAV_LINKS.map((link) => {
-              const items = link.hasDropdown ? dropdownItems[link.label] ?? [] : [];
+              const items = link.hasDropdown ? DROPDOWN_ITEMS[link.label] ?? [] : [];
               const expanded = mobileExpandedItem === link.label;
-              const active = isActive(link.to);
+              const active = isCurrent(link.pages);
+              const wide = link.label === "Retreats & Programs";
+              const panelId = `menu-${link.label.replace(/\W+/g, "-")}`;
               const big = `t-h2 flex min-h-[60px] flex-1 items-center ${active || expanded ? "text-[#074240]" : "text-[#151515]"}`;
               const toggle = () => setMobileExpandedItem(expanded ? null : link.label);
               const arrow = <ChevronDown size={26} aria-hidden="true" className={`shrink-0 text-[#074240] transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />;
               return (
                 <li key={link.label} className="border-b border-[#e8e0d8] last:border-0">
                   {link.to === "#" ? (
-                    <button type="button" onClick={toggle} aria-expanded={expanded} aria-controls={`menu-${link.label}`} className="flex w-full items-center text-left">
+                    <button type="button" onClick={toggle} aria-expanded={expanded} aria-controls={panelId} className="flex w-full items-center text-left">
                       <span className={big}>{link.label}</span>
                       <span className="-mr-2.5 grid h-[60px] w-12 place-items-center">{arrow}</span>
                     </button>
@@ -556,14 +646,14 @@ export function Navbar() {
                     <div className="flex items-center">
                       <Link to={link.to} onClick={() => setOpen(false)} aria-current={active ? "page" : undefined} className={big}>{link.label}</Link>
                       {link.hasDropdown && (
-                        <button type="button" onClick={toggle} aria-expanded={expanded} aria-controls={`menu-${link.label}`} aria-label={`Show all ${link.label.toLowerCase()}`} className="-mr-2.5 grid h-[60px] w-12 place-items-center">{arrow}</button>
+                        <button type="button" onClick={toggle} aria-expanded={expanded} aria-controls={panelId} aria-label={`Show all ${link.label.toLowerCase()}`} className="-mr-2.5 grid h-[60px] w-12 place-items-center">{arrow}</button>
                       )}
                     </div>
                   )}
-                  {items.length > 0 && (
+                  {link.hasDropdown && (
                     // Opens to its real height, so a longer list from Sanity is never cut off.
-                    <div id={`menu-${link.label}`} className={`grid transition-[grid-template-rows,visibility] duration-300 ${expanded ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}>
-                      <ul className="min-h-0 overflow-hidden">
+                    <div id={panelId} className={`grid transition-[grid-template-rows,visibility] duration-300 ${expanded ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}>
+                      {wide ? <PhoneOffers onPick={() => setOpen(false)} /> : <ul className="min-h-0 overflow-hidden">
                         {items.map((item) => (
                           <li key={item.to} className="last:pb-4">
                             <Link to={item.to} onClick={() => setOpen(false)} aria-current={pathname === item.to ? "page" : undefined}
@@ -572,7 +662,7 @@ export function Navbar() {
                             </Link>
                           </li>
                         ))}
-                      </ul>
+                      </ul>}
                     </div>
                   )}
                 </li>
@@ -596,7 +686,7 @@ export function Navbar() {
 function navLabel(label: string, on: boolean, hasList: boolean, listOpen: boolean) {
   return (
     <>
-      <span className={`accent text-[16px] xl:text-[18px] border-b transition-colors ${on ? "border-[#074240]" : "border-transparent !text-[#151515] group-hover:!text-[#074240]"}`}>{label}</span>
+      <span className={`accent whitespace-nowrap text-[16px] xl:text-[18px] border-b transition-colors ${on ? "border-[#074240]" : "border-transparent !text-[#151515] group-hover:!text-[#074240]"}`}>{label}</span>
       {hasList && <ChevronDown size={16} aria-hidden="true" className={`shrink-0 transition-transform duration-200 ${listOpen ? "rotate-180" : ""}`} />}
     </>
   );

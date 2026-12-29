@@ -5,6 +5,7 @@ import { RouteHead, CookieBanner, StickyMobileCTA, SkipLink } from "./components
 import { ScrollManager } from "./components/SmoothScroll";
 import { loadCms, takeNewerContent } from "./cms/content";
 import { ErrorPage } from "./components/ErrorPage";
+import logo from "../assets/site/logo-wide.svg";
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // PAGE CHUNKS — one importer per page.
@@ -123,15 +124,27 @@ function usePrefetch() {
 }
 
 // ── Initial-load shell (only shown before the very first page chunk arrives) ──
+// The outline of a page in soft blocks, so the real page seems to arrive sooner.
 function PageLoader() {
+  const block = "animate-pulse bg-[#e9e1d7]";
   return (
-    <div className="min-h-[60vh] flex items-center justify-center bg-[#f8f3ed]" role="status" aria-label="Loading">
-      <div className="flex flex-col items-center gap-4">
-        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" className="animate-spin" aria-hidden="true">
-          <circle cx="22" cy="22" r="18" stroke="#c3dbc5" strokeWidth="3" />
-          <path d="M22 4 A18 18 0 0 1 40 22" stroke="#074240" strokeWidth="3" strokeLinecap="round" />
-        </svg>
-        <p className="font-['Marcellus',serif] text-[#074240] text-[11px] tracking-[3px] uppercase">Loading</p>
+    <div className="flex min-h-screen flex-col bg-[#f8f3ed]" role="status" aria-label="Loading">
+      <div className="border-b border-[#e8e0d8]">
+        <div className="mx-auto flex h-16 max-w-[1520px] items-center justify-between px-[clamp(1rem,0.4rem+2.6vw,2.5rem)] lg:h-20">
+          <img src={logo} width={478} height={96} alt="" className="h-10 w-auto object-contain lg:h-11 xl:h-12" />
+          <div className="hidden gap-9 lg:flex">{[0, 1, 2, 3].map((i) => <div key={i} className={`h-3 w-20 rounded-full ${block}`} />)}</div>
+          <div className={`h-6 w-7 rounded-[8px] lg:h-12 lg:w-[150px] lg:rounded-full ${block}`} />
+        </div>
+      </div>
+      <div className="hero flex flex-col gap-5">
+        <div className={`hero-card flex h-[clamp(420px,62svh,640px)] flex-col items-center justify-center gap-4 ${block}`}>
+          <div className="h-8 w-[min(60vw,460px)] rounded-[12px] bg-[#f8f3ed] lg:h-12" />
+          <div className="h-8 w-[min(44vw,320px)] rounded-[12px] bg-[#f8f3ed] lg:h-12" />
+          <div className="h-3 w-[min(52vw,380px)] rounded-full bg-[#f8f3ed]" />
+        </div>
+        <div className="mx-auto grid w-full max-w-[1440px] gap-5 md:grid-cols-3">
+          {[0, 1, 2].map((i) => <div key={i} className={`h-[280px] rounded-[20px] ${i ? "hidden md:block" : ""} ${block}`} />)}
+        </div>
       </div>
     </div>
   );
@@ -180,8 +193,8 @@ function Root() {
       */}
       <Navbar />
 
-      {/* overflow-x-hidden scoped to content + footer so wide sections are clipped without breaking the sticky navbar. */}
-      <div className="overflow-x-hidden pb-[72px] lg:pb-0">
+      {/* overflow-x-hidden scoped to content + footer so wide sections are clipped without breaking the sticky navbar. "clip", not "hidden": hidden stops everything sticky inside. */}
+      <div className="overflow-x-hidden supports-[overflow:clip]:overflow-x-clip pb-[72px] lg:pb-0">
         <main id="main-content" tabIndex={-1} className="relative z-[1] outline-none">
           <Outlet />
         </main>

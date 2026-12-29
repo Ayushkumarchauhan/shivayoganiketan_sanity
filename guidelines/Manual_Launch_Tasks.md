@@ -5,9 +5,11 @@ Updated 23 December 2026. The website is complete and live. Remove a line when i
 ## Important
 
 - [ ] **Domain:** check at GoDaddy that automatic renewal is on. If it expires, the website and info@ stop.
-- [ ] **Yoga Alliance:** not registered yet, application in process (owner, 23 Dec 2026). The website still says "accredited" and "compliant"; the owner decided to leave it
-      for now. That is not true until the approval, and Yoga Alliance forbids presenting the school as registered before it
-      (<https://www.yogaalliance.org/credentialing/credentialsforschools>). Correct the wording, or add the link once approved.
+- [ ] **Yoga Alliance, now:** run `npx sanity exec seed/update-claims.mjs --with-user-token` in the `studio` folder. Until then the course pages still say "accredited".
+- [ ] **Beginners course, now:** read `studio/seed/beginners.json`. Then, in the `studio` folder, run `npx sanity deploy` and `npx sanity exec seed/update-beginners.mjs --with-user-token`.
+      Then push. Until the script has run, the course page keeps its old text and the old lunch time.
+- [ ] **Yoga Alliance, after the approval:** application in process (owner, 23 Dec 2026). The website makes no claim now. Add the registration and the link
+      to the public profile only once it is approved.
 - [ ] **2-step verification** for Cloudflare, GoDaddy and Sanity. (GitHub and both Gmail accounts have it.)
 
 ## Open
